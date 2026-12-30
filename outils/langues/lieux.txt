@@ -218,3 +218,4 @@ Université de Hambourg=University of Hamburg
 Université de Milan=University of Milan
 Vatican=Vatican City
 Harvard=Harvard
+Étolie=Aetolia

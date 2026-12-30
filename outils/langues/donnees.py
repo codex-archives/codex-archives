@@ -3,7 +3,7 @@ A=sys.argv[1] if len(sys.argv)>1 else 'app/'; O=A+'lang/en/data/'; here=os.path.
 rd=lambda f:json.load(open(A+'data/'+f,encoding='utf8'))
 def wr(f,o): os.makedirs(os.path.dirname(O+f),exist_ok=True); json.dump(o,open(O+f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 kv=lambda f:dict(l.split('=',1) for l in open(here+f,encoding='utf8').read().splitlines() if l)
-P=kv('lieux.txt'); B=kv('base.txt'); S=kv('sources.txt'); miss=set()
+P=kv('lieux.txt'); B=kv('base.txt'); S=kv('sources.txt'); W=kv('conciles.txt'); miss=set()
 Q={'lieu probable':'probable place','tradition':'tradition','tradition ionienne':'Ionian tradition','attribution traditionnelle':'traditional attribution'}
 def pl(x):
     if not x: return x
@@ -13,18 +13,17 @@ def pl(x):
     if re.search('[À-ÿ]',x): miss.add(x)
     return x
 aut={}
-for l in open(here+'aut.txt',encoding='utf8').read().splitlines(): k,v=l.split(' ',1); n,_,w=v.partition('|'); aut[k]=(n,w or n)
+for l in open(here+'aut.txt',encoding='utf8').read().splitlines(): k,v=l.split(' ',1); n,_,w=v.partition('|'); aut[k]=(n,'' if w=='-' else w or n)  # - : aucune page Wikipédia
 G=rd('geo/authors.json')
 for k,a in G.items():
     if k not in aut: miss.add('AUT '+k+a['fr']); continue
     a['fr']=aut[k][0]
-    if a.get('wiki'): a['wiki']=aut[k][1]
-    elif 'wiki' in a or int(k)>10000: a['wiki']=aut[k][1]
+    a['wiki']=aut[k][1]
     for f in('place','region'):
         if a.get(f): a[f]=pl(a[f])
 wr('geo/authors.json',G)
 C=rd('geo/councils.json')
-for c in C: c['place']=pl(c['place']); c['region']=pl(c['region']); c['docs']=[B.get(d) or miss.add(d) or d for d in c['docs']]
+for c in C: c['wiki']=W[str(c['id'])]; c['place']=pl(c['place']); c['region']=pl(c['region']); c['docs']=[B.get(d) or miss.add(d) or d for d in c['docs']]
 wr('geo/councils.json',C)
 M=rd('geo/basemap.json')
 for c in M['cities']: c[0]=pl(c[0])
@@ -50,9 +49,11 @@ for i,s,l in x.execute('select id,source,license from works'):
 for q in('select name from authors','select title from works','select label from cats','select distinct note from wmeta where note is not null'):
     for r in x.execute(q):
         if r[0] not in D: miss.add('DB '+r[0])
-for f in('library','library_corpus'):
-    for i,n in sqlite3.connect(f'file:{A}data/{f}.sqlite?mode=ro',uri=True).execute('select id,name from authors'):
-        if str(i) in aut and n not in D: D[n]=aut[str(i)][0]
+def lit(q): return [r for f in('library','library_corpus') for r in sqlite3.connect(f'file:{A}data/{f}.sqlite?mode=ro',uri=True).execute(q)]
+titres=set(lit('select title,author_id from works'))
+for i,n in lit('select id,name from authors'):
+    # « Alexander » est un auteur et aussi un titre de Plutarque : le titre reste
+    if str(i) in aut and n not in D and not any(t==n and a!=i for t,a in titres): D[n]=aut[str(i)][0]
 D.update(json.load(open(here+'notes.json',encoding='utf8')))
 wr('base.json',D)
 print('manquants',sorted(miss)); print(len(D),'entrées de base ;',sorted({m['date'] for m in I.values() if m.get('date')})[-14:])

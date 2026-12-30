@@ -31,13 +31,13 @@
 32 Lycurgus of Athens
 33 Moschus
 34 Bion of Smyrna
-36 Letters of King Antiochus
+36 Letters of King Antiochus|-
 38 Galen
 39 Aeneas Tacticus
 40 Plato
-41 Pseudo-Plato
+41 Pseudo-Plato|Pseudo-Platonica
 42 Diodorus Siculus
-43 Pseudo-Lucian
+43 Pseudo-Lucian|-
 44 Lucian of Samosata|Lucian
 45 Dionysius Thrax
 46 Periplus of Hanno|Hanno the Navigator
@@ -59,22 +59,22 @@
 65 Archias|Aulus Licinius Archias
 66 Archimelus
 67 Asclepiades of Samos
-68 Boethus
-69 Diodorus (poet)
-70 Diotimus
+68 Boethus|-
+69 Diodorus (poet)|-
+70 Diotimus|-
 71 Fronto|Marcus Cornelius Fronto
 72 Hedylus
 73 Bacchylides
-74 Dosiadas
-75 Seleucus
+74 Dosiadas|-
+75 Seleucus|-
 76 Simmias of Rhodes
 77 Antagoras of Rhodes
-78 Alexander (fragments)
+78 Alexander of Aphrodisias
 79 Nicaenetus of Samos
 80 Rhianus
 81 Moero of Byzantium|Moero
 82 Euphorion of Chalcis
-83 Hymn of the Kouretes
+83 Hymn of the Kouretes|Hymn to Dictaean Zeus
 84 Archilochus
 85 Anacreon
 86 Antimachus of Colophon|Antimachus
@@ -84,19 +84,19 @@
 91 Mimnermus
 92 Pigres of Halicarnassus
 93 Simonides of Ceos
-94 Timocreon of Rhodes
+94 Timocreon of Rhodes|Timocreon
 95 Xenophanes
 96 Mesomedes
 97 Aelius Aristides
-98 Peisander of Rhodes|Peisander of Camirus
+98 Peisander of Rhodes|Peisander
 101 Thespis
 102 Crates of Thebes
 103 Lycophron
-104 Didymus
+104 Didymus|-
 105 Nicomachus of Gerasa|Nicomachus
 106 Cleonides
 109 Lasus of Hermione
-110 Tynnichus of Chalcis
+110 Tynnichus of Chalcis|-
 113 Cassius Dio
 114 Acts of Paul
 115 Acts of the Scillitan Martyrs|Scillitan Martyrs
@@ -113,12 +113,12 @@
 128 Polybius
 129 Sextus Empiricus
 130 Aelian|Claudius Aelianus
-132 Pseudo-Apollodorus|Bibliotheca (Pseudo-Apollodorus)
+132 Pseudo-Apollodorus|Bibliotheca (Apollodorus)
 133 Appian
 134 Archimedes
 136 Chariton of Aphrodisias|Chariton
 137 Clement of Alexandria
-138 Asclepiodotus|Asclepiodotus Tacticus
+138 Asclepiodotus|Asclepiodotus (philosopher)
 139 Epictetus
 140 Hero of Alexandria
 141 Pseudo-Longinus|On the Sublime
@@ -126,34 +126,34 @@
 143 Marcus Aurelius
 145 Rufus of Ephesus
 146 Antigonus of Carystus
-148 Archelaus
+148 Archelaus|-
 150 Antisthenes
 151 Hermogenes of Tarsus
 152 Gorgias
-154 Pseudo-Demetrius
+154 Pseudo-Demetrius|-
 155 Babrius
 156 Polyaenus
-158 Letter of Cleobulus
-159 Heraclitus
+158 Letter of Cleobulus|-
+159 Heraclitus the Paradoxographer
 160 Hippocrates and Hippocratic Corpus|Hippocrates
 161 Periander
 162 Pherecydes of Syros
 163 Pittacus|Pittacus of Mytilene
 164 Pythagoras and Pythagoreans|Pythagoras
 166 Philostratus
-167 Triphiodorus
+167 Triphiodorus|Tryphiodorus
 168 Onasander
 169 Philostratus the Younger
 170 Aratus of Soli|Aratus
 171 Parthenius of Nicaea
-172 Dioscorides|Pedanius Dioscorides
+172 Dioscorides
 173 Heliodorus of Emesa
 175 Philumenus
 177 Aeschrion of Samos
-179 Ammonius
+179 Ammonius (lexicographer)|-
 180 Aretaeus of Cappadocia
-182 Anubion
-186 Apocalypse of Ezra
+182 Anubion|-
+186 Apocalypse of Ezra|Greek Apocalypse of Ezra
 187 Aristarchus of Samos
 189 Letter of Aristeas
 190 Athenagoras of Athens
@@ -162,9 +162,9 @@
 193 Batrachomyomachia
 195 Naupactia
 197 Contest of Homer and Hesiod
-198 Chersias of Orchomenus
-199 Clement of Rome|Pope Clement I
-200 Pseudo-Clement
+198 Chersias of Orchomenus|-
+199 Clement of Rome
+200 Pseudo-Clement|Clementine literature
 202 Cleobulus
 204 Hermetic Corpus|Corpus Hermeticum
 205 Cypria
@@ -175,7 +175,7 @@
 213 Erinna
 216 Harpocration
 217 Hegemon of Thasos
-218 Heraclides Criticus
+218 Heraclides Criticus|-
 219 Hermas|The Shepherd of Hermas
 220 Hipparchus
 221 Ignatius of Antioch
@@ -183,60 +183,60 @@
 223 Iliupersis
 225 Book of Jubilees
 226 Martyrdom of Polycarp
-227 Maximus the Astrologer
+227 Maximus the Astrologer|-
 229 Nicias of Miletus
 230 Nostoi
 233 Palaephatus
-234 Pancrates
+234 Pancrates|-
 235 Parrhasius|Parrhasius (painter)
-236 Phaedimus
+236 Phaedimus|Phaedimus of Bisanthe
 237 Philostratus the Elder|Philostratus of Lemnos
 238 Phocylides
-239 Phoronis
+239 Phoronis|Phoronis (epic poem)
 241 Polycarp of Smyrna|Polycarp
 242 Posidippus of Pella|Posidippus (epigrammatic poet)
-244 The Elders according to Irenaeus
+244 The Elders according to Irenaeus|-
 247 Speusippus
 248 Testament of Abraham
 249 Testament of Job
 250 Teucer of Babylon
 251 Thales|Thales of Miletus
-253 Theodoridas
+253 Theodoridas|Theodoridas of Syracuse
 255 Theophilus of Antioch
 256 Timon of Phlius
 257 Titanomachy|Titanomachy (epic poem)
 258 Life of Adam and Eve
-260 Lives of Aesop|Aesop Romance
+260 Lives of Aesop|Aesop
 261 Tatian
 263 Euclid
-264 Letters of Brutus
+264 Letters of Brutus|-
 267 Pratinas
 269 Plotinus
 270 Julian the Emperor|Julian (emperor)
 274 Iamblichus
 275 Apsines
-276 Porphyry of Tyre|Porphyry (philosopher)
+276 Porphyry of Tyre
 277 Origen
 278 Quintus of Smyrna|Quintus Smyrnaeus
 279 Gregory Thaumaturgus
 280 Hippolytus of Rome
-281 Alypius
-282 Bacchius the Elder
-283 Gaudentius
-284 Song from Euripides
+281 Alypius|Alypius of Alexandria
+282 Bacchius the Elder|-
+283 Gaudentius|Gaudentius (music theorist)
+284 Song from Euripides|-
 285 Seikilos epitaph
-287 Cassius Longinus
+287 Cassius Longinus|Cassius Longinus (philosopher)
 288 Paeanius
 289 Apocalypse of Sedrach
 290 Manetho (pseudo-)|Manetho
-292 Dorieus
-293 Comarius
+292 Dorieus|-
+293 Comarius|-
 294 Testament of Solomon
 295 Methodius of Olympus
 297 Procopius of Caesarea|Procopius
 300 Plautus
 301 Terence
-302 Pseudo-Caesar
+302 Pseudo-Caesar|-
 303 Julius Caesar
 304 Catullus
 305 Cicero
@@ -249,7 +249,7 @@
 312 Virgil
 313 Appendix Vergiliana
 314 Celsus (physician)|Aulus Cornelius Celsus
-315 Columella
+315 Columella|Lucius Junius Moderatus Columella
 316 Quintus Curtius Rufus
 317 Horace
 318 Livy
@@ -263,7 +263,7 @@
 326 Seneca the Elder
 327 Seneca|Seneca the Younger
 328 Statius
-329 Valerius Flaccus|Gaius Valerius Flaccus
+329 Valerius Flaccus|Valerius Flaccus (poet)
 330 Valerius Maximus
 331 Vitruvius
 332 Apuleius
@@ -287,82 +287,257 @@
 350 Prudentius
 351 Tertullian
 352 Pseudo-Tertullian
+10001 Latin anonymous texts|-
 10002 Adomnán of Iona|Adomnán
 10003 Ambrose of Milan|Ambrose
 10004 Ambrosiaster
+10005 Anonymous pilgrim of Piacenza
 10006 Arnobius of Sicca|Arnobius
 10007 Augustine of Hippo
-10008 Popes (papal letters)|Papal decretal
+10008 Popes (papal letters)|Decretal
 10009 Bede the Venerable|Bede
 10010 John Cassian
 10011 Claudianus Mamertus
+10012 Commodian
 10013 Cyprian of Carthage|Cyprian
+10014 Cyprianus Gallus
+10015 Pseudo-Cyprian
 10016 Egeria and itineraries|Egeria (pilgrim)
 10017 Ennodius of Pavia|Magnus Felix Ennodius
 10018 Eucherius of Lyon
+10019 Pseudo-Eucherius|-
 10020 Eugippius
-10022 Evodius of Uzalis|Evodius of Uzali
+10021 Evagrius (monk)|-
+10022 Evodius of Uzalis|-
 10023 Faustus of Riez
 10024 Philastrius of Brescia|Philastrius
 10025 Firmicus Maternus|Julius Firmicus Maternus
 10026 Hilary of Poitiers
 10027 Hilary of Arles
+10028 Pseudo-Hilary|-
 10029 Juvencus
 10030 Lactantius
 10031 Lucifer of Cagliari
+10032 Mavortius|-
 10033 Optatus of Milevis|Optatus
 10034 Orientius
 10035 Paulus Orosius|Orosius
+10036 Pseudo-Paul (correspondence with Seneca)|Correspondence of Paul and Seneca
 10037 Paulinus of Nola
 10038 Paulinus of Pella
-10039 Paulinus of Périgueux
+10039 Paulinus of Périgueux|-
 10040 Peter the Deacon
 10041 Pontius the Deacon|Pontius of Carthage
+10042 Pomponius|-
 10043 Priscillian of Ávila|Priscillian
 10044 Proba|Faltonia Betitia Proba
 10045 Remigius of Auxerre
 10046 Rufinus of Aquileia|Tyrannius Rufinus
 10047 Ruricius of Limoges|Ruricius
 10048 Salvian of Marseille|Salvian
+10049 Secundinus the Manichaean|-
+10050 Sedulius|Coelius Sedulius
 10051 Sulpicius Severus
+10052 Pseudo-Sulpicius Severus|-
 10053 Theodosius (pilgrim)|De situ terrae sanctae
 10054 Marius Victorinus|Gaius Marius Victorinus
+10055 Claudius Marius Victor|Claudius Marius Victorius
 10056 Victor of Vita|Victor Vitensis
 10057 Victorinus of Poetovio|Victorinus of Pettau
+10058 Pseudo-Victor of Vita|-
+10059 Measurement of the Pontus (anonymous)|-
+10060 Pinytus of Knossos|Pinytus
+10063 Hegemonius
+10064 Anacharsis (letters)|-
+10065 Letters of Chion|-
+10066 Letters of Artaxerxes|-
+10067 Letter of Nicias|-
+10068 Philip II of Macedon
+10069 Letters of Phalaris|Epistles of Phalaris
+10070 Themistocles (letters)|-
+10071 Dionysius, son of Calliphon|-
+10072 Isidore of Charax
+10073 Pseudo-Arrian|-
+10074 Dionysius of Byzantium
+10075 Dionysius Periegetes
+10076 Summary of geography (anonymous)|-
+10077 Diogenianus of Heraclea|Diogenianus
+10078 Hipponax
+10079 Acts of John
+10080 Critias
+10081 Hymns found at Delphi|Delphic Hymns
 10082 Claudius Ptolemy|Ptolemy
+10083 Epicharmus|Epicharmus of Cos
+10084 Arius Didymus
+10085 Pseudo-Galen|-
 10086 Epicurus
+10087 Apollonius of Perga
 10088 Soranus of Ephesus
+10089 Gaius of Rome|Caius (presbyter)
+10090 Moschion (maxims)|-
+10091 Orphic fragments|-
+10092 Florentine Paradoxographer|-
+10093 Alexander, son of Numenius|Alexander Numenius
+10094 Aelius Theon
+10095 Tryphon (grammarian)
+10096 Alcidamas
+10097 Aspasius
 10098 Archytas of Tarentum|Archytas
+10099 Letters of Crates|-
 10100 Musonius Rufus|Gaius Musonius Rufus
+10101 Xenocrates of Chalcedon|Xenocrates
+10102 Letters of Socrates|-
+10103 Letters of the Socratics|-
+10104 Alciphron
+10105 Anonymus Londinensis
+10106 Aristophanes of Byzantium
 10107 Justin Martyr
+10109 Lesbonax (rhetorician)|Lesbonax
+10110 Crateuas|Crateuas (physician)
+10111 Adrianus of Tyre|Adrianus
+10112 Albinus|Albinus (philosopher)
+10113 Adamantius the Sophist|Adamantius (physician)
+10114 Cassius the Iatrosophist|-
+10115 Pseudo-Hippocrates|Hippocratic Corpus
+10116 Pseudo-Dioscorides|-
+10117 On barbarism and solecism (anonymous)|-
+10118 Anonymus Iamblichi|-
+10119 Antipater of Tarsus
+10120 Antiphon the Sophist|Sophistic works of Antiphon
+10121 Aristocles of Messene
+10122 Ariston of Chios|Aristo of Chios
+10123 Aristonicus of Alexandria
 10124 Chrysippus of Soli|Chrysippus
 10125 Cleanthes
+10126 Crantor
 10127 Democritus
+10128 Dialexeis (Double Arguments)|Dissoi logoi
+10129 Diogenes of Apollonia
+10130 Diogenes of Babylon
+10131 Letters of Diogenes|-
+10132 Dionysius of Corinth
+10133 Epimenides
+10134 Letters of Euripides|-
+10135 Hecataeus of Abdera
+10136 Hephaestion|Hephaestion (grammarian)
+10137 Heraclides Ponticus
+10138 Philo of Byblos
+10139 Hippias of Elis|Hippias
+10140 Iamblichus (novelist)
 10141 Irenaeus of Lyons|Irenaeus
+10142 Book of Enoch
+10143 Cyranides
+10144 Matron of Pitane
 10145 Numenius of Apamea
+10146 Oenomaus of Gadara
+10147 Sibylline Oracles
 10148 Parmenides
 10149 Philodemus of Gadara|Philodemus
 10150 Philolaus of Croton|Philolaus
+10151 Philoxenus of Alexandria
+10152 Polemon of Laodicea
 10153 Polycrates of Ephesus
+10154 Prodicus of Ceos|Prodicus
+10155 Elders of Alexandria|-
+10156 Serapion (astrologer)|-
+10157 Letters of Solon|-
+10158 Teles of Megara
+10159 Theodosius of Bithynia
+10160 Life of Hesiod (fragment)|-
+10161 Lives of the Prophets
+10162 Vettius Valens
+10163 Anonymous parodies|-
+10164 Heroic verses (anonymous)|-
+10165 Lives of Homer|Ancient accounts of Homer
 10166 Themistius
 10167 Eusebius of Caesarea|Eusebius
 10168 Epiphanius of Salamis
 10169 Gregory of Nazianzus
+10170 Geography of the sphere (anonymous)|-
 10171 Pappus of Alexandria
 10172 Athanasius of Alexandria
+10173 Dexippus (philosopher)
+10174 Acts of Thomas
 10175 Diophantus of Alexandria|Diophantus
+10176 Marcellus of Ancyra
 10177 Sozomen
+10178 Sallustius (philosopher)|-
+10179 Eunapius
 10180 Socrates Scholasticus|Socrates of Constantinople
 10181 Philostorgius
+10182 Iamblichus (alchemist)|-
+10183 Callinicus of Petra|Callinicus (sophist)
 10184 Libanius
+10185 Pseudo-Polemon|-
+10186 Paschal Chronicle|Chronicon Paschale
+10187 Tiberius the Rhetorician|-
+10188 Eusebius of Myndus
+10189 Damigeron|-
+10190 Musaeus of Eleusis|Musaeus of Athens
 10191 Anna Komnene
 10192 Evagrius Scholasticus
+10193 Gelasius of Cyzicus|Anonymus Cyzicenus
+10194 Mark the Deacon
+10195 Acts of Philip
+10196 Acts of Barnabas
+10197 Severus (philosopher)|-
+10198 On earthquakes (anonymous)|-
+10199 Syntipas
+10200 Theophylact of Ohrid
 10201 John Zonaras|Joannes Zonaras
+10202 Exegesis of the Theogony (anonymous)|-
+10203 Marcian of Heraclea
 10204 Simplicius|Simplicius of Cilicia
 10205 John Philoponus
 10206 Syrianus
+10207 Asclepius of Tralles
+10208 Olympiodorus the Younger
+10209 Elias (philosopher)|Elias (Greek scholar)
+10210 David the Invincible
+10211 Agathias
+10212 On Aristotle’s Rhetoric (anonymous)|-
+10213 On Aristotle’s Categories (anonymous)|-
+10214 Sophonias|Sophonias (commentator)
+10215 Eustratius of Nicaea
+10216 On the Nicomachean Ethics (anonymous)|-
+10217 Michael of Ephesus
 10218 Proclus
+10219 Vatican Paradoxographer|-
+10220 Eutocius|Eutocius of Ascalon
+10221 Marinus of Neapolis
+10222 Zosimus (historian)
+10223 Agathodaemon (alchemist)
 10224 Theodoret of Cyrus|Theodoret
 10225 Cyril of Alexandria
+10226 Catenae (New Testament)|Catena (biblical commentary)
+10227 Lives of Pindar|-
+10228 Paraphrases of Dionysius Periegetes|-
+10229 On the Sophistical Refutations (anonymous)|-
+10230 Scholia on Dionysius Periegetes|Scholia
+10231 Scholia on Euclid|Scholia
+10232 Scholia on Euripides|Scholia
+10233 Scholia on Homer|Scholia
+10234 Scholia on Isocrates|Scholia
+10235 Scholia on Lucian|Scholia
+10236 Scholia on Nicander|Scholia
+10237 Scholia on Pindar|Scholia
+10238 Scholia on Sophocles|Scholia
+10239 On the Posterior Analytics (anonymous)|-
+10240 Gregory II of Cyprus|Gregory II of Constantinople
+10241 Appendix of proverbs|-
+10242 Suda
+10243 Stephanus of Alexandria
 10244 Basil of Caesarea
+10245 Nonnus of Panopolis|Nonnus
 10246 John of Damascus
+10247 Colluthus of Lycopolis|Coluthus
+10248 Callistratus (sophist)
+10249 Greek Anthology
+10250 Heraclitus (Homeric Problems)|Heraclitus (commentator)
+10251 Athenaeus (poet)
+10252 Xenophon of Ephesus
+10253 Alexander Aetolus
+10254 Rufus (rhetorician)|-
+10255 Ammonius, son of Hermias|Ammonius Hermiae
+10256 Oppian of Apamea|Pseudo-Oppian
+10257 Hipparchus (tyrant)|Hipparchus (brother of Hippias)

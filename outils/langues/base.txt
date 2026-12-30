@@ -78,3 +78,4 @@ Papes et lettres pontificales (CSEL)=Popes and papal letters (CSEL)
 Égérie et itinéraires hiérosolymitains=Egeria and Jerusalem itineraries
 Pseudo-Paul (correspondance avec Sénèque)=Pseudo-Paul (correspondence with Seneca)
 Jean Cassien=John Cassian
+Hesiodus=Hesiod

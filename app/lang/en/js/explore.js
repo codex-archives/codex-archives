@@ -8,15 +8,15 @@ const getJSON = p => fetch('data/' + p).then(r => { if (!r.ok) throw new Error(p
 
 // ------------------------------------------------------------------ données communes
 const EVENTS = [
-  [-776, 'First Olympic Games'], [-753, 'Legendary founding of Rome'], [-594, 'Solon’s reforms in Athens'], [-586, 'Babylon captures Jerusalem'],
-  [-509, 'Beginning of the Roman Republic'], [-490, 'Battle of Marathon'], [-480, 'Salamis and Thermopylae'], [-431, 'Start of the Peloponnesian War'],
-  [-399, 'Death of Socrates'], [-387, 'Plato founds the Academy'], [-335, 'Aristotle founds the Lyceum'], [-331, 'Founding of Alexandria'], [-323, 'Death of Alexander the Great'],
-  [-280, 'Library of Alexandria (c.)'], [-264, 'Start of the Punic Wars'], [-167, 'Maccabean Revolt'], [-146, 'Destruction of Carthage and Corinth'],
-  [-63, 'Pompey takes Jerusalem'], [-44, 'Assassination of Caesar'], [-27, 'Augustus, first emperor'], [-4, 'Birth of Jesus (c.)'], [30, 'Crucifixion of Jesus (c.)'],
-  [49, 'Council of Jerusalem (Acts 15)'], [64, 'Fire of Rome, Nero’s persecution'], [70, 'Destruction of the Temple in Jerusalem'], [79, 'Eruption of Vesuvius'],
-  [132, 'Bar Kokhba Revolt'], [180, 'Death of Marcus Aurelius'], [250, 'Persecution under Decius'], [303, 'Great Persecution under Diocletian'], [313, 'Edict of Milan'],
-  [325, 'Council of Nicaea'], [330, 'Founding of Constantinople'], [380, 'Edict of Thessalonica'], [381, 'Council of Constantinople'], [410, 'Sack of Rome by Alaric'],
-  [431, 'Council of Ephesus'], [451, 'Council of Chalcedon'], [476, 'End of the Western Roman Empire'], [529, 'Closing of the school of Athens'], [553, 'Second Council of Constantinople'],
+  [-776, 'First Olympic Games', 'Ancient Olympic Games'], [-753, 'Legendary founding of Rome', 'Founding of Rome'], [-594, 'Solon’s reforms in Athens', 'Solon'], [-586, 'Babylon captures Jerusalem', 'Siege of Jerusalem (587 BC)'],
+  [-509, 'Beginning of the Roman Republic', 'Roman Republic'], [-490, 'Battle of Marathon', 'Battle of Marathon'], [-480, 'Salamis and Thermopylae', 'Battle of Salamis'], [-431, 'Start of the Peloponnesian War', 'Peloponnesian War'],
+  [-399, 'Death of Socrates', 'Trial of Socrates'], [-387, 'Plato founds the Academy', 'Platonic Academy'], [-335, 'Aristotle founds the Lyceum', 'Aristotle'], [-331, 'Founding of Alexandria', 'Alexandria'], [-323, 'Death of Alexander the Great', 'Alexander the Great'],
+  [-280, 'Library of Alexandria (c.)', 'Library of Alexandria'], [-264, 'Start of the Punic Wars', 'Punic Wars'], [-167, 'Maccabean Revolt', 'Maccabean Revolt'], [-146, 'Destruction of Carthage and Corinth', 'Third Punic War'],
+  [-63, 'Pompey takes Jerusalem', 'Siege of Jerusalem (63 BC)'], [-44, 'Assassination of Caesar', 'Assassination of Julius Caesar'], [-27, 'Augustus, first emperor', 'Augustus'], [-4, 'Birth of Jesus (c.)', 'Nativity of Jesus'], [30, 'Crucifixion of Jesus (c.)', 'Crucifixion of Jesus'],
+  [49, 'Council of Jerusalem (Acts 15)', 'Council of Jerusalem'], [64, 'Fire of Rome, Nero’s persecution', 'Great Fire of Rome'], [70, 'Destruction of the Temple in Jerusalem', 'Siege of Jerusalem (70 CE)'], [79, 'Eruption of Vesuvius', 'Eruption of Mount Vesuvius in 79 AD'],
+  [132, 'Bar Kokhba Revolt', 'Bar Kokhba Revolt'], [180, 'Death of Marcus Aurelius', 'Marcus Aurelius'], [250, 'Persecution under Decius', 'Decian persecution'], [303, 'Great Persecution under Diocletian', 'Diocletianic Persecution'], [313, 'Edict of Milan', 'Edict of Milan'],
+  [325, 'Council of Nicaea', 'First Council of Nicaea'], [330, 'Founding of Constantinople', 'Constantinople'], [380, 'Edict of Thessalonica', 'Edict of Thessalonica'], [381, 'Council of Constantinople', 'First Council of Constantinople'], [410, 'Sack of Rome by Alaric', 'Sack of Rome (410)'],
+  [431, 'Council of Ephesus', 'Council of Ephesus'], [451, 'Council of Chalcedon', 'Council of Chalcedon'], [476, 'End of the Western Roman Empire', 'Fall of the Western Roman Empire'], [529, 'Closing of the school of Athens', 'Platonic Academy'], [553, 'Second Council of Constantinople', 'Second Council of Constantinople'],
 ];
 const REGIONS = [
   ['ATTICA', 38.15, 23.6], ['BOEOTIA', 38.5, 23.0], ['PELOPONNESE', 37.4, 22.2], ['MACEDONIA', 40.9, 22.5], ['THRACE', 41.6, 25.8], ['IONIA', 38.3, 27.6],
@@ -43,7 +43,7 @@ async function data() {
 }
 const siglum = id => id.startsWith('P') ? '𝔓' + id.slice(1) : ({ '01': 'א 01', '02': 'A 02', '03': 'B 03', '04': 'C 04', '05': 'D 05', '032': 'W 032', '029': 'T 029' })[id] || id;
 const MS_WIKI = { '01': 'Codex Sinaiticus', '02': 'Codex Alexandrinus', '03': 'Codex Vaticanus', '04': 'Codex Ephraemi Rescriptus', '05': 'Codex Bezae', '032': 'Codex Washingtonianus', '029': 'Codex Borgianus' };
-const msWiki = id => MS_WIKI[id] || (id.startsWith('P') ? 'Papyri ' + id.slice(1) : 'Uncial ' + id);
+const msWiki = id => MS_WIKI[id] || (id.startsWith('P') ? 'Papyrus ' + id.slice(1) : 'Uncial ' + id);
 function msOrigin(id, m) {
   const s = (m.places || []).map(p => `${p.inst} ${p.shelf}`).join(' ');
   if (id === '01') return { place: 'Saint Catherine’s Monastery, Sinai (place of discovery)', lat: 28.56, lon: 33.98 };
@@ -60,20 +60,17 @@ const cent = y => y < 0 ? -Math.ceil(-y / 100) : Math.floor((y - 1) / 100) + 1;
 
 // ------------------------------------------------------------------ fiche (frise et carte)
 const wikiCache = {};
+// la page notée ou rien : une recherche tombait parfois sur un autre sujet
 async function wikiSummary(title, lang = 'fr') {
   if (!title) return null;
-  const key = `wiki2:${lang}:${title}`;
+  title = title.replace(/’/g, "'");
+  const key = `wiki3:${lang}:${title}`;
   if (wikiCache[key]) return wikiCache[key];
   try { const c = localStorage.getItem(key); if (c) return (wikiCache[key] = JSON.parse(c)); } catch (e) { /* rien */ }
   const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 6000);
   try {
-    let r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`, { signal: ctrl.signal });
-    if (!r.ok) {
-      const s = await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(title)}&srlimit=1&format=json&origin=*`, { signal: ctrl.signal }).then(x => x.json());
-      const t = s && s.query && s.query.search[0] && s.query.search[0].title; if (!t) return null;
-      r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, '_'))}`, { signal: ctrl.signal });
-      if (!r.ok) return null;
-    }
+    const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`, { signal: ctrl.signal });
+    if (!r.ok) return r.status === 404 ? null : { offline: true };
     const j = await r.json();
     const out = { title: j.title, extract: j.extract, url: j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page };
     if (!out.extract) return null;
@@ -104,7 +101,7 @@ function infoAuthor(box, a) {
     $('.info-works', box).innerHTML = `<h4>${ws.length} work${ws.length > 1 ? 's' : ''} in the library</h4>` + ws.slice(0, 30).map(w => `<button class="info-w" data-id="${w.id}">${icon('book-open', 14)} ${esc(w.title)}</button>`).join('') + (ws.length > 30 ? `<p class="muted">… and ${ws.length - 30} more</p>` : '');
     $$('.info-w', box).forEach(b => b.onclick = () => window.LibUI.openWork(+b.dataset.id, 0));
   });
-  wikiBlock(box, a.wiki || a.fr, 'en');
+  wikiBlock(box, a.wiki, 'en');
 }
 function infoMs(box, m) {
   const places = (m.places || []).map(p => `<li>${esc(p.inst)}, ${esc(p.city)} <span class="muted">(${esc(p.shelf)})</span></li>`).join('');
@@ -119,7 +116,7 @@ function infoMs(box, m) {
   $('.info-x', box).onclick = () => { box.innerHTML = ''; box.classList.remove('open'); };
   $('#info-open-ms', box).onclick = () => window.TA.openMs(m.id);
   box.classList.add('open');
-  wikiBlock(box, msWiki(m.id), 'fr');
+  wikiBlock(box, msWiki(m.id), 'en');
 }
 function infoCouncil(box, c) {
   box.innerHTML = `<button class="info-x" title="Close">${icon('x', 16)}</button><div class="info-kind conc">Council</div><h3>${esc(c.fr)}</h3>
@@ -129,13 +126,13 @@ function infoCouncil(box, c) {
   $('.info-x', box).onclick = () => { box.innerHTML = ''; box.classList.remove('open'); };
   box.classList.add('open');
   $$('.info-w[data-a]', box).forEach(b => b.onclick = () => window.lib && window.lib.call('works', { author_id: c.id, coll: 'councils' }).then(ws => { const w = ws && (ws.find(w => w.title === c.docs[+b.dataset.i]) || ws[0]); if (w) window.LibUI.openWork(w.id, 0); }));
-  wikiBlock(box, c.fr.replace(/\s*\(\d+\)/, '') + ' (' + c.year + ')', 'en');
+  wikiBlock(box, c.wiki, 'en');
 }
 function infoEvent(box, ev) {
   box.innerHTML = `<button class="info-x" title="Close">${icon('x', 16)}</button><div class="info-kind ev">Historical landmark</div><h3>${esc(ev[1])}</h3><p>${esc(yearLabel(ev[0]))}</p><div class="wiki"></div>`;
   $('.info-x', box).onclick = () => { box.innerHTML = ''; box.classList.remove('open'); };
   box.classList.add('open');
-  wikiBlock(box, ev[1].replace(/\s*\(vers\)/, ''), 'fr');
+  wikiBlock(box, ev[2], 'en');
 }
 
 // ================================================================== FRISE
@@ -174,7 +171,7 @@ function drawTL() {
   const f = (window.Greek ? Greek.plain : s => s.toLowerCase())(TL.filter || '');
   const match = s => !f || (window.Greek ? Greek.plain(s) : s.toLowerCase()).includes(f);
   const sections = [];
-  if (TL.layers.has('ev')) sections.push({ key: 'ev', title: 'Historical landmarks', items: EVENTS.filter(e => match(e[1])).map((e, i) => ({ s: e[0], e: e[0], label: e[1], ref: i, kind: 'ev' })) });
+  if (TL.layers.has('ev')) sections.push({ key: 'ev', title: 'Historical landmarks', items: EVENTS.filter(e => match(e[1])).map(e => ({ s: e[0], e: e[0], label: e[1], ref: EVENTS.indexOf(e), kind: 'ev' })) });
   if (TL.layers.has('conc')) sections.push({ key: 'conc', title: 'Councils', items: DATA.C.filter(c => match(c.fr)).map(c => ({ s: c.year, e: c.year, label: c.fr, ref: c.id, kind: 'conc' })) });
   if (TL.layers.has('mss')) sections.push({ key: 'mss', title: 'Manuscripts of the New Testament', items: M.filter(m => m.range && match(siglum(m.id) + ' ' + (m.loc || ''))).sort((a, b) => a.range[0] - b.range[0]).map(m => ({ s: m.range[0], e: m.range[1], label: siglum(m.id), ref: m.id, kind: 'mss' })) });
   if (TL.layers.has('grc')) sections.push({ key: 'grc', title: 'Greek authors', items: A.filter(a => a.kind === 'grc' && a.s != null && match(a.fr + ' ' + (a.place || ''))).sort((a, b) => a.s - b.s || a.e - b.e).map(a => ({ s: a.s, e: a.e ?? a.s, label: a.fr, ref: a.id, kind: 'grc' })) });
@@ -184,7 +181,7 @@ function drawTL() {
   let axis = '';
   for (let y = Math.ceil(TL.min / step) * step; y <= TL.max; y += step) {
     const major = y % 100 === 0 || step >= 100;
-    axis += `<div class="tl-tick ${major ? 'major' : ''}" style="left:${X(y)}px"><span>${y === 0 ? '1' : y < 0 ? -y + ' av.' : y}</span></div>`;
+    axis += `<div class="tl-tick ${major ? 'major' : ''}" style="left:${X(y)}px"><span>${y === 0 ? '1' : y < 0 ? -y + ' BC' : y}</span></div>`;
   }
   let html = `<div class="tl-inner" style="width:${W}px"><div class="tl-axis">${axis}</div><div class="tl-now" style="left:${X(1)}px" title="Beginning of the Christian era"></div>`;
   let top = 34;
