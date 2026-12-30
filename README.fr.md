@@ -42,6 +42,10 @@ Au premier lancement, le dictionnaire Bailly se prépare sur ton PC pendant quel
 ![Lexique](captures/lexique.png)
 ![Interlinéaire](captures/interlineaire.png)
 
+**Onze thèmes, chacun en clair et en sombre.** Sept ont leur propre décor antique. En voici six.
+
+![Six thèmes](captures/themes.png)
+
 ## Limites à connaître
 
 - Beaucoup de traductions viennent de livres anciens numérisés, lus par une machine puis mis en face du texte automatiquement. Il reste des fautes de lecture, des passages manquants et des décalages. Personne n’a tout relu : pour un travail sérieux, vérifie dans une édition imprimée.

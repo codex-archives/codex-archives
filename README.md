@@ -42,6 +42,10 @@ The program opens in French on a French Windows and in English everywhere else. 
 
 ![Interlinear](captures/interlinear-en.png)
 
+**Eleven themes, each in light and dark.** Seven have their own ancient decor. Here are six of them.
+
+![Six themes](captures/themes-en.png)
+
 ## Known limits
 
 - Many translations come from old scanned books, read by a machine and then matched to the original text automatically. Reading errors, missing passages and misalignments remain. Nobody has proofread everything: for serious work, check a printed edition.
