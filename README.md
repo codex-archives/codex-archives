@@ -1,84 +1,57 @@
 # Codex Archives
 
-*[English version](README.en.md)*
+*[Version française](README.fr.md)*
 
-Une bibliothèque de textes antiques pour Windows, gratuite et utilisable hors connexion : le Nouveau Testament grec, ses manuscrits et ses variantes, les auteurs grecs et latins, les conciles et les Pères de l’Église.
+A library of ancient texts for Windows, free and usable offline: the Greek New Testament, its manuscripts and variants, Greek and Latin authors, the councils and the Church Fathers. The interface is available in English and French.
 
-![Accueil](captures/accueil.png)
+![Home](captures/home-en.png)
 
-## Installer
+## Install
 
-1. Ouvre la page [Releases](../../releases/latest) et télécharge `Codex-Archives-1.0.0-windows.zip` (environ 1 Go).
-2. Décompresse tout le dossier. Il faut environ 3 Go libres, zip compris.
-3. Lance `CodexArchives.exe`.
+1. Open the [Releases](../../releases/latest) page and download `Codex-Archives-1.0.0-windows.zip` (about 1 GB).
+2. Extract the whole folder. You need about 3 GB of free space, zip included.
+3. Run `CodexArchives.exe`.
 
-**Windows affichera sans doute « Windows a protégé votre ordinateur ».** Le programme n’a pas de signature payante, c’est pour ça. Clique sur « Informations complémentaires », puis « Exécuter quand même ». Tu peux d’abord comparer l’empreinte SHA-256 du fichier avec celle de la page de téléchargement :
+**Windows will probably show “Windows protected your PC”.** That is because the program has no paid signature. Click “More info”, then “Run anyway”. You can first compare the file’s SHA-256 hash with the one on the download page:
 
 ```powershell
 Get-FileHash .\Codex-Archives-1.0.0-windows.zip
 ```
 
-Au premier lancement, le dictionnaire Bailly se prépare sur ton PC pendant quelques secondes. Ça n’arrive qu’une fois.
+On first launch, the Bailly dictionary is prepared on your PC for a few seconds. This only happens once.
 
-## Ce qu’il y a dedans
+The program opens in French on a French Windows and in English everywhere else. To change it, click “EN” at the top right.
 
-- **Nouveau Testament** : sept éditions grecques et la Vulgate, dix traductions françaises et anglaises, interlinéaire mot à mot, variantes, 130 manuscrits anciens.
-- **Bibliothèque** : plus de 530 auteurs, 2 464 œuvres, 39 millions de mots en grec et en latin, avec recherche par forme et par lemme. Environ 1 290 œuvres ont une traduction anglaise et 1 020 une traduction française, parfois incomplète.
-- **Dictionnaires** : Bailly 2020 (grec-français), LSJ (grec-anglais), Lewis & Short (latin-anglais).
-- **Pères et conciles** : 1 109 œuvres des Pères, leurs commentaires verset par verset, les sept premiers conciles œcuméniques.
-- **Deux langues** : l’interface est en français et en anglais. Le bouton « FR » en haut à droite permet de changer.
-- **Pour explorer** : carte, frise chronologique, formation du Nouveau Testament, notes et tableaux personnels.
+## What’s inside
 
-![Lexique](captures/lexique.png)
-![Interlinéaire](captures/interlineaire.png)
+- **New Testament**: seven Greek editions and the Vulgate, ten French and English translations, word-for-word interlinear, variants, 130 ancient manuscripts.
+- **Library**: more than 530 authors, 2,464 works, 39 million words in Greek and Latin, searchable by form and by lemma. About 1,290 works have an English translation and 1,020 a French one, sometimes incomplete.
+- **Dictionaries**: LSJ (Greek-English), Lewis & Short (Latin-English), Bailly 2020 (Greek-French).
+- **Fathers and councils**: 1,109 works by the Fathers, their verse-by-verse comments, the first seven ecumenical councils.
+- **To explore**: map, timeline, formation of the New Testament, personal notes and boards.
 
-## Limites à connaître
+![Interlinear](captures/interlinear-en.png)
 
-- Beaucoup de traductions viennent de livres anciens numérisés, lus par une machine puis mis en face du texte automatiquement. Il reste des fautes de lecture, des passages manquants et des décalages. Personne n’a tout relu : pour un travail sérieux, vérifie dans une édition imprimée.
-- Certaines traductions sont dans le domaine public aux États-Unis, mais peut-être pas dans ton pays. Voir [LICENCES.txt](LICENCES.txt).
-- Certaines traductions, françaises et anglaises, sont des traductions automatiques qui n’ont pas été relues par un spécialiste. Elles sont signalées dans le programme.
-- Les commentaires et les écrits des Pères sont en anglais.
-- L’interface anglaise est une traduction automatique, non relue par un spécialiste.
-- Le sens court affiché sous chaque mot est le premier sens du dictionnaire. Ce n’est pas toujours celui du passage.
+## Known limits
 
-Une erreur dans un texte, une référence ou une licence ? Ouvre une [issue](../../issues).
+- Many translations come from old scanned books, read by a machine and then matched to the original text automatically. Reading errors, missing passages and misalignments remain. Nobody has proofread everything: for serious work, check a printed edition.
+- Some translations are in the public domain in the United States but may not be in your country. See [LICENCES.txt](LICENCES.txt).
+- The English interface is a machine translation that has not been reviewed by a specialist. Some French and English translations of texts are also machine translations, not reviewed by a specialist; they are marked in the program.
+- Not every work has an English translation. The Bailly dictionary is in French.
+- The short meaning shown under each word is the first sense in the dictionary. It is not always the sense of the passage.
 
-## Connexion internet
+Found a mistake in a text, a reference or a license? Open an [issue](../../issues).
 
-Le programme marche sans connexion. Il se connecte seulement pour vérifier à chaque lancement s’il existe une nouvelle version (GitHub) et si son moteur est à jour (registry.npmjs.org), ce qui se désactive dans les paramètres, pour télécharger le dictionnaire du correcteur orthographique (serveur de Google, une seule fois), et pour les pages que tu ouvres toi-même : actualités, résumés Wikipédia, photos de manuscrits.
+## Internet connection
 
-## Sécurité
+The program works offline. It only connects to check at each launch whether a new version exists (GitHub) and whether its engine is up to date (registry.npmjs.org), which can be turned off in the settings; to download the spell-checker dictionary (Google server, once); and for pages you open yourself: news, Wikipedia summaries, manuscript photos.
 
-Les documents que tu importes sont nettoyés avant d’être affichés, et le programme n’installe jamais rien tout seul. À chaque lancement, il vérifie que ses fichiers sont intacts ; le résultat s’affiche dans les paramètres. Le détail, les limites et la façon de signaler une faille sont dans [SECURITY.md](SECURITY.md).
+## Security
 
-## Licences
+Documents you import are cleaned before being displayed, and the program never installs anything by itself. Details, limits and how to report a vulnerability are in [SECURITY.md](SECURITY.md) (in French).
 
-Le **code** est sous [GPL-3.0-or-later](LICENSE) : tu peux le reprendre et le modifier, à condition que ta version reste libre elle aussi.
+## Licenses
 
-Les **données** gardent chacune leur licence. Le détail est dans [LICENCES.txt](LICENCES.txt) et dans la page « Sources et licences » du programme. Certaines interdisent l’usage commercial (LASLA, PROIEL, Fourth Century Christianity, Bailly 2020). Le programme complet ne peut donc pas être vendu.
+The **code** is under [GPL-3.0-or-later](LICENSE). Each **data** source keeps its own license, listed in [LICENCES.txt](LICENCES.txt) and on the program’s “Sources and licenses” page. Some of them forbid commercial use (LASLA, PROIEL, Fourth Century Christianity, Bailly 2020), so the complete program cannot be sold.
 
-Le Bailly 2020 est fourni dans son fichier d’origine, sans modification. © Gérard Gréco, André Charbonnet, Mark De Wilde, Bernard Maréchal, CC BY-NC-ND 4.0.
-
-## Lancer depuis le code
-
-Il faut Node.js. Les bases de textes sont trop lourdes pour le dépôt : prends les fichiers `.sqlite` dans `resources/app/data` du zip Windows et copie-les dans `app/data`.
-
-```bash
-npm install
-npm start
-```
-
-Les bibliothèques de `app/vendor` sont les fichiers officiels, copiés sans changement. Pour les mettre à jour ou vérifier qu’elles n’ont pas bougé :
-
-```bash
-npm run bibliotheques              # compare
-npm run bibliotheques -- --copier  # remplace par les versions de package.json
-```
-
-## Dons
-
-Codex Archives est gratuit et le restera. Un don ne débloque rien, il aide seulement le projet à avancer.
-
-## Traduire l’interface
-
-Le code est écrit en français. Les textes anglais sont dans `outils/langues/en.json` (français → anglais). Après une modification des textes, `npm run langues` refait le dossier `app/lang/en` et signale ce qui n’est pas traduit. Ne modifie pas ce dossier à la main.
+Bailly 2020 is shipped as its original file, unmodified. © Gérard Gréco, André Charbonnet, Mark De Wilde, Bernard Maréchal, CC BY-NC-ND 4.0.
