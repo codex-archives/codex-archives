@@ -23,7 +23,7 @@ Au premier lancement, le dictionnaire Bailly se prépare sur ton PC pendant quel
 ## Ce qu’il y a dedans
 
 - **Nouveau Testament** : sept éditions grecques et la Vulgate, dix traductions françaises et anglaises, interlinéaire mot à mot, variantes, 130 manuscrits anciens.
-- **Bibliothèque** : plus de 530 auteurs, 2 464 œuvres, 39 millions de mots en grec et en latin, avec recherche par forme et par lemme. Environ 1 290 œuvres ont une traduction anglaise et 1 020 une traduction française, parfois incomplète.
+- **Bibliothèque** : plus de 530 auteurs, 2 443 œuvres, 39 millions de mots en grec et en latin, avec recherche par forme et par lemme. Environ 1 280 œuvres ont une traduction anglaise et 1 020 une traduction française, parfois incomplète.
 - **Dictionnaires** : Bailly 2020 (grec-français), LSJ (grec-anglais), Lewis & Short (latin-anglais).
 - **Pères et conciles** : 1 109 œuvres des Pères, leurs commentaires verset par verset, les sept premiers conciles œcuméniques.
 - **Deux langues** : l’interface est en français et en anglais. Le bouton « FR » en haut à droite permet de changer.

@@ -25,7 +25,7 @@ The program opens in French on a French Windows and in English everywhere else. 
 ## What’s inside
 
 - **New Testament**: seven Greek editions and the Vulgate, ten French and English translations, word-for-word interlinear, variants, 130 ancient manuscripts.
-- **Library**: more than 530 authors, 2,464 works, 39 million words in Greek and Latin, searchable by form and by lemma. About 1,290 works have an English translation and 1,020 a French one, sometimes incomplete.
+- **Library**: more than 530 authors, 2,443 works, 39 million words in Greek and Latin, searchable by form and by lemma. About 1,280 works have an English translation and 1,020 a French one, sometimes incomplete.
 - **Dictionaries**: LSJ (Greek-English), Lewis & Short (Latin-English), Bailly 2020 (Greek-French).
 - **Fathers and councils**: 1,109 works by the Fathers, their verse-by-verse comments, the first seven ecumenical councils.
 - **To explore**: map, timeline, formation of the New Testament, personal notes and boards.

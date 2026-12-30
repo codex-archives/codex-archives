@@ -321,7 +321,7 @@ function drawMap() {
     if (g.items.length >= 3 || MP.k > 3) marks += `<text class="mk-lbl" x="${x + o[0] / 2 + r / 2 + 2}" y="${y + o[1] / 2 - r / 2}">${esc(g.name.split(/[(—,]/)[0].trim())}</text>`;
   }
   $('#map-marks').innerHTML = marks;
-  { const nm = M.length, np = M.filter(m => MP.msMode === 'origin' ? m.origin : (m.places || []).some(p => p.geo)).length, na = Object.values(DATA.A).filter(a => !a.lat).length; const nt = $('#map-note'); if (nt) nt.textContent = `${np} / ${nm} manuscrits localisés · ${na} œuvres anonymes sans lieu connu`; }
+  { const nm = M.length, np = M.filter(m => MP.msMode === 'origin' ? m.origin : (m.places || []).some(p => p.geo)).length, na = Object.values(DATA.A).filter(a => !a.lat).length; const nt = $('#map-note'); if (nt) nt.textContent = `${np} / ${nm} manuscrits localisés · ${na} auteurs ou textes sans lieu connu`; }
   let lbl = '';
   if (MP.layers.has('reg')) {
     const BIG = new Set(['GAULE', 'HISPANIE', 'GERMANIE', 'ITALIE', 'ÉGYPTE', 'ARABIE', 'SYRIE', 'PERSE', 'SARMATIE', 'SCYTHIE', 'LIBYE', 'BRETAGNE', 'ASIE', 'MÉSOPOTAMIE', 'INDE', 'ÉTHIOPIE', 'ARABIE HEUREUSE', 'DACIE', 'AFRIQUE', 'MAURÉTANIE']);

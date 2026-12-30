@@ -73,9 +73,10 @@ function renderAuthors() {
   if (L.coll === 'councils' && L.sort === 'name') list.sort((a, b) => (a.start ?? 9999) - (b.start ?? 9999));
   else if (L.sort === 'date') list.sort((a, b) => (a.start ?? 9999) - (b.start ?? 9999));
   else if (L.sort === 'size') list.sort((a, b) => b.ntok - a.ntok);
+  else list.sort((a, b) => authorName(a).localeCompare(authorName(b)));
   const box = $('#lib-authors');
   box.innerHTML = list.slice(0, 600).map(a => `<div class="lib-author" data-id="${a.id}">
-      <button class="lib-a"><span class="lang-tag ${a.lang}">${a.lang === 'grc' ? 'GR' : 'LA'}</span><span class="nm">${esc(authorName(a))}</span><span class="a-cats">${(a.cats || '').split(',').slice(0, 3).map(catIcon).join('')}</span><small>${esc(dateLabel(a.start, a.end))}${a.nworks > 1 ? ` · ${a.nworks} ${L.coll === 'councils' ? 'documents' : 'œuvres'}` : ''}${a.n_fr ? ' · FR' : ''}${a.n_en ? ' · EN' : ''}</small></button>
+      <button class="lib-a"><span class="lang-tag ${a.lang}">${a.lang === 'grc' ? 'GR' : 'LA'}</span><span class="nm">${esc(authorName(a))}</span><span class="a-cats">${(a.cats || '').split(',').slice(0, 3).map(catIcon).join('')}</span><small>${[esc(dateLabel(a.start, a.end)), a.nworks > 1 && `${a.nworks} ${L.coll === 'councils' ? 'documents' : 'œuvres'}`, a.n_fr && 'FR', a.n_en && 'EN'].filter(Boolean).join(' · ')}</small></button>
       <div class="lib-works"></div></div>`).join('') + (list.length > 600 ? `<p class="muted">… ${list.length - 600} de plus : affine le filtre.</p>` : '');
   $$('.lib-a', box).forEach(b => b.onclick = async () => {
     const wrap = b.parentElement, works = $('.lib-works', wrap);
@@ -88,7 +89,7 @@ function renderAuthors() {
   // œuvres qui correspondent au filtre (titres)
   if (f.length >= 3 && L.coll === '') call('works', { q: L.filter, lang: L.lang }).then(ws => {
     const hits = ws.filter(w => Greek.plain(w.title).includes(f)).slice(0, 40);
-    if (hits.length) box.insertAdjacentHTML('afterbegin', `<div class="lib-hits"><h4>Œuvres</h4>${hits.map(w => `<button class="lib-w" data-id="${w.id}">${esc(w.title)}<small>${esc(w.author)}</small></button>`).join('')}</div>`);
+    if (hits.length) box.insertAdjacentHTML('beforeend', `<div class="lib-hits"><h4>Œuvres</h4>${hits.map(w => `<button class="lib-w" data-id="${w.id}">${esc(w.title)}<small>${esc(authorName({ id: w.author_id, name: w.author }))}</small></button>`).join('')}</div>`);
     $$('.lib-hits .lib-w', box).forEach(x => x.onclick = () => openWork(+x.dataset.id, 0));
   });
 }
