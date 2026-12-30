@@ -29,6 +29,16 @@ Au premier lancement, le dictionnaire Bailly se prépare sur ton PC pendant quel
 - **Deux langues** : l’interface est en français et en anglais. Le bouton « FR » en haut à droite permet de changer.
 - **Pour explorer** : carte, frise chronologique, formation du Nouveau Testament, notes et tableaux personnels.
 
+**Une carte interactive du monde antique.** D’où viennent les auteurs, où se sont tenus les conciles, où sont gardés les manuscrits.
+
+![Carte du monde antique](captures/carte.png)
+
+**130 manuscrits du Nouveau Testament, transcrits.** Ici le papyrus 46, l’une des plus anciennes copies des lettres de Paul. Les lettres perdues dans les trous sont en gris.
+
+![Papyrus 46](captures/manuscrit.png)
+
+**Le lexique et l’interlinéaire mot à mot.**
+
 ![Lexique](captures/lexique.png)
 ![Interlinéaire](captures/interlineaire.png)
 

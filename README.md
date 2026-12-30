@@ -30,6 +30,16 @@ The program opens in French on a French Windows and in English everywhere else. 
 - **Fathers and councils**: 1,109 works by the Fathers, their verse-by-verse comments, the first seven ecumenical councils.
 - **To explore**: map, timeline, formation of the New Testament, personal notes and boards.
 
+**An interactive map of the ancient world.** Where the authors came from, where the councils met and where the manuscripts are kept today.
+
+![Map of the ancient world](captures/map-en.png)
+
+**130 New Testament manuscripts, transcribed.** Here Papyrus 46, one of the oldest copies of Paul’s letters. Letters lost in the gaps are shown in grey.
+
+![Papyrus 46](captures/manuscript-en.png)
+
+**Word-for-word interlinear.** The meaning and the form under each word.
+
 ![Interlinear](captures/interlinear-en.png)
 
 ## Known limits
