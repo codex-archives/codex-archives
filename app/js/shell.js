@@ -9,7 +9,7 @@ const host = window.appHost || null;
 
 // ================================================================== préférences
 const PREF_DEF = {
-  startView: 'home', rotate: false, libMode: 'par', libTrl: 'fr', libGl: 'fr',
+  startView: 'home', rotate: false, libMode: 'inter', libTrl: 'fr', libGl: 'fr',
   ntMode: 'inter', ntTr: 'LSG', ntGl: 'fr', firstLang: 'fr', inkKeep: false, confirmDelete: true, mapLayers: null, fontScale: 1, greekScale: 1, lineH: 1.55,
 };
 const P = Object.assign({}, PREF_DEF);
@@ -141,7 +141,7 @@ function renderSettings() {
     ${chk('p-translit', S.translit, 'Ligne de prononciation dans l’interlinéaire')} ${chk('p-morph', S.morph, 'Morphologie dans l’interlinéaire')}
   </div></section>
   <section class="set-sec"><h3>${icon('library-big', 16)} Bibliothèque</h3><div class="set-rows">
-    <label>Affichage ${sel('p-libmode', [['par', 'parallèle'], ['inter', 'interlinéaire'], ['orig', 'texte original seul']], Prefs.get('libMode'))}</label>
+    <label>Affichage ${sel('p-libmode', [['par', 'parallèle'], ['inter', 'interlinéaire'], ['orig', 'texte original seul']], (window.LibUI && window.LibUI.mode()) || Prefs.get('libMode'))}</label>
     <label>Traduction ${sel('p-libtrl', [['fr', 'français d’abord'], ['en', 'anglais d’abord']], Prefs.get('libTrl'))}</label>
     <label>Ligne de sens ${sel('p-libgl', [['fr', 'français'], ['en', 'anglais']], Prefs.get('libGl'))}</label>
   </div></section>

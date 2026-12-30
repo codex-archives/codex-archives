@@ -7,9 +7,10 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const call = (op, args) => window.lib.call(op, args).then(r => { if (r && r.error) throw new Error(r.error); return r; });
 const HAS = !!window.lib;
 
-const L = { ov: { fr: {}, en: {} }, lang: '', filter: '', sort: 'name', wid: 0, work: null, from: 0, mode: 'par', gl: 'fr', trl: 'fr', orig: '', coll: '', cat: '', lemmas: {}, rows: [], tr: {}, authors: [], cats: [] };
-try { Object.assign(L, window.Valide.state(JSON.parse(localStorage.getItem('ta-lib') || '{}'), L), { rows: [], tr: {}, lemmas: {}, authors: [], cats: [], coll: '', cat: '' }); } catch (e) { /* rien */ }
-const save = () => { try { localStorage.setItem('ta-lib', JSON.stringify({ lang: L.lang, sort: L.sort, wid: L.wid, from: L.from, mode: L.mode, gl: L.gl, trl: L.trl, orig: L.orig })); } catch (e) { /* rien */ } };
+const L = { ov: { fr: {}, en: {} }, lang: '', filter: '', sort: 'name', wid: 0, work: null, from: 0, mode: 'inter', gl: 'fr', trl: 'fr', orig: '', coll: '', cat: '', lemmas: {}, rows: [], tr: {}, authors: [], cats: [] };
+// « vue » et non plus « mode » : l'ancien choix gardé valait « parallèle » chez tous, l'interlinéaire devient le choix d'origine
+try { const s = JSON.parse(localStorage.getItem('ta-lib') || '{}'); s.mode = s.vue; Object.assign(L, window.Valide.state(s, L), { rows: [], tr: {}, lemmas: {}, authors: [], cats: [], coll: '', cat: '' }); } catch (e) { /* rien */ }
+const save = () => { try { localStorage.setItem('ta-lib', JSON.stringify({ lang: L.lang, sort: L.sort, wid: L.wid, from: L.from, vue: L.mode, gl: L.gl, trl: L.trl, orig: L.orig })); } catch (e) { /* rien */ } };
 
 const dateLabel = (s, e) => {
   const f = y => y == null ? '' : y < 0 ? `${-y} av. J.-C.` : `${y}`;
@@ -179,9 +180,12 @@ function renderReader() {
   if (mode() === 'orig') {
     html = `<div class="lib-prose">` + L.rows.map((r, pi) => `<div class="lp ${rowCls(r)}" id="lp${r.ord}"><span class="lref">${esc(r.ref)}</span>${noAlt(r)}<span class="ltxt">${lineHtml(r, pi, rowLang(r))}</span></div>`).join('') + '</div>';
   } else if (mode() === 'par') {
-    html = `<div class="lib-par">` + L.rows.map((r, pi) => {
-      const tid = trId(r); const tr = tid ? (tid !== lastTr ? L.tr[tid] : null) : ovTr(r); if (tid) lastTr = tid;
-      return `<div class="lp-row" id="lp${r.ord}"><div class="${rowCls(r)}"><span class="lref">${esc(r.ref)}</span>${noAlt(r)}${lineHtml(r, pi, rowLang(r))}</div><div class="trans">${tr ? `<span class="lref">${esc(tr.ref)}</span>${trTag(tr)}${esc(tr.text)}${tr.src ? `<span class="tr-src">${esc(tr.src)}</span>` : ''}` : ''}</div></div>`;
+    // une phrase traduite couvre souvent plusieurs vers : elle est mise en face de tout son groupe, sans case vide
+    const grp = [];
+    L.rows.forEach((r, pi) => { const tid = trId(r), g = grp[grp.length - 1]; if (tid && g && g.tid === tid) g.rows.push([r, pi]); else grp.push({ tid, rows: [[r, pi]] }); });
+    html = `<div class="lib-par">` + grp.map(({ tid, rows }) => {
+      const tr = tid ? (tid !== lastTr ? L.tr[tid] : null) : ovTr(rows[0][0]); if (tid) lastTr = tid;
+      return `<div class="lp-row"><div>${rows.map(([r, pi]) => `<div class="${rowCls(r)}" id="lp${r.ord}"><span class="lref">${esc(r.ref)}</span>${noAlt(r)}${lineHtml(r, pi, rowLang(r))}</div>`).join('')}</div><div class="trans">${tr ? `<span class="lref">${esc(tr.ref)}</span>${trTag(tr)}${esc(tr.text)}${tr.src ? `<span class="tr-src">${esc(tr.src)}</span>` : ''}` : ''}</div></div>`;
     }).join('') + '</div>';
   } else {
     html = `<div class="inter">` + L.rows.map((r, pi) => {
@@ -195,7 +199,9 @@ function renderReader() {
           (rowLang(r) === 'grc' ? `<span class="itr">${esc(Greek.translit(t[0]))}</span>` : '') +
           `<span class="im" title="${esc(morphLong(t[2], rowLang(r)))}">${esc(morphShort(t[2], rowLang(r)))}</span></span>`;
       }).join('');
-      const tid = trId(r); const tr = tid ? (tid !== lastTr ? L.tr[tid] : null) : ovTr(r); if (tid) lastTr = tid;
+      // la phrase traduite vient après le dernier vers qu'elle couvre
+      const tid = trId(r), fin = !tid || !L.rows[pi + 1] || trId(L.rows[pi + 1]) !== tid;
+      const tr = !fin ? null : tid ? (tid !== lastTr ? L.tr[tid] : null) : ovTr(r); if (fin && tid) lastTr = tid;
       return `<div class="iverse" id="lp${r.ord}"><span class="vn">${esc(r.ref)}</span>${noAlt(r)}<div class="iwords">${blocks}</div>${tr ? `<div class="ivtr"><span class="trlabel">${(tr.lang || L.trl).toUpperCase()}</span> ${esc(tr.text)}</div>` : ''}</div>`;
     }).join('') + '</div>';
   }
@@ -427,6 +433,6 @@ function init() {
   $('#lib-toc').onchange = e => loadChunk(+e.target.value, false);
   $('#s-corpus').onchange = syncCorpus; syncCorpus();
 }
-window.LibUI = { setPref: (k, v) => { L[k] = v; save(); if (L.work) { renderReader(); } }, where: () => (L.work ? { wid: L.wid, from: L.from } : null),  show, search, lexSuggest, lexOpen, openWork, stats, coll: () => L.coll, available: HAS };
+window.LibUI = { setPref: (k, v) => { L[k] = v; save(); if (L.work) { renderReader(); } }, mode: () => L.mode, where: () => (L.work ? { wid: L.wid, from: L.from } : null),  show, search, lexSuggest, lexOpen, openWork, stats, coll: () => L.coll, available: HAS };
 init();
 })();

@@ -316,6 +316,7 @@ body.panel-open .reader, body.panel-open .results-wrap, body.panel-open .lib-rea
 .lib-par { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 .lp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding: 6px 22px; border-bottom: 1px solid var(--line); }
 .lp-row > div:first-child { font-size: 19px; line-height: 1.6; }
+.lp-row > div:first-child > div + div { margin-top: 2px; }
 .lp-row .trans, .lib-reader .ivtr { white-space: pre-line; }
 .lp-row .trans { font: 15.5px/1.55 var(--serif); color: var(--ink); }
 .lb .ig.latin { color: #5a3a14; font-size: 21px; } :root[data-theme='dark'] .lb .ig.latin { color: #e7c48f; }
