@@ -8,14 +8,14 @@ Une bibliothèque de textes antiques pour Windows, gratuite et utilisable hors c
 
 ## Installer
 
-1. Ouvre la page [Releases](../../releases/latest) et télécharge `Codex-Archives-1.0.0-windows.zip` (environ 1 Go).
+1. Ouvre la page [Releases](../../releases/latest) et télécharge `Codex-Archives-1.0.1-windows.zip` (environ 1 Go).
 2. Décompresse tout le dossier. Il faut environ 3 Go libres, zip compris.
 3. Lance `CodexArchives.exe`.
 
 **Windows affichera sans doute « Windows a protégé votre ordinateur ».** Le programme n’a pas de signature payante, c’est pour ça. Clique sur « Informations complémentaires », puis « Exécuter quand même ». Tu peux d’abord comparer l’empreinte SHA-256 du fichier avec celle de la page de téléchargement :
 
 ```powershell
-Get-FileHash .\Codex-Archives-1.0.0-windows.zip
+Get-FileHash .\Codex-Archives-1.0.1-windows.zip
 ```
 
 Au premier lancement, le dictionnaire Bailly se prépare sur ton PC pendant quelques secondes. Ça n’arrive qu’une fois.

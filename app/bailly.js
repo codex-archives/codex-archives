@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const VERSION = 2;
+const VERSION = 3;
 const nfc = s => s.normalize('NFC');
 const bare = s => (s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[ςϲ]/g, 'σ').replace(/v/g, 'u').replace(/j/g, 'i').replace(/[^\p{L}\p{N}_]/gu, '');
 const strip = (s, set) => { let a = 0, b = s.length; while (a < b && set.includes(s[a])) a++; while (b > a && set.includes(s[b - 1])) b--; return s.slice(a, b); };

@@ -208,7 +208,7 @@ async function renderHome() {
       <p class="muted">OpenGNT, MorphGNT/SBLGNT, CNTR (éditions critiques et transcriptions des manuscrits), STEP Bible (TAGNT), GLAUx, Perseus Digital Library, LASLA, Bailly 2020 (Gérard Gréco), LSJ, Lewis & Short, Wikipédia, NTVMR (Münster), CSNTM, traductions libres de droits.</p>
       <button class="ghost" id="home-about">Voir toutes les sources et licences</button></section>`;
   $$('.feat', box).forEach(b => b.onclick = () => showView(b.dataset.v, { corpus: b.dataset.corpus, coll: b.dataset.coll }));
-  $('#hero-resume').onclick = () => showView('read');
+  $('#hero-resume').onclick = () => { if (window.NTCover) window.NTCover.skip(); showView('read'); };
   $('#home-about').onclick = () => showView('about');
   $('#hero-go').onsubmit = e => {
     e.preventDefault(); const q = $('#hero-q').value.trim(); if (!q) return;

@@ -226,6 +226,9 @@ u.dmg { text-decoration: underline dotted; text-decoration-color: var(--muted); 
 .ms-loc { opacity: .9; }
 .ms-links { display: flex; gap: 14px; margin-top: 4px; }
 .ms-links a { color: #fff; font-weight: 600; }
+#ms-close { color: #fff; }
+.ms-links .ghost { color: #fff; border-color: rgb(255 255 255 / .6); }
+.ms-links .ghost:hover { color: #fff; background: rgb(255 255 255 / .15); }
 .ms-text { margin-top: 12px; }
 .ms-v { display: grid; grid-template-columns: 60px 1fr; gap: 10px; padding: 4px 0; border-bottom: 1px dotted var(--line); font-size: 18px; }
 
@@ -313,6 +316,7 @@ body.panel-open .reader, body.panel-open .results-wrap, body.panel-open .lib-rea
 .lib-par { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 .lp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding: 6px 22px; border-bottom: 1px solid var(--line); }
 .lp-row > div:first-child { font-size: 19px; line-height: 1.6; }
+.lp-row .trans, .lib-reader .ivtr { white-space: pre-line; }
 .lp-row .trans { font: 15.5px/1.55 var(--serif); color: var(--ink); }
 .lb .ig.latin { color: #5a3a14; font-size: 21px; } :root[data-theme='dark'] .lb .ig.latin { color: #e7c48f; }
 .hit-src { font-size: 13px; }
