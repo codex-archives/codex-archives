@@ -1,0 +1,50 @@
+CODEX ARCHIVES: DATA LICENSES
+
+Version française : LICENCES.txt (the French file is the original; this is its translation)
+
+Program code: GPL-3.0-or-later (LICENSE file). That license does not cover the data.
+Each data source keeps its own license. Full details are in the program, on the "Sources and licenses" page.
+
+CC BY-SA 4.0 / 3.0 and CC BY 4.0 (free reuse with attribution, share-alike for the SA ones)
+  data/library.sqlite          GLAUx Greek texts, Perseus Latin texts and translations, LSJ and Lewis & Short dictionaries (Perseus)
+                               Changes: split into passages, search index, dates, short French meanings added
+  data/library_corpus.sqlite   CSEL, First1KGreek, Open Patristics, Perseus
+  data/councils.sqlite         Added English and French translations: Perseus Digital Library, First1KGreek, Open Greek and Latin (translator named at the head of each work).
+                               Changes: split and matched to the original text. Those taken from data/fathers.sqlite keep their own status (see below)
+  data/ognt, data/ed/OGNT      OpenGNT (Eliran Wong)
+  data/ed/SBL, apparat/sbl     SBLGNT and its apparatus (SBL, Logos), MorphGNT
+  data/ed/SR WH RP ST KJTR, data/mss   Center for New Testament Restoration (Alan Bunning)
+  data/apparat/tagnt           STEP Bible (Tyndale House)
+  data/mss/index.json          Dates, places and shelfmarks: English Wikipedia, "List of New Testament papyri" and "List of New Testament uncials"
+
+CC BY-NC-SA 4.0 (never in a product that is sold)
+  data/lasla.sqlite            Latin lemmas and morphology: LASLA, University of Liège, via LiLa
+  data/ed/VULG, data/ntx/latlex.json   Annotated Vulgate: PROIEL project, University of Oslo
+  data/councils.sqlite         Some English translations: Fourth Century Christianity, Wisconsin Lutheran College
+
+CC BY-NC-ND 4.0 (never in a product that is sold, redistributed without changes)
+  dictionnaires/bailly2020     Bailly 2020, © Gérard Gréco, André Charbonnet, Mark De Wilde, Bernard Maréchal
+                               Original files unchanged, license included. The program reads and sorts them on the user's PC.
+
+GPL 2.0
+  data/ntx/xref                Cross-references: bible-cross-reference-json, based on MetaV (license in the folder)
+
+Public domain, according to the source
+  data/councils.sqlite         Old French and English translations in the public domain, scanned and read by OCR by the Internet Archive
+                               (archive.org), libraries and Google Books. The volumes used are listed in SOURCES-TRADUCTIONS.txt.
+                               Google asks for non-commercial use of its scans; the texts themselves are in the public domain.
+  data/councils.sqlite         Other added translations: Project Gutenberg, French Wikisource (Aristotle's Opuscules, 1847; transcription CC BY-SA 4.0), translations by Louis Segond (1910) and L. C. L. Brenton (1844), and volumes of the
+                               Loeb collection now in the public domain in the United States (Loebolus list), whose text was read by OCR.
+                               Some of these volumes are still recent: the situation may be different outside the United States.
+                               Matched to the original text automatically by the program in outils/traductions/auto.
+  data/fathers.sqlite          Writings-Database (Historical Christian Faith). Some 20th-century American translations are in the
+                               public domain in the United States because they were not renewed; the situation may be different elsewhere.
+                               Exception: Michael the Archimandrite, Life of Saint Nicholas, ch. 1–11, © St Nicholas Center, CC BY-NC-ND 4.0.
+  data/pat                     Commentaries-Database (Historical Christian Faith): only the extracts that refer to the Writings-Database.
+                               Extracts from works still under copyright, quoted by that project as "fair use", have been removed.
+  Bible translations listed in the program, Robinson-Pierpont, Elzevir, Antoniades, Natural Earth
+
+Fonts: SIL Open Font License 1.1 (fonts/licences)
+Third-party code: pdf.js (Apache 2.0), mammoth.js (BSD), JSZip (MIT), DOMPurify (Apache 2.0 / MPL 2.0), three.js (MIT), Lucide (ISC), Electron (MIT)
+
+Not included: Nestle-Aland 28, Metzger's commentary, DigilibLT, commentaries on the Fathers with no free source, and 347 works whose license is unknown or restrictive.

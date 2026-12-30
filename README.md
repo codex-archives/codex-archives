@@ -49,7 +49,7 @@ The program opens in French on a French Windows and in English everywhere else. 
 ## Known limits
 
 - Many translations come from old scanned books, read by a machine and then matched to the original text automatically. Reading errors, missing passages and misalignments remain. Nobody has proofread everything: for serious work, check a printed edition.
-- Some translations are in the public domain in the United States but may not be in your country. See [LICENCES.txt](LICENCES.txt).
+- Some translations are in the public domain in the United States but may not be in your country. See [LICENCES.en.txt](LICENCES.en.txt).
 - The English interface is a machine translation that has not been reviewed by a specialist. Some French and English translations of texts are also machine translations, not reviewed by a specialist; they are marked in the program.
 - Not every work has an English translation. The Bailly dictionary is in French.
 - The short meaning shown under each word is the first sense in the dictionary. It is not always the sense of the passage.
@@ -66,6 +66,6 @@ Documents you import are cleaned before being displayed, and the program never i
 
 ## Licenses
 
-The **code** is under [GPL-3.0-or-later](LICENSE). Each **data** source keeps its own license, listed in [LICENCES.txt](LICENCES.txt) and on the program’s “Sources and licenses” page. Some of them forbid commercial use (LASLA, PROIEL, Fourth Century Christianity, Bailly 2020), so the complete program cannot be sold.
+The **code** is under [GPL-3.0-or-later](LICENSE). Each **data** source keeps its own license, listed in [LICENCES.en.txt](LICENCES.en.txt) and on the program’s “Sources and licenses” page. Some of them forbid commercial use (LASLA, PROIEL, Fourth Century Christianity, Bailly 2020), so the complete program cannot be sold.
 
 Bailly 2020 is shipped as its original file, unmodified. © Gérard Gréco, André Charbonnet, Mark De Wilde, Bernard Maréchal, CC BY-NC-ND 4.0.

@@ -1,5 +1,7 @@
 CODEX ARCHIVES : LICENCES DES DONNÉES
 
+English version: LICENCES.en.txt
+
 Code du programme : GPL-3.0-or-later (fichier LICENSE). Cette licence ne couvre pas les données.
 Chaque source de données garde sa propre licence. Le détail complet est dans le programme, page « Sources et licences ».
 
