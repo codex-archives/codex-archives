@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0syNyGqfw1NlEBc/nDyWqgFUks5AKiaApbMlxnIt6A8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: blob:; connect-src 'self' blob: data: https://*.wikipedia.org; worker-src 'self' blob:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Codex Archives</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="themes.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/" } }</script>
+</head>
+<body>
+<div id="splash" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;background:#0b0e2b"></div>
+<aside class="side" id="side">
+  <div class="side-brand"><span class="brand-mark"></span></div>
+  <nav class="side-nav" id="tabs">
+    <button data-view="home" data-ico="house">Accueil</button>
+    <button data-view="news" data-ico="newspaper">Actualités</button>
+    <div class="side-sec">Nouveau Testament</div>
+    <button data-view="read" data-ico="book-open">Lire le NT</button>
+    <button data-view="variants" data-ico="git-compare-arrows">Variantes</button>
+    <button data-view="mss" data-ico="scroll-text">Manuscrits</button>
+    <button data-view="search" data-corpus="nt" data-ico="search">Recherche dans le NT</button>
+    <button data-view="canon" data-ico="layers">Formation du NT</button>
+    <div class="side-sec">Bibliothèque</div>
+    <button data-view="lib" data-coll="" data-ico="library-big">Auteurs et œuvres</button>
+    <button data-view="lib" data-coll="councils" data-ico="landmark">Conciles</button>
+    <button data-view="fathers" data-ico="church">Encyclopédie Patristique</button>
+    <button data-view="search" data-corpus="lib" data-ico="text-search">Recherche bibliothèque</button>
+    <div class="side-sec">Explorer</div>
+    <button data-view="lex" data-ico="languages">Lexique</button>
+    <button data-view="timeline" data-ico="calendar-range">Frise chronologique</button>
+    <button data-view="map" data-ico="map">Carte</button>
+    <button data-view="think" data-ico="brain">Expérience de pensée</button>
+    <div class="side-sec">Mon espace</div>
+    <button data-view="notes" data-ico="notebook-pen">Notes</button>
+    <button data-view="board" data-ico="presentation">Tableau</button>
+    <button data-view="private" data-ico="folder-lock">Bibliothèque privée</button>
+  </nav>
+  <div class="side-foot">
+    <button data-view="settings" data-ico="settings" class="side-link">Paramètres</button>
+    <button id="don-btn" data-ico="heart" class="side-link">Soutenir le projet</button>
+  </div>
+</aside>
+<header class="top">
+  <button class="icon-btn" id="side-collapse" data-ico="panel-left" title="Réduire / ouvrir le menu" aria-label="Réduire / ouvrir le menu"></button>
+  <div class="top-title" id="top-title"></div>
+  <form class="goto" id="goto" autocomplete="off">
+    <input id="goto-input" placeholder="Aller à… (ex. Jn 1:1)" spellcheck="false">
+  </form>
+  <button class="icon-btn lang-btn" id="lang-btn" title="Langue du programme" aria-label="Langue du programme">FR</button>
+  <button class="icon-btn" id="theme-btn" title="Thème clair / sombre"></button>
+</header>
+
+<main>
+<!-- ============================================================ LIRE -->
+<!-- ============================================================ ACCUEIL -->
+<section class="view on" id="view-home"><div class="home" id="home"></div></section>
+
+<!-- ============================================================ LIRE -->
+<section class="view" id="view-read">
+  <div class="toolbar">
+    <div class="group">
+      <button class="nav-btn" id="prev-ch" title="Chapitre précédent">‹</button>
+      <select id="sel-book"></select>
+      <select id="sel-ch"></select>
+      <button class="nav-btn" id="next-ch" title="Chapitre suivant">›</button>
+    </div>
+    <div class="group">
+      <label>Grec <select id="sel-ed"></select></label>
+      <label>Traduction <select id="sel-tr"></select></label>
+    </div>
+    <div class="group seg" id="mode-seg">
+      <button data-mode="greek">Grec</button>
+      <button data-mode="tr">Traduction</button>
+      <button data-mode="par">Parallèle</button>
+      <button data-mode="inter" class="on">Interlinéaire</button>
+    </div>
+    <div class="group checks"><label title="Affiche l’apparat critique dans une colonne à côté du texte"><input type="checkbox" id="opt-apcol"> Apparat à côté</label></div>
+    <div class="group seg small" id="trsize-seg" title="Taille du texte de la traduction">
+      <button id="tr-minus" aria-label="Réduire la traduction">A−</button><button id="tr-plus" aria-label="Agrandir la traduction">A+</button>
+    </div>
+    <div class="group seg small" id="gloss-seg" title="Langue de la ligne de sens">
+      <button data-gl="fr" class="on">Sens FR</button>
+      <button data-gl="en">Sens EN</button>
+    </div>
+    <div class="group checks" id="inter-opts">
+      <label><input type="checkbox" id="opt-translit" checked> Translittération</label>
+      <label><input type="checkbox" id="opt-morph" checked> Morphologie</label>
+      <label><input type="checkbox" id="opt-vtr" checked> Traduction du verset</label>
+    </div>
+    <div class="group pop-wrap">
+      <button class="ghost" id="read-opts-btn" data-ico="sliders-horizontal">Affichage</button>
+      <div class="pop hidden" id="read-opts">
+        <label><input type="checkbox" data-opt="heads"> Titres des péricopes</label>
+        <label class="sub">Langue des titres <select data-opt-sel="headLang"><option value="auto">selon la traduction</option><option value="fr">français</option><option value="en">anglais</option></select></label>
+        <label><input type="checkbox" data-opt="red"> Paroles de Jésus en rouge</label>
+        <label><input type="checkbox" data-opt="notes"> Notes de bas de page (BSB, WEB)</label>
+        <label><input type="checkbox" data-opt="apMarks"> Marques d’apparat critique ◆</label>
+        <label><input type="checkbox" data-opt="pat"> Commentaires des Pères</label>
+        <label><input type="checkbox" data-opt="xref"> Renvois (références croisées)</label>
+        <label><input type="checkbox" data-opt="hoverLink"> Relier grec et traduction au survol</label>
+        <label class="sub">Prononciation <select data-opt-sel="phon"><option value="sbl">translittération savante</option><option value="erasme">érasmienne (scolaire)</option><option value="koine">koinè restituée (Ier s.)</option><option value="moderne">grec moderne</option></select></label>
+        <p class="pop-hint">Clique sur un numéro de verset pour ouvrir l’apparat, les Pères, les renvois et les notes.</p>
+      </div>
+    </div>
+  </div>
+  <div class="reader-wrap">
+    <article id="reader" class="reader"></article>
+  </div>
+</section>
+
+<!-- ============================================================ BIBLIOTHÈQUE -->
+<section class="view" id="view-lib">
+  <div class="lib-layout">
+    <aside class="lib-side">
+      <div class="seg small" id="lib-lang"><button data-l="" class="on">Tout</button><button data-l="grc">Grec</button><button data-l="lat">Latin</button></div>
+      <input id="lib-filter" placeholder="Auteur ou œuvre…" spellcheck="false">
+      <div class="lib-cats" id="lib-cats"></div>
+      <div class="lib-sort"><label>Tri <select id="lib-sort"><option value="name">Nom</option><option value="date">Date</option><option value="size">Taille</option></select></label></div>
+      <div id="lib-authors" class="lib-authors"></div>
+      <p class="lib-stats muted" id="lib-stats"></p>
+    </aside>
+    <div class="lib-main">
+      <div class="toolbar lib-toolbar hidden" id="lib-toolbar">
+        <div class="group"><span class="lib-title" id="lib-title"></span></div>
+        <div class="group"><label>Passage <select id="lib-toc"></select></label></div>
+        <div class="group seg" id="lib-mode">
+          <button data-mode="orig">Texte</button><button data-mode="par" class="on">Parallèle</button><button data-mode="inter">Interlinéaire</button>
+        </div>
+        <div class="group seg small hidden" id="lib-orig" title="Version originale affichée"><button data-orig="grc" class="on">Grec</button><button data-orig="lat">Latin</button></div>
+        <div class="group seg small" id="lib-trl" title="Langue de la traduction"><button data-trl="fr" class="on">Traduction FR</button><button data-trl="en">Traduction EN</button></div>
+        <div class="group seg small" id="lib-gl"><button data-gl="fr" class="on">Sens FR</button><button data-gl="en">Sens EN</button></div>
+      </div>
+      <div id="lib-reader" class="lib-reader"><div class="lib-welcome" id="lib-welcome"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ RECHERCHE -->
+<section class="view" id="view-search">
+  <div class="panel search-panel">
+    <div class="search-head"><h2 id="search-title">Recherche dans le Nouveau Testament</h2><p class="muted" id="search-sub">Texte grec du NT, ses lemmes et ses traductions.</p></div>
+    <div class="seg" id="search-kind">
+      <button data-kind="simple" class="on">Recherche simple</button>
+      <button data-kind="prox">Proximité</button>
+    </div>
+    <form id="search-form" autocomplete="off">
+      <div class="search-row" id="simple-row">
+        <input id="q1" class="greek-input big" placeholder="Mot grec ou latin, lemme, « logos », phrase française, anglaise ou latine…" spellcheck="false" data-kbd>
+        <select id="q-type">
+          <option value="form">Forme</option>
+          <option value="lemma">Lemme</option>
+          <option value="phon">Phonétique (lettres latines)</option>
+          <option value="trans">Mots dans la traduction</option>
+          <option value="phrase">Phrase exacte dans la traduction</option>
+          <option value="peri">Titre de péricope</option>
+        </select>
+        <button type="submit" class="primary">Chercher</button>
+      </div>
+      <div class="search-row hidden" id="prox-row">
+        <div class="prox-terms">
+          <div class="prox-term"><input class="greek-input" id="p1" placeholder="Terme 1" data-kbd><select id="p1t"><option value="form">Forme</option><option value="lemma">Lemme</option></select></div>
+          <div class="prox-term"><input class="greek-input" id="p2" placeholder="Terme 2" data-kbd><select id="p2t"><option value="form">Forme</option><option value="lemma">Lemme</option></select></div>
+          <div class="prox-term"><input class="greek-input" id="p3" placeholder="Terme 3 (facultatif)" data-kbd><select id="p3t"><option value="form">Forme</option><option value="lemma">Lemme</option></select></div>
+        </div>
+        <label class="inline">à moins de <input type="number" id="p-dist" value="15" min="1" max="50"> mots</label>
+        <button type="submit" class="primary">Chercher</button>
+      </div>
+      <div class="search-opts">
+        <label id="corpus-lbl">Corpus <select id="s-corpus"><option value="nt">Nouveau Testament</option><option value="lib">Grec et latin</option><option value="grc">Grec seulement</option><option value="lat">Latin seulement</option></select></label>
+        <label class="nt-only">Texte <select id="s-ed"></select></label>
+        <label class="nt-only">Traduction affichée <select id="s-tr"></select></label>
+        <label><input type="checkbox" id="s-exact"> Accents exacts</label>
+        <label><input type="checkbox" id="s-prefix"> Début de mot</label>
+        <button type="button" class="ghost" id="kbd-toggle">⌨ Clavier grec</button>
+      </div>
+      <div id="kbd" class="kbd hidden"></div>
+      <p class="hint">Astuce : plusieurs mots grecs en « Forme » cherchent l'expression exacte. Les accents sont ignorés sauf si « Accents exacts » est coché.</p>
+    </form>
+  </div>
+  <div class="results-wrap">
+    <aside class="results-side" id="results-side"></aside>
+    <div class="results" id="results"></div>
+  </div>
+</section>
+
+<!-- ============================================================ VARIANTES -->
+<section class="view" id="view-variants">
+  <div class="toolbar">
+    <div class="group">
+      <button class="nav-btn" id="v-prev" title="Verset précédent">‹</button>
+      <select id="v-book"></select><select id="v-ch"></select><select id="v-vs"></select>
+      <button class="nav-btn" id="v-next" title="Verset suivant">›</button>
+    </div>
+    <div class="group checks">
+      <label>Référence <select id="v-base"></select></label>
+      <label><input type="checkbox" id="v-only-diff"> Surligner seulement les différences</label>
+    </div>
+  </div>
+  <div class="legend"><span class="lg same">identique</span><span class="lg diff">différent</span><span class="lg ins">en plus</span><span class="lg om">absent</span><span class="lg ns">nomen sacrum</span><span class="lg sup">restitué (lacune)</span></div>
+  <div id="collation" class="collation"></div>
+</section>
+
+<!-- ============================================================ MANUSCRITS -->
+<section class="view" id="view-mss">
+  <div class="toolbar">
+    <div class="group">
+      <label>Type <select id="m-kind"><option value="">Tous</option><option value="P">Papyrus</option><option value="U">Onciales</option></select></label>
+      <label>Contenu <select id="m-content"><option value="">Tout</option><option value="G">Évangiles</option><option value="A">Actes, épîtres catholiques</option><option value="P">Paul, Hébreux</option><option value="R">Apocalypse</option></select></label>
+      <label>Siècle <select id="m-cent"><option value="">Tous</option></select></label>
+      <label>Tri <select id="m-sort"><option value="ga">Numéro</option><option value="date">Date</option><option value="size">Nombre de versets</option></select></label>
+    </div>
+    <form class="group" id="m-verse-form" autocomplete="off">
+      <label>Manuscrits contenant <input id="m-verse" placeholder="ex. Jn 18:31" spellcheck="false"></label>
+      <button class="primary" type="submit">Chercher</button>
+      <button class="ghost" type="button" id="m-clear">Tout afficher</button>
+    </form>
+  </div>
+  <p class="mss-note" id="mss-note"></p>
+  <div id="mss-grid" class="mss-grid"></div>
+  <div id="ms-detail" class="ms-detail hidden"></div>
+</section>
+
+<!-- ============================================================ LEXIQUE -->
+<section class="view" id="view-lex">
+  <div class="panel lex-panel">
+    <form id="lex-form" autocomplete="off">
+      <div class="search-row">
+        <input id="lex-q" class="greek-input big" placeholder="Lemme grec ou mot français (ex. ἀγάπη, amour)" spellcheck="false" data-kbd>
+        <button class="primary" type="submit">Chercher</button>
+        <button type="button" class="ghost" id="lex-kbd-toggle">⌨ Clavier grec</button>
+        <a class="ghost link" href="https://stephanus.tlg.uci.edu/Iris/demo/lexica.jsp" target="_blank" rel="noopener">TLG Lexica ↗</a>
+      </div>
+      <div id="lex-kbd" class="kbd hidden"></div>
+    </form>
+    <div id="lex-suggest" class="suggest"></div>
+  </div>
+  <div id="lex-entry" class="lex-entry"></div>
+</section>
+
+<!-- ============================================================ FRISE -->
+<section class="view" id="view-timeline">
+  <div class="toolbar">
+    <div class="group seg-checks" id="tl-layers">
+      <label class="chip-check"><input type="checkbox" value="mss" checked><span class="dot d-mss"></span> Manuscrits du NT</label>
+      <label class="chip-check"><input type="checkbox" value="conc" checked><span class="dot d-conc"></span> Conciles</label>
+      <label class="chip-check"><input type="checkbox" value="grc" checked><span class="dot d-grc"></span> Auteurs grecs</label>
+      <label class="chip-check"><input type="checkbox" value="lat" checked><span class="dot d-lat"></span> Auteurs latins</label>
+      <label class="chip-check"><input type="checkbox" value="ev" checked><span class="dot d-ev"></span> Repères historiques</label>
+    </div>
+    <div class="group"><input id="tl-filter" placeholder="Filtrer (nom, œuvre…)" spellcheck="false"></div>
+    <div class="group"><button class="nav-btn" id="tl-zout" title="Dézoomer"></button><button class="nav-btn" id="tl-zin" title="Zoomer"></button><button class="ghost" id="tl-reset">Tout voir</button></div>
+  </div>
+  <div class="tl-wrap"><div class="tl" id="tl"></div><aside class="tl-info" id="tl-info"></aside></div>
+</section>
+
+<!-- ============================================================ CARTE -->
+<section class="view" id="view-map">
+  <div class="toolbar">
+    <div class="group seg-checks" id="map-layers">
+      <label class="chip-check"><input type="checkbox" value="mss" checked><span class="dot d-mss"></span> Manuscrits du NT</label>
+      <label class="chip-check"><input type="checkbox" value="conc" checked><span class="dot d-conc"></span> Conciles</label>
+      <label class="chip-check"><input type="checkbox" value="grc" checked><span class="dot d-grc"></span> Auteurs grecs</label>
+      <label class="chip-check"><input type="checkbox" value="lat" checked><span class="dot d-lat"></span> Auteurs latins</label>
+      <label class="chip-check"><input type="checkbox" value="reg" checked> Régions antiques</label>
+      <label class="chip-check"><input type="checkbox" value="cit" checked> Villes et fleuves</label>
+    </div>
+    <div class="group"><label>Époque <select id="map-cent"><option value="">Toutes</option></select></label></div>
+    <div class="group"><input id="map-filter" placeholder="Filtrer…" spellcheck="false"></div>
+    <div class="group"><button class="nav-btn" id="map-zout" title="Dézoomer"></button><button class="nav-btn" id="map-zin" title="Zoomer"></button><button class="ghost" id="map-reset">Recentrer</button></div>
+  </div>
+  <div class="map-wrap"><div class="map" id="map"></div><aside class="map-info" id="map-info"></aside></div>
+</section>
+
+<!-- ============================================================ PENSÉE -->
+<section class="view" id="view-think">
+  <div class="think-wrap">
+    <aside class="think-side" id="think-side"></aside>
+    <div class="think-main"><div class="think-stage" id="think-stage"></div><div class="think-panel" id="think-panel"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ SOURCES -->
+<section class="view" id="view-news"><div id="news-app" class="news-app"></div></section>
+<section class="view" id="view-about">
+  <div class="about" id="about"></div>
+</section>
+<section class="view" id="view-settings"><div class="settings" id="settings"></div></section>
+<section class="view" id="view-themes"><div class="settings" id="themes"></div></section>
+<section class="view" id="view-notes"><div class="notes-app" id="notes-app"></div></section>
+<section class="view" id="view-board"><div class="board-app" id="board-app"></div></section>
+<section class="view" id="view-private"><div class="priv-app" id="priv-app"></div></section>
+<section class="view" id="view-fathers"><div class="fa-app" id="fa-app"></div></section>
+<section class="view" id="view-canon"><div class="canon-app" id="canon-app"></div></section>
+</main>
+
+<!-- Fiche du mot -->
+<aside id="word-panel" class="word-panel hidden" aria-live="polite">
+  <button class="close" id="wp-close" title="Fermer">×</button>
+  <div id="wp-body"></div>
+</aside>
+
+<script src="vendor/purify.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/valide.js"></script>
+<script src="js/greek.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/bailly-view.js"></script>
+<script src="js/app.js"></script>
+<script src="js/library-ui.js"></script>
+<script src="js/explore.js"></script>
+<script src="js/think-data.js"></script>
+<script src="js/think-data2.js"></script>
+<script src="js/think-data3.js"></script>
+<script src="js/think-data4.js"></script>
+<script src="js/propre.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/libtr.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/hover.js"></script>
+<script src="js/cover.js"></script>
+<script src="js/news.js"></script>
+<script src="js/splash.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/private.js"></script>
+<script src="js/fathers.js"></script>
+<script type="module" src="js/think.js"></script>
+<script type="module" src="js/notegraph.js"></script>
+<script type="module" src="js/board.js"></script>
+<script type="module" src="js/canon.js"></script>
+<script src="js/don.js"></script>
+<script src="js/langue-ui.js"></script>
+</body>
+</html>

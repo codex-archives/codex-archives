@@ -1,0 +1,363 @@
+/* Outils pour le grec : normalisation, translittération, morphologie, clavier. */
+'use strict';
+const Greek = (() => {
+  const COMB = /[̀-ͯ]/g;
+
+  /** minuscules, sans accents ni esprits, sigma unique, lettres seules */
+  function bare(s) {
+    return (s || '').normalize('NFD').replace(COMB, '').toLowerCase()
+      .replace(/[ςϲ]/g, 'σ').replace(/[^\p{L}\p{N}]/gu, '');
+  }
+  /** minuscules en gardant les accents (recherche exacte) */
+  function exact(s) {
+    return (s || '').normalize('NFC').toLowerCase().replace(/[ςϲ]/g, 'σ').replace(/[^\p{L}\p{M}\p{N}]/gu, '');
+  }
+  /** pour les textes français / anglais */
+  function plain(s) {
+    return (s || '').normalize('NFD').replace(COMB, '').toLowerCase().replace(/[’']/g, "'");
+  }
+  const isGreek = s => /[Ͱ-Ͽἀ-῿]/.test(s || '');
+
+  // ------------------------------------------------------------ translittération (style SBL)
+  const MAP = { α:'a', β:'b', γ:'g', δ:'d', ε:'e', ζ:'z', η:'ē', θ:'th', ι:'i', κ:'k', λ:'l', μ:'m', ν:'n',
+    ξ:'x', ο:'o', π:'p', ρ:'r', σ:'s', ς:'s', ϲ:'s', τ:'t', υ:'y', φ:'ph', χ:'ch', ψ:'ps', ω:'ō' };
+  function translit(word) {
+    const d = (word || '').normalize('NFD');
+    const chars = []; // {c, rough, upper, iotaSub, diaer}
+    for (const ch of d) {
+      if (/[̀-ͯ]/.test(ch)) {
+        const last = chars[chars.length - 1];
+        if (!last) continue;
+        if (ch === '̔') last.rough = true;
+        else if (ch === 'ͅ') last.isub = true;
+        else if (ch === '̈') last.diaer = true;
+        continue;
+      }
+      const low = ch.toLowerCase();
+      chars.push({ c: low, upper: low !== ch, rough: false });
+    }
+    let out = ''; let roughPending = false;
+    for (let i = 0; i < chars.length; i++) {
+      const a = chars[i], b = chars[i + 1];
+      let t;
+      if (a.c === 'γ' && b && 'γκξχ'.includes(b.c)) t = 'n';
+      else if (b && !b.diaer && 'αεηο'.includes(a.c) && b.c === 'υ') {
+        t = { α: 'au', ε: 'eu', η: 'ēu', ο: 'ou' }[a.c]; if (b.rough) roughPending = true; i++;
+      } else if (b && !b.diaer && a.c === 'υ' && b.c === 'ι') { t = 'ui'; if (b.rough) roughPending = true; i++; }
+      else if (a.c === 'ρ' && a.rough) t = 'rh';
+      else t = MAP[a.c] !== undefined ? MAP[a.c] : a.c;
+      if (a.c === 'υ' && t === 'y' && i > 0 && false) t = 'u';
+      if ((a.rough || roughPending) && a.c !== 'ρ') { t = 'h' + t; roughPending = false; }
+      if (a.upper) t = t.charAt(0).toUpperCase() + t.slice(1);
+      out += t;
+    }
+    return out;
+  }
+
+  // ------------------------------------------------------------ morphologie (codes Robinson) en français
+  const TYPES = { N: 'nom', V: 'verbe', A: 'adjectif', T: 'article', P: 'pronom personnel', R: 'pronom relatif',
+    C: 'pronom réciproque', D: 'pronom démonstratif', K: 'pronom corrélatif', I: 'pronom interrogatif',
+    X: 'pronom indéfini', Q: 'pronom corrélatif ou interrogatif', F: 'pronom réfléchi', S: 'adjectif possessif' };
+  const WORDS = { ADV: 'adverbe', CONJ: 'conjonction', COND: 'conjonction conditionnelle', PRT: 'particule',
+    PREP: 'préposition', INJ: 'interjection', ARAM: 'mot araméen', HEB: 'mot hébreu', 'N-PRI': 'nom propre indéclinable',
+    'A-NUI': 'numéral indéclinable', 'N-LI': 'lettre indéclinable', 'N-OI': 'nom indéclinable' };
+  const CASE = { N: 'nominatif', G: 'génitif', D: 'datif', A: 'accusatif', V: 'vocatif' };
+  const NUM = { S: 'singulier', P: 'pluriel' };
+  const GEN = { M: 'masculin', F: 'féminin', N: 'neutre' };
+  const TENSE = { P: 'présent', I: 'imparfait', F: 'futur', A: 'aoriste', R: 'parfait', L: 'plus-que-parfait', X: '' };
+  const VOICE = { A: 'actif', M: 'moyen', P: 'passif', E: 'moyen ou passif', D: 'moyen (déponent)', O: 'passif (déponent)', N: 'moyen ou passif (déponent)', Q: 'passif', X: '' };
+  const MOOD = { I: 'indicatif', S: 'subjonctif', O: 'optatif', M: 'impératif', N: 'infinitif', P: 'participe', R: 'participe impératif' };
+  const SUFF = { C: 'comparatif', S: 'superlatif', P: 'nom propre', L: 'lieu', T: 'titre', K: 'crase', I: 'interrogatif', N: 'négatif', ATT: 'attique', ABB: 'abrégé', NUI: 'numéral' };
+  function cng(s) {
+    const out = [];
+    for (const ch of s) {
+      if (CASE[ch] && !out.some(x => Object.values(CASE).includes(x))) out.push(CASE[ch]);
+      else if (NUM[ch] && !out.some(x => Object.values(NUM).includes(x))) out.push(NUM[ch]);
+      else if (GEN[ch]) out.push(GEN[ch]);
+    }
+    return out;
+  }
+  function morphFr(code) {
+    if (!code) return '';
+    if (WORDS[code]) return WORDS[code];
+    const parts = code.split('-');
+    const head = parts[0];
+    if (WORDS[head] && parts.length > 1) return WORDS[head] + ' (' + parts.slice(1).map(p => SUFF[p] || p).join(', ') + ')';
+    if (WORDS[head]) return WORDS[head];
+    if (head === 'V') {
+      let tvm = parts[1] || ''; let second = '';
+      if (/^2/.test(tvm)) { second = ' second'; tvm = tvm.slice(1); }
+      const [t, v, m] = tvm;
+      const bits = [((TENSE[t] || t) + second).trim(), VOICE[v] || v, MOOD[m] || m].filter(Boolean);
+      const rest = parts[2] || '';
+      if (/^[123]/.test(rest)) bits.push(rest[0] + 'e pers.', NUM[rest[1]] || '');
+      else if (rest) bits.push(...cng(rest));
+      parts.slice(3).forEach(p => SUFF[p] && bits.push(SUFF[p]));
+      return 'verbe : ' + bits.filter(Boolean).join(', ');
+    }
+    const type = TYPES[head] || head;
+    let rest = parts[1] || '';
+    const bits = [];
+    if (/^[123]/.test(rest)) { bits.push(rest[0] + 'e pers.'); rest = rest.slice(1); }
+    bits.push(...cng(rest));
+    parts.slice(2).forEach(p => bits.push(SUFF[p] || p));
+    return type + (bits.length ? ' : ' + bits.join(', ') : '');
+  }
+
+  // ------------------------------------------------------------ nomina sacra : équivalence approchée
+  function nsMatch(abbr, full) {
+    if (!abbr || !full) return false;
+    if (abbr[0] !== full[0] || abbr[abbr.length - 1] !== full[full.length - 1]) return false;
+    let j = 0;
+    for (const c of full) if (c === abbr[j]) j++;
+    return j === abbr.length;
+  }
+
+  // ------------------------------------------------------------ clavier polytonique
+  const DIAC = {
+    smooth: '̓', rough: '̔', acute: '́', grave: '̀', circ: '͂', isub: 'ͅ', diaer: '̈'
+  };
+  function addDiacritic(text, name) {
+    if (!text) return text;
+    const chars = [...text.normalize('NFD')];
+    // retrouver la dernière lettre de base
+    let i = chars.length - 1;
+    while (i >= 0 && /[̀-ͯ]/.test(chars[i])) i--;
+    if (i < 0) return text;
+    const mark = DIAC[name];
+    const marks = chars.slice(i + 1);
+    const idx = marks.indexOf(mark);
+    if (idx >= 0) marks.splice(idx, 1); // bascule
+    else {
+      // un seul accent tonique, un seul esprit
+      const tone = ['́', '̀', '͂'], breath = ['̓', '̔'];
+      const group = tone.includes(mark) ? tone : breath.includes(mark) ? breath : [];
+      for (let k = marks.length - 1; k >= 0; k--) if (group.includes(marks[k])) marks.splice(k, 1);
+      marks.push(mark);
+    }
+    // ordre canonique : esprit/tréma, accent, iota souscrit
+    const order = m => ({ '̈': 0, '̓': 1, '̔': 1, '́': 2, '̀': 2, '͂': 2, 'ͅ': 3 }[m] ?? 4);
+    marks.sort((a, b) => order(a) - order(b));
+    return (chars.slice(0, i + 1).join('') + marks.join('')).normalize('NFC');
+  }
+  const LETTERS = 'ς ε ρ τ υ θ ι ο π | α σ δ φ γ η ξ κ λ | ζ χ ψ ω β ν μ';
+  function buildKeyboard(container, getInput) {
+    container.innerHTML = '';
+    const rows = LETTERS.split(' | ').map(r => r.split(' '));
+    const mk = (label, title, fn, cls) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.title = title || '';
+      if (cls) b.className = cls;
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.addEventListener('click', () => { const inp = getInput(); if (!inp) return; fn(inp); inp.dispatchEvent(new Event('input')); inp.focus(); });
+      return b;
+    };
+    const insert = (inp, s) => {
+      const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? inp.value.length;
+      inp.value = inp.value.slice(0, a) + s + inp.value.slice(z);
+      inp.selectionStart = inp.selectionEnd = a + s.length;
+    };
+    const diac = (inp, name) => {
+      const a = inp.selectionStart ?? inp.value.length;
+      const before = inp.value.slice(0, a), after = inp.value.slice(a);
+      const nb = addDiacritic(before, name);
+      inp.value = nb + after; inp.selectionStart = inp.selectionEnd = nb.length;
+    };
+    const lettersBox = document.createElement('div'); lettersBox.className = 'kbd-letters';
+    rows.forEach(r => {
+      const row = document.createElement('div'); row.className = 'kbd-row';
+      r.forEach(l => row.appendChild(mk(l, '', inp => insert(inp, l))));
+      lettersBox.appendChild(row);
+    });
+    const shiftRow = document.createElement('div'); shiftRow.className = 'kbd-row';
+    let upper = false;
+    const shift = mk('⇧ Maj.', 'Majuscules', () => {
+      upper = !upper; shift.classList.toggle('on', upper);
+      lettersBox.querySelectorAll('button').forEach(b => {
+        if (b.textContent === 'ς' || b.textContent === 'Σ' && false) return;
+        b.textContent = upper ? b.textContent.toUpperCase() : b.textContent.toLowerCase();
+      });
+    }, 'wide');
+    shiftRow.appendChild(shift);
+    shiftRow.appendChild(mk('espace', '', inp => insert(inp, ' '), 'wide'));
+    shiftRow.appendChild(mk('⌫', 'Effacer', inp => {
+      const a = inp.selectionStart ?? inp.value.length;
+      const chars = [...inp.value.slice(0, a)]; chars.pop();
+      const nb = chars.join(''); inp.value = nb + inp.value.slice(a); inp.selectionStart = inp.selectionEnd = nb.length;
+    }, 'wide'));
+    lettersBox.appendChild(shiftRow);
+    const diacBox = document.createElement('div'); diacBox.className = 'kbd-diac';
+    [['᾿', 'smooth', 'Esprit doux'], ['῾', 'rough', 'Esprit rude'], ['´', 'acute', 'Accent aigu'], ['`', 'grave', 'Accent grave'],
+     ['῀', 'circ', 'Circonflexe'], ['ͺ', 'isub', 'Iota souscrit'], ['¨', 'diaer', 'Tréma']].forEach(([l, n, t]) =>
+      diacBox.appendChild(mk(l, t + ' (s’ajoute à la lettre précédente)', inp => diac(inp, n), 'diac')));
+    const help = document.createElement('div'); help.className = 'kbd-help';
+    help.textContent = 'Tape la lettre, puis clique sur l’esprit ou l’accent : il s’ajoute à la lettre précédente.';
+    container.append(lettersBox, diacBox, help);
+  }
+
+  // ------------------------------------------------------------ étiquettes AGDT (GLAUx) en français
+  const A_POS = { n: 'nom', v: 'verbe', t: 'participe', a: 'adjectif', d: 'adverbe', l: 'article', g: 'particule', b: 'particule', c: 'conjonction',
+    r: 'préposition', p: 'pronom', m: 'numéral', i: 'interjection', e: 'exclamation', x: 'irrégulier', u: 'ponctuation' };
+  const A_TENSE = { p: 'présent', i: 'imparfait', r: 'parfait', l: 'plus-que-parfait', t: 'futur antérieur', f: 'futur', a: 'aoriste' };
+  const A_MOOD = { i: 'indicatif', s: 'subjonctif', o: 'optatif', n: 'infinitif', m: 'impératif', p: 'participe' };
+  const A_VOICE = { a: 'actif', p: 'passif', m: 'moyen', e: 'moyen-passif' };
+  const A_CASE = { n: 'nominatif', g: 'génitif', d: 'datif', a: 'accusatif', v: 'vocatif', l: 'locatif' };
+  const A_NUM = { s: 'singulier', p: 'pluriel', d: 'duel' };
+  const A_GEN = { m: 'masculin', f: 'féminin', n: 'neutre', c: 'commun' };
+  function agdtFr(t) {
+    if (!t || t.length < 9) return '';
+    const [pos, per, num, ten, moo, voi, gen, cas, deg] = t;
+    const bits = [];
+    if (per !== '-') bits.push(per + 'e pers.');
+    if (A_TENSE[ten]) bits.push(A_TENSE[ten]); if (A_VOICE[voi]) bits.push(A_VOICE[voi]); if (A_MOOD[moo]) bits.push(A_MOOD[moo]);
+    if (A_CASE[cas]) bits.push(A_CASE[cas]); if (A_NUM[num]) bits.push(A_NUM[num]); if (A_GEN[gen]) bits.push(A_GEN[gen]);
+    if (deg === 'c') bits.push('comparatif'); if (deg === 's') bits.push('superlatif');
+    return (A_POS[pos] || pos) + (bits.length ? ' : ' + bits.join(', ') : '');
+  }
+  function agdtShort(t) {
+    if (!t || t.length < 9 || t === 'u') return '';
+    const [pos, per, num, ten, moo, voi, gen, cas] = t;
+    const P = { n: 'N', v: 'V', t: 'V', a: 'A', d: 'ADV', l: 'T', g: 'PRT', b: 'PRT', c: 'CONJ', r: 'PREP', p: 'P', m: 'NUM', i: 'INJ', e: 'INJ', x: 'X' }[pos] || pos.toUpperCase();
+    if (pos === 'v' || pos === 't') {
+      const tvm = (ten + voi + moo).toUpperCase().replace(/-/g, '');
+      if (moo === 'p') return `V-${tvm}-${(cas + num + gen).toUpperCase().replace(/-/g, '')}`;
+      if (moo === 'n') return `V-${tvm}`;
+      return `V-${tvm}-${per}${num.toUpperCase()}`.replace(/-$/, '');
+    }
+    const cng = (cas + num + gen).toUpperCase().replace(/-/g, '');
+    return cng ? `${P}-${per !== '-' ? per : ''}${cng}` : P;
+  }
+  // ------------------------------------------------------------ traits UD (LASLA) en français
+  const UD_POS = { NOUN: 'nom', PROPN: 'nom propre', VERB: 'verbe', AUX: 'auxiliaire', ADJ: 'adjectif', ADV: 'adverbe', ADP: 'préposition',
+    CCONJ: 'conjonction', SCONJ: 'conjonction de subordination', PRON: 'pronom', DET: 'déterminant', NUM: 'numéral', PART: 'particule', INTJ: 'interjection', X: 'autre' };
+  const UD_V = { Nom: 'nominatif', Gen: 'génitif', Dat: 'datif', Acc: 'accusatif', Abl: 'ablatif', Voc: 'vocatif', Loc: 'locatif',
+    Sing: 'singulier', Plur: 'pluriel', Masc: 'masculin', Fem: 'féminin', Neut: 'neutre', Pres: 'présent', Past: 'passé', Fut: 'futur',
+    Imp: 'imperfectif', Perf: 'perfectif', Pqp: 'plus-que-parfait', Ind: 'indicatif', Sub: 'subjonctif', Imper: 'impératif',
+    Act: 'actif', Pass: 'passif', Fin: '', Inf: 'infinitif', Part: 'participe', Ger: 'gérondif', Gdv: 'adjectif verbal', Sup: 'supin',
+    Cmp: 'comparatif', Abs: 'superlatif absolu', Pos: '' };
+  function udFr(t) {
+    if (!t || t === 'u') return '';
+    const [pos, feats = ''] = t.split('|', 2).length === 2 ? [t.slice(0, t.indexOf('|')), t.slice(t.indexOf('|') + 1)] : [t, ''];
+    const bits = [];
+    feats.split('|').forEach(f => {
+      const [k, v] = f.split('=');
+      if (k === 'Person') bits.push(v + 'e pers.');
+      else if (['Case', 'Number', 'Gender', 'Tense', 'Mood', 'Voice', 'VerbForm', 'Degree'].includes(k) && UD_V[v]) bits.push(UD_V[v]);
+    });
+    return (UD_POS[pos] || pos) + (bits.length ? ' : ' + bits.join(', ') : '');
+  }
+  function udShort(t) {
+    if (!t || t === 'u') return '';
+    const pos = t.split('|')[0];
+    const f = Object.fromEntries(t.split('|').slice(1).map(x => x.split('=')));
+    const ab = { Nom: 'nom', Gen: 'gén', Dat: 'dat', Acc: 'acc', Abl: 'abl', Voc: 'voc', Sing: 'sg', Plur: 'pl', Masc: 'm', Fem: 'f', Neut: 'n',
+      Pres: 'prés', Past: 'passé', Fut: 'fut', Pqp: 'pqp', Ind: 'ind', Sub: 'subj', Imper: 'impér', Act: 'act', Pass: 'pass', Inf: 'inf', Part: 'part', Ger: 'gér', Gdv: 'adj.v', Sup: 'supin' };
+    const parts = [f.Person ? f.Person + 'p' : '', ab[f.Tense] || '', ab[f.Mood] || ab[f.VerbForm] || '', ab[f.Voice] || '', ab[f.Case] || '', ab[f.Number] || '', ab[f.Gender] || ''].filter(Boolean);
+    return [pos === 'PROPN' ? 'NPR' : pos, ...parts].join('.');
+  }
+
+  // ------------------------------------------------------------ prononciations (érasmienne, koinè restituée, moderne)
+  // lecture « à la française » ; l'accent tonique est marqué d'un accent aigu en koinè et en grec moderne
+  const VOW = 'αεηιουω';
+  function units(word) {
+    const d = (word || '').normalize('NFD'); const ch = [];
+    for (const c of d) {
+      if (/[̀-ͯ]/.test(c)) { const l = ch[ch.length - 1]; if (!l) continue;
+        if (c === '̔') l.rough = true; else if (c === 'ͅ') l.isub = true; else if (c === '̈') l.diaer = true;
+        else if ('́̀͂'.includes(c)) l.acc = true; continue; }
+      const low = c.toLowerCase(); if (!/\p{L}/u.test(low)) continue;
+      ch.push({ c: low === 'ς' || low === 'ϲ' ? 'σ' : low, rough: false, acc: false });
+    }
+    const out = [];
+    for (let i = 0; i < ch.length; i++) {
+      const a = ch[i], b = ch[i + 1];
+      if (b && !b.diaer && ((/[αεοη]/.test(a.c) && b.c === 'υ') || (/[αεου]/.test(a.c) && b.c === 'ι'))) {
+        out.push({ g: a.c + b.c, rough: a.rough || b.rough, acc: a.acc || b.acc, isub: false }); i++;
+      } else out.push({ g: a.c, rough: a.rough, acc: a.acc, isub: a.isub });
+    }
+    return out;
+  }
+  const FRONT = /^(ε|η|ι|υ|ει|οι|αι|υι)/;
+  const VOIC = /^(β|γ|δ|ζ|λ|μ|ν|ρ|α|ε|η|ι|ο|υ|ω)/;
+  function pron(word, sys) {
+    if (!sys || sys === 'sbl') return translit(word);
+    const U = units(word); let out = '';
+    for (let i = 0; i < U.length; i++) {
+      const u = U[i], n = U[i + 1] ? U[i + 1].g : '', p = U[i - 1] ? U[i - 1].g : '';
+      let t;
+      const er = sys === 'erasme', ko = sys === 'koine', mo = sys === 'moderne';
+      switch (u.g) {
+        case 'α': t = 'a'; break; case 'ε': t = 'é'; break; case 'ο': t = 'o'; break; case 'ι': t = 'i'; break;
+        case 'η': t = mo ? 'i' : 'è'; break;
+        case 'ω': t = er ? 'ô' : 'o'; break;
+        case 'υ': t = mo ? 'i' : 'u'; break;
+        case 'ει': t = er ? 'ei' : 'i'; break;
+        case 'οι': t = er ? 'oï' : ko ? 'u' : 'i'; break;
+        case 'αι': t = er ? 'aï' : 'è'; break;
+        case 'υι': t = er ? 'ui' : 'i'; break;
+        case 'ου': t = 'ou'; break;
+        case 'αυ': case 'ευ': case 'ηυ': {
+          const base = u.g === 'αυ' ? 'a' : u.g === 'ευ' ? 'é' : (mo ? 'i' : 'è');
+          t = er ? base + (u.g === 'αυ' ? 'ou' : 'u') : base + (n && VOIC.test(n) ? 'v' : 'f'); break; }
+        case 'β': t = er ? 'b' : 'v'; break;
+        case 'γ': t = 'γκξχ'.includes(n[0] || '') ? 'n' : er ? 'g' : FRONT.test(n) ? 'y' : 'gh'; break;
+        case 'δ': t = er ? 'd' : 'dh'; break;
+        case 'ζ': t = er ? 'dz' : 'z'; break;
+        case 'θ': t = 'th'; break; case 'κ': t = 'k'; break; case 'λ': t = 'l'; break; case 'μ': t = 'm'; break;
+        case 'ν': t = 'n'; break; case 'ξ': t = 'ks'; break;
+        case 'π': t = 'p'; break; case 'ρ': t = 'r'; break;
+        case 'σ': t = n && /^[βγδμ]/.test(n) && !er ? 'z' : 's'; break;
+        case 'τ': t = 't'; break; case 'φ': t = er ? 'ph' : 'f'; break;
+        case 'χ': t = 'kh'; break; case 'ψ': t = 'ps'; break;
+        default: t = u.g;
+      }
+      if (mo && u.g === 'π' && p === 'μ') t = i === 1 ? 'b' : 'b';
+      if (mo && u.g === 'τ' && p === 'ν') t = 'd';
+      if (mo && u.g === 'κ' && p === 'γ') t = 'g';
+      if (er && u.rough) t = 'h' + t;
+      if (u.isub && er) t += 'i';
+      if (u.acc && !er) t = t.replace(/[aeéèiouô]/, m => ({ a: 'á', e: 'é', é: 'é', è: 'è', i: 'í', o: 'ó', u: 'ú', ô: 'ó' }[m]));
+      out += t;
+    }
+    if (sys === 'moderne') out = out.replace(/^mb/, 'b').replace(/^nd/, 'd');
+    return out.replace(/ss/g, 's');
+  }
+  /** clé phonétique : rapproche les graphies latines possibles (« theos », « théos », « thèos »…) */
+  function phonKey(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/ph/g, 'f').replace(/ch|kh|x(?=[aeiou])/g, 'K').replace(/ks|x/g, 'X').replace(/th/g, 'T').replace(/ps/g, 'P')
+      .replace(/dh/g, 'd').replace(/gh/g, 'g').replace(/c/g, 'k').replace(/y/g, 'i').replace(/w/g, 'o')
+      .replace(/[^a-zA-Z]/g, '').replace(/(.)\1+/g, '$1').replace(/^h/, '');
+  }
+  const PHON_SYS = { sbl: 'Translittération savante', erasme: 'Érasmienne (scolaire)', koine: 'Koinè restituée (Ier s.)', moderne: 'Grec moderne' };
+
+  // ------------------------------------------------------------ morphologie latine (PROIEL)
+  const L_POS = { 'A-': 'adjectif', 'Df': 'adverbe', 'S-': 'article', 'Ma': 'numéral', 'Mo': 'ordinal', 'Nb': 'nom', 'Ne': 'nom propre', 'C-': 'conjonction', 'G-': 'subordonnant',
+    'Pd': 'démonstratif', 'Px': 'pronom indéfini', 'Pi': 'pronom interrogatif', 'Pp': 'pronom personnel', 'Pk': 'pronom réfléchi', 'Pr': 'pronom relatif', 'Ps': 'possessif', 'Pt': 'possessif réfléchi', 'Pc': 'pronom réciproque',
+    'R-': 'préposition', 'V-': 'verbe', 'I-': 'interjection', 'Du': 'adverbe interrogatif', 'Dq': 'adverbe relatif', 'F-': 'mot étranger', 'N-': 'particule', 'X-': '?' };
+  const L_SHORT = { 'A-': 'ADJ', 'Df': 'ADV', 'Ma': 'NUM', 'Mo': 'NUM', 'Nb': 'N', 'Ne': 'NPR', 'C-': 'CONJ', 'G-': 'CONJ', 'Pd': 'DEM', 'Px': 'PRON', 'Pi': 'INT', 'Pp': 'PRON', 'Pk': 'PRON', 'Pr': 'REL', 'Ps': 'POSS', 'Pt': 'POSS', 'Pc': 'PRON', 'R-': 'PREP', 'V-': 'V', 'I-': 'INTJ', 'Du': 'ADV', 'Dq': 'ADV', 'F-': 'ÉTR' };
+  const L_T = { p: 'présent', i: 'imparfait', r: 'parfait', l: 'plus-que-parfait', t: 'futur antérieur', f: 'futur' };
+  const L_M = { i: 'indicatif', s: 'subjonctif', m: 'impératif', n: 'infinitif', p: 'participe', d: 'gérondif', g: 'adjectif verbal', u: 'supin' };
+  const L_V = { a: 'actif', p: 'passif' };
+  const L_C = { n: 'nominatif', g: 'génitif', d: 'datif', a: 'accusatif', v: 'vocatif', b: 'ablatif', l: 'locatif' };
+  const L_G = { m: 'masculin', f: 'féminin', n: 'neutre', p: 'masc./fém.', o: 'masc./neutre', r: 'fém./neutre', q: 'tous genres' };
+  const L_N = { s: 'singulier', p: 'pluriel' };
+  function latParse(code) {
+    const [pos, m = ''] = (code || '').split(':'); const g = k => m[k] && m[k] !== '-' ? m[k] : '';
+    return { pos, per: g(0), num: g(1), tense: g(2), mood: g(3), voice: g(4), gen: g(5), cas: g(6) };
+  }
+  function latMorphFr(code) {
+    if (!code) return '';
+    const p = latParse(code);
+    const bits = [p.per ? p.per + 'e personne' : '', L_T[p.tense], L_M[p.mood], L_V[p.voice], L_C[p.cas], L_N[p.num], L_G[p.gen]].filter(Boolean);
+    return (L_POS[p.pos] || p.pos) + (bits.length ? ' : ' + bits.join(', ') : '');
+  }
+  function latMorphShort(code) {
+    if (!code) return '';
+    const p = latParse(code);
+    const T = { p: 'P', i: 'I', r: 'R', l: 'L', t: 'T', f: 'F' }, M = { i: 'I', s: 'S', m: 'M', n: 'N', p: 'P', d: 'D', g: 'G', u: 'U' };
+    if (p.pos === 'V-') return 'V-' + (T[p.tense] || '') + (p.voice || '').toUpperCase() + (M[p.mood] || '') + (p.per ? '-' + p.per + (p.num || '').toUpperCase() : (p.cas ? '-' + (p.cas + p.num + p.gen).toUpperCase() : ''));
+    const base = L_SHORT[p.pos] || p.pos;
+    return p.cas ? base + '-' + (p.cas + p.num + p.gen).toUpperCase() : base;
+  }
+  return { bare, exact, plain, isGreek, translit, morphFr, nsMatch, addDiacritic, buildKeyboard, agdtFr, agdtShort, udFr, udShort, pron, phonKey, PHON_SYS, latMorphFr, latMorphShort };
+})();

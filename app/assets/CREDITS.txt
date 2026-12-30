@@ -1,0 +1,12 @@
+Codex Archives — origine des éléments graphiques
+
+Personnage (logo, icône, page d'accueil)
+  Image faite à la demande de l'auteur du programme, puis vectorisée
+  (Illustrator, Image Trace). Aucun élément sous licence tierce.
+  Remplace une illustration antérieure issue de VectorStock, retirée le 14/12/2026
+  faute de licence.
+
+Titre « CODΞX Archives »
+  Tracé vectoriel (courbes) ; aucun fichier de police n’est livré ni appelé.
+
+Bibliothèques tierces : voir « À propos et versions » dans le programme.

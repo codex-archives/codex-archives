@@ -1,0 +1,20 @@
+{
+  "name": "codex-archives-depot",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "electron app",
+    "bibliotheques": "node outils/bibliotheques.mjs",
+    "langues": "python3 outils/langues/donnees.py app/ && node outils/langues/traduire.mjs app"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "acorn-walk": "8.3.5",
+    "dompurify": "3.5.2",
+    "electron": "45.8.2",
+    "jszip": "3.10.2",
+    "mammoth": "1.13.1",
+    "pdfjs-dist": "4.10.38",
+    "three": "0.187.0"
+  }
+}

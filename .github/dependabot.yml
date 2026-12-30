@@ -1,0 +1,10 @@
+# Regarde chaque jour si Electron et les bibliothèques ont une version corrigée.
+# Il propose seulement une modification : rien n'entre dans le programme sans validation à la main.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: daily }
+    ignore:
+      - dependency-name: pdfjs-dist
+        update-types: [version-update:semver-major]

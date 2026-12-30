@@ -1,0 +1,48 @@
+CODEX ARCHIVES : LICENCES DES DONNÉES
+
+Code du programme : GPL-3.0-or-later (fichier LICENSE). Cette licence ne couvre pas les données.
+Chaque source de données garde sa propre licence. Le détail complet est dans le programme, page « Sources et licences ».
+
+CC BY-SA 4.0 / 3.0 et CC BY 4.0 (réutilisation libre avec attribution, partage à l’identique pour les SA)
+  data/library.sqlite          Textes grecs GLAUx, textes latins et traductions Perseus, dictionnaires LSJ et Lewis & Short (Perseus)
+                               Modifications : découpage en passages, index de recherche, dates, sens courts français ajoutés
+  data/library_corpus.sqlite   CSEL, First1KGreek, Open Patristics, Perseus
+  data/councils.sqlite         Traductions anglaises et françaises ajoutées : Perseus Digital Library, First1KGreek, Open Greek and Latin (traducteur indiqué en tête de chaque œuvre).
+                               Modifications : découpage et mise en face du texte original. Celles qui viennent de data/fathers.sqlite gardent leur statut (voir plus bas)
+  data/ognt, data/ed/OGNT      OpenGNT (Eliran Wong)
+  data/ed/SBL, apparat/sbl     SBLGNT et son apparat (SBL, Logos), MorphGNT
+  data/ed/SR WH RP ST KJTR, data/mss   Center for New Testament Restoration (Alan Bunning)
+  data/apparat/tagnt           STEP Bible (Tyndale House)
+  data/mss/index.json          Dates, lieux et cotes : Wikipédia en anglais, « List of New Testament papyri » et « List of New Testament uncials »
+
+CC BY-NC-SA 4.0 (jamais dans un produit vendu)
+  data/lasla.sqlite            Lemmes et morphologie latins : LASLA, Université de Liège, via LiLa
+  data/ed/VULG, data/ntx/latlex.json   Vulgate annotée : projet PROIEL, université d’Oslo
+  data/councils.sqlite         Certaines traductions anglaises : Fourth Century Christianity, Wisconsin Lutheran College
+
+CC BY-NC-ND 4.0 (jamais dans un produit vendu, redistribué sans modification)
+  dictionnaires/bailly2020     Bailly 2020, © Gérard Gréco, André Charbonnet, Mark De Wilde, Bernard Maréchal
+                               Fichiers d’origine inchangés, licence incluse. Le programme les lit et les classe sur le PC de l’utilisateur.
+
+GPL 2.0
+  data/ntx/xref                Références croisées : bible-cross-reference-json, d’après MetaV (licence dans le dossier)
+
+Domaine public, d’après la source
+  data/councils.sqlite         Anciennes traductions françaises et anglaises du domaine public, numérisées et lues par OCR par Internet Archive
+                               (archive.org), les bibliothèques et Google Livres. Les volumes utilisés sont listés dans SOURCES-TRADUCTIONS.txt.
+                               Google demande, pour ses numérisations, un usage non commercial ; les textes eux-mêmes sont du domaine public.
+  data/councils.sqlite         Autres traductions ajoutées : Projet Gutenberg, Wikisource français (Opuscules d’Aristote, 1847 ; transcription CC BY-SA 4.0), traductions de Louis Segond (1910) et de L. C. L. Brenton (1844), et volumes de la
+                               collection Loeb tombés dans le domaine public aux États-Unis (liste Loebolus), dont le texte a été lu par OCR.
+                               Certains de ces volumes sont encore récents : la situation peut être différente hors des États-Unis.
+                               Mise en face du texte original faite automatiquement par le programme outils/traductions/auto.
+  data/fathers.sqlite          Writings-Database (Historical Christian Faith). Certaines traductions américaines du XXe siècle sont dans le
+                               domaine public aux États-Unis faute de renouvellement ; la situation peut être différente ailleurs.
+                               Exception : Michel l’Archimandrite, Vie de saint Nicolas, ch. 1–11, © St Nicholas Center, CC BY-NC-ND 4.0.
+  data/pat                     Commentaries-Database (Historical Christian Faith) : seulement les extraits qui renvoient à la Writings-Database.
+                               Les extraits d’œuvres encore sous droits, cités par ce projet au titre du « fair use », ont été retirés.
+  Traductions bibliques listées dans le programme, Robinson-Pierpont, Elzevir, Antoniades, Natural Earth
+
+Polices : SIL Open Font License 1.1 (fonts/licences)
+Code tiers : pdf.js (Apache 2.0), mammoth.js (BSD), JSZip (MIT), DOMPurify (Apache 2.0 / MPL 2.0), three.js (MIT), Lucide (ISC), Electron (MIT)
+
+Non inclus : Nestle-Aland 28, commentaire de Metzger, DigilibLT, commentaires des Pères sans source libre, et 347 œuvres dont la licence est inconnue ou restrictive.

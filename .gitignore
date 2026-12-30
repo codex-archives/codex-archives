@@ -1,0 +1,6 @@
+node_modules/
+*.sqlite
+*.sqlite-*
+sortie/
+__pycache__/
+*.pem

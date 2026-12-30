@@ -1,0 +1,310 @@
+Volumes du domaine public lus par OCR sur Internet Archive et utilisés dans data/councils.sqlite
+Adresse d’un volume : https://archive.org/details/ suivi de son identifiant
+
+== Traductions en français ==
+Traité de la production et de la destruction des choses, suivi du Traité sur Mélissus, Xénophane et Gorgias / J. Barthélemy-Saint-Hilaire (1866) [bub_gb_c5FqkVozdBMC] : Aristotle and Corpus Aristotelicum
+Traités des parties des animaux et de la marche des animaux / J. Barthélemy-Saint-Hilaire (1885) [traitsdesparties00aris] : Aristotle and Corpus Aristotelicum
+Oeuvres complètes / Littré vol. 3 (1841) [oeuvrescomplte03hippuoft] : Hippocrates and Hippocratic Corpus
+Almageste  (1813) [bub_gb_a9nvvbG-OOIC] : Claudius Ptolemy
+Ammien Marcellin, Jornandès, Frontin (Les Stratagèmes), Végèce, Modestus ; avec la traduction en français [et] publiés sous la direction de  (1869) [ammienmarcellinj00nisauoft] : Ammianus Marcellinus
+Apollonius de Tyane, sa vie, ses voyages, ses prodiges (1862) [apolloniusdetyan00phil] : Philostratus
+Banquet des savan (1789) [banquetdessavan03villgoog] : Athenaeus of Naucratis
+Banquet des savans (1789) [banquetdessavans04athe] : Athenaeus of Naucratis
+Banquet des savans (1789) [banquetdessavans02athe] : Athenaeus of Naucratis
+Banquet des savans (1789) [banquetdessavans05athe] : Athenaeus of Naucratis
+Banquet des savans (1789) [banquetdessavans03athe] : Athenaeus of Naucratis
+Bibliothèque choisie des Pères de l'Église Grecque et Latine ou Cours d'éloquence sacrée par MarieNicolasSilvestre Guillon, ... Ouvrage dédi (1827) [bub_gb_Xq5o3QtSX5sC] : Salvian of Marseille
+Bibliothèque choisie des Pères de l'Église Grecque et Latine ou Cours d'éloquence sacrée par MarieNicolasSilvestre Guillon, ... Ouvrage dédi (1824) [bub_gb_E6RYl_UqQBUC] : Cyprian of Carthage
+Bibliothèque choisie des Pères de l'Église Grecque et Latine ou Cours d'éloquence sacrée par MarieNicolasSilvestre Guillon, ... Ouvrage dédi (1827) [bub_gb_YEoe5G2AQykC] : Jerome
+Bibliothèque choisie des Pères de l'Église grecque et latine, ou, Cours d'éloquence sacrée (1824) [bibliothquecho06guil] : Gregory of Nazianzus
+Bibliothèque choisie des Pères de l'Église grecque et latine, ou, Cours d'éloquence sacrée (1824) [bibliothquecho01guil] : Justin Martyr
+Celse, Vitruve, Censorin, (œuvres complètes), Frontin, (Des aqueducs de Rome) (1857) [celsevitruvecens00unse] : Celsus (physician), Vitruvius
+Composition Mathematique de Claude Ptolemee  (1816) [bub_gb_I3JWxu9-M50C] : Claudius Ptolemy
+Cornelius Nepos, Quinte-Curce, Justin, Valère Maxime, Julius Obsequens : Œuvres complètes (1850) [corneliusneposq00justgoog] : Valerius Maximus
+Dialogues metaphysiques ... (1843) [dialoguesmetaphy00plat] : Plato
+Dictionnaire des apocryphes; ou, Collection de tous les livres apocryphes relatifs à l'Ancien et au Nouveau Testament (1856) [dictionnairedes01brungoog] : Acta Barnabae, Acta Thomae
+Dictionnaire des légendes du christianisme, ou, Collection d'histoires apocryphes et merveilleuses se rapportant à l'Ancien et au Nouveau Te (1855) [dictionnairedesl00douh] : John of Damascus
+Géographie de Strabon (1890) [gographiedestra01stragoog] : Strabo
+Géographie de Strabon (1890) [gographiedestra02stragoog] : Strabo
+Hermes trismegiste traduction complete precedee d'une etude sur l'origine des livres hermétiques par Louis Menard  (1866) [bub_gb_h12C9w9XTUMC] : Hermetic Corpus
+Hermès Trismégiste : traduction complète, précédée d'une étude sur l'origine des livres hermétiques  (1867) [hermstrismgiste02mngoog] : Hermetic Corpus
+Histoire civile et religieuse des lettres latines : au IVe et au Ve siècle (1839) [histoirecivilee00collgoog] : Prudentius
+Histoire des expéditions d'Alexandre; rédigée sur les mémoires de Ptolémée et d'Aristobule, ses lieutenans; par Flave Arrien de Nicomédie, . (1802) [bub_gb_BLEF7uVD95kC] : Arrian
+Histoire ecclesiastique. : Livres I-X. Texte grec et traduction francaise par Emile Grapin (1905) [histoireecclesia0000euse] : Eusebius of Caesarea
+Histoire ecclésiastique, livres 1-[10] (1905) [histoireecclsia00grapgoog] : Eusebius of Caesarea
+Histoires diverses d'Elien, (1772) [histoiresdivers00aeligoog] : Aelian
+Homélies, discourts et lettres choisis de S. Basile-le-Grand (1827) [homliesdiscour00basi] : Basil of Caesarea
+Hymnes de Callimaque : traduites en vers français, avec le texte grec en regard et des notes, etc. / par M. Alfred De Wailly ... (1842) [hymnesdecallimaq00call] : Callimachus
+Hymnes de Callimaque le cyrénéen, traduits du grec en vers latins, de měme mesure que ceux de l'original, avec la version française, le text (1808) [bub_gb_vxjLjy_dIaUC] : Callimachus
+Institutions de Cassien (1872) [institutionsdeca00cass] : John Cassian
+L'etat, ou La republique de Platon; traduction de Grou, revue et cor. sur la texte grec d'Emm. Bekker (1855) [letatoularepubli00plat] : Plato
+La Pharsale (1910) [lapharsale00luca] : Lucan
+La chronique de Sulpice Sévère (1896) [lachroniquedesu00unkngoog] : Sulpicius Severus
+La chronique de Sulpice Sévère : texte critique, traduction et commentaire  (1896) [lachroniquedesu00sevegoog] : Sulpicius Severus
+La consolation philiosophique de Boèce; (1861) [laconsolationph00boetgoog] : Boethius
+La correspondance d'Ausone et de Paulin de Nole : avec une étude critique, des notes et un appendice sur la question du Christianisme d'Auso (1910) [lacorrespondance00auso] : Ausonius
+La préparation évangélique (1846) [laprparationvan00eusegoog] : Eusebius of Caesarea
+La rhétorique d'Aristote : traduite en français, avec le texte en regard, et suivie de notes philologiques et littéraires (1856) [bub_gb_s8oACPcnvqUC] : Aristotle and Corpus Aristotelicum
+La république de Ciceron traduite d'apres le texte decouvert par M. Mai  (1864) [bub_gb_IU2c8xFOQm0C] : Cicero
+Le discours d'Isocrate sur lui meme, intitule, sur l'Antidosis trad en francais pour la premiere fois par Auguste Cartelier (1862) [bub_gb_UOEoKwIbflkC] : Isocrates
+Le manuel d'Épictète (1847) [lemanueldpictte00epic] : Epictetus
+Le périple de la mer Noire, par Arrien... (1860) [bub_gb_bD0FAAAAMAAJ] : Pseudo-Arrianus
+Les Caractères de Théophraste, traduits par La Bruyere (1813) [lescaractresdet00schwgoog] : Theophrastus
+Les Dionysiaques ou Bacchus : Poëme grec et français, précédé d'une introduction, suivi de notes, traduit et commenté par le comte de  (1856) [lesdionysiaques00nonngoog] : Nonnus of Panopolis
+Les Enneades accompagnées de sommaires, de notes et d'éclaircissements et précédées de la vie de Plotin (1859) [bub_gb_4vRvLSqkO3UC] : Plotinus
+Les Ennéades de Plotin, chef de l'école néoplatonicienne traduites pour la premier fois en français accompagnées de sommaires, de notes et d (1861) [bub_gb_c3XmgqXwuU8C] : Plotinus
+Les Ennéades de Plotin, chef de l'école néoplatonicienne traduites pour la premier fois en français accompagnées de sommaires, de notes et d (1857) [bub_gb_-b6oGBtZqXUC] : Plotinus
+Les Lettres rustiques (1895) [leslettresrusti00quilgoog] : Aelian
+Les Pères de l'Eglise (1837) [bub_gb_TJRX6mJz16AC] : Clement of Rome, Epistle of Barnabas, Ignatius of Antioch, Martyrdom of Polycarp, Pseudo-Clement
+Les Vies des hommes illustres (1811) [lesviesdeshomme00illugoog] : Plutarch
+Les Vies des plus illustres philosophes de l'Antiquité, avec leurs dogmes, leurs systèmes, leur morale et leurs sentences les plus remarquab (1840) [lesviesdesplusil00diog] : Epicurus
+Les actes des martyrs depuis l'origine de l'église chrérienne jusquá nos temps (1890) [lesactesdesmarty02bene] : Pontius the Deacon
+Les agronomes latins : Caton, Varron, Columelle, Palladius (1856) [lesagronomeslati00nisa] : Cato the Elder, Columella
+Les antiquités romaines de Denys d'Halicarnasse traduites en français par Bellanger. Tome premier sixème Contenant la préface du traducteur, (1799) [bub_gb_31cNdRYtq6AC] : Dionysius of Halicarnassus
+Les antiquités romaines de Denys d'Halicarnasse traduites en français par Bellanger. Tome premier sixème Contenant les livres huitième et ne (1799) [bub_gb_ItzZ4c8j4w8C] : Dionysius of Halicarnassus
+Les antiquités romaines de Denys d'Halicarnasse traduites en français par Bellanger. Tome premier sixème Contenant les livres quatrième et c (1799) [bub_gb_Aq_-wJJBA4IC] : Dionysius of Halicarnassus
+Les antiquités romaines de Denys d'Halicarnasse traduites en français par Bellanger. Tome premier sixème Contenant les livres second et troi (1799) [bub_gb_7tjRoQAF-JwC] : Dionysius of Halicarnassus
+Les antiquités romaines de Denys d'Halicarnasse traduites en français par Bellanger. Tome premier sixème Contenant les livres sixième et sep (1799) [bub_gb_-BLcxHx7qDMC] : Dionysius of Halicarnassus
+Les caractères de Théophraste traduits du grece par La Bruyere  (1854) [bub_gb_X7TFV95tj00C] : Theophrastus
+Les comédies de Plaute (1886) [lescomdiesdepla00plaugoog] : Plautus
+Les confessions de Saint Augustin, évêque d'Hippone (1900) [lesconfessionsde00augu_0] : Augustine of Hippo
+Les fables d'Ésope, mises en français, avec le sens moral en quatre vers, et des figures à chaque fable. Nouvelle édition, revue, corrigée e (1804) [lesfablesdesopemisesdugour] : Lives of Aesop
+Les plaidoyers civils de Démosthène (1875) [lesplaidoyersci01chavgoog] : Demosthenes
+Les plaidoyers civils de Démosthène (1875) [lesplaidoyersci03chavgoog] : Demosthenes
+Les plaidoyers civils de Démosthène: Traduits en français, avec arguments et ... (1875) [lesplaidoyersci02chavgoog] : Demosthenes
+Les plaidoyers d'Isée (1898) [lesplaidoyersdi00hausgoog] : Isaeus
+Les pères apostoliques et leur époque, cours d'éloquence sacrée (1859) [lespresapostoli00frepgoog] : Epistle to Diognetus
+Les vies de Cornelius Nepos (1837) [lesviesdecornel00pancgoog] : Cornelius Nepos
+Les vies de Cornelius Nepos (1827) [lesviesdecornel00pommgoog] : Cornelius Nepos
+Les vies des Grecs illustres (1879) [lesviesdesgrecsi01plut] : Plutarch
+Les vies des Romains illustres (1879) [lesviesdesromain02plut] : Plutarch
+Les vies des hommes illustres (1862) [lesviesdeshommes04plut_0] : Plutarch
+Les vies des hommes illustres (1862) [lesviesdeshom02plut] : Plutarch
+Les vies des hommes illustres (1862) [lesviesdeshom01plut] : Plutarch
+Les vies des hommes illustres (1862) [lesviesdeshomme03plut] : Plutarch
+Les vies des hommes illustres (1862) [lesviesdeshomme04plut] : Plutarch
+Les vies des hommes illustres de Plutarque (1829) [lesviesdeshomme14unkngoog] : Plutarch
+Les vies des hommes illustres; (1829) [lesviesdeshomme07plut] : Plutarch
+Les vies des hommes illustres; (1829) [lesviesdeshomme11plut] : Plutarch
+Les vies des hommes illustres; (1829) [lesviesdeshomme13plut] : Plutarch
+Les vies des hommes illustres; (1829) [lesviesdeshomme05plut] : Plutarch
+Lettres de Saint Augustin (1858) [lettresdesaintau04augu] : Augustine of Hippo
+Logique d'Aristote traduite en français pour la premiere fois et accompagnée de notes perpetuelles par J. Barthélemy SaintHilaire Derniers a (1842) [bub_gb_Ml3KnqvNoLwC] : Aristotle and Corpus Aristotelicum
+Logique d'Aristote traduite en français pour la premiere fois et accompagnée de notes perpetuelles par J. Barthélemy SaintHilaire Introducti (1844) [bub_gb_W1xzurYoqggC] : Aristotle and Corpus Aristotelicum
+Logique d'Aristote traduite en français pour la premiere fois et accompagnée de notes perpetuelles par J. Barthélemy SaintHilaire Introducti (1844) [bub_gb_FrzsTweKHy0C] : Aristotle and Corpus Aristotelicum
+Logique d'Aristote traduite en français pour la premiere fois et accompagnée de notes perpetuelles par J. Barthélemy SaintHilaire Topiques,  (1843) [bub_gb_e1uBzslffK4C] : Aristotle and Corpus Aristotelicum
+Lucain, Silius Italicus, Claudien, oeuvres complètes avec la traduction en français (1837) [ldpd_10825592_000] : Claudian, Silius Italicus
+Lucrèce, Virgile, Valérius Flaccus, oeuvres complètes avec la traduction en français (1843) [lucrcevirgileva00flacgoog] : Appendix Vergiliana
+Lucrèce, Virgile, Valérius Flaccus, œuvres complètes avec la traduction en français (1868) [lucrecevirgileva00lucr] : Appendix Vergiliana
+Morale d'Aristote (1856) [moraledaristote00arisuoft] : Aristotle and Corpus Aristotelicum
+Morale d'Aristote traduite par J. Barthélemy SaintHilaire Grande morale et morale a Eudème (1856) [bub_gb_Kc7F-L2BaaEC] : Aristotle and Corpus Aristotelicum
+Octavius de M. Minucius Félix : Partie du maître (1909) [octaviusdemminuc04minu] : Minucius Felix
+Oeuvres (1852) [oeuvres00genogoog] : Tertullian
+Oeuvres (1852) [oeuvres00tertgoog] : Tertullian
+Oeuvres (1852) [oeuvres01genogoog] : Pseudo-Tertullian, Tertullian
+Oeuvres (1852) [oeuvres02genogoog] : Pseudo-Tertullian, Tertullian
+Oeuvres anatomiques, physiologiques et médicales de Galien : trad. sur les textes imprimés et manuscrits, accompagnées de sommaires, de note (1854) [BIUSante_34857x01] : Galen
+Oeuvres anatomiques, physiologiques et médicales de Galien : traduites sur les textes imprimés et manuscrits : accompagnées de sommaires, de (1854) [oeuvresanatomiqu01gale] : Galen
+Oeuvres anatomiques, physiologiques et médicales de Galien : traduites sur les textes imprimés et manuscrits : accompagnées de sommaires, de (1854) [oeuvresanatomiqu02gale] : Galen
+Oeuvres choisies d'Hippocrate : traduites sur les textes manuscrits et imprimés accompagnées d'arguments, de notes, et précédées d'une intro (1855) [b24757044] : Hippocrates and Hippocratic Corpus
+Oeuvres completes (1864) [oeuvrescompletes14augu] : Augustine of Hippo
+Oeuvres completes (1864) [oeuvrescompletes05augu] : Augustine of Hippo
+Oeuvres completes (1864) [oeuvrescompletes03augu] : Augustine of Hippo
+Oeuvres complètes de Cicéron (1848) [oeuvrescompltes05nisagoog] : Cicero
+Oeuvres complètes de Cicéron (1840) [oeuvrescompltes01firgoog] : Cicero
+Oeuvres complètes de Claudien (1865) [oeuvrescompltes01claugoog] : Claudian
+Oeuvres complètes de Flavius Joseph : avec notice biographique (1838) [bub_gb_HfMZ47HTIMMC] : Flavius Josephus
+Oeuvres complètes de Lucien de Samosate (1857) [oeuvrescompltes01talbgoog] : Lucian of Samosata, Pseudo-Lucian
+Oeuvres complètes de M.T. Cicéron (1816) [oeuvrescompltes101unkngoog] : Cicero
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes08augu_0] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes28augu] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes30augu] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes21augu] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes07augu_0] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes31augu] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes22augu] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes29augu] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes02augu_0] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes25augu] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes26augu] : Augustine of Hippo
+Oeuvres complètes de Saint Augustin : évêque d'hippone (1869) [oeuvrescompletes27augu] : Augustine of Hippo
+Oeuvres complètes de l'empereur Julien : Traduction nouvelle accompagnée de sommaires, notes, éclaircissements [etc.] et précédée d'un (1863) [bub_gb_Gu2Yvd1W0DMC] : Julian the Emperor
+Oeuvres complètes de l'empereur Julien : Traduction nouvelle accompagnée de sommaires, notes, éclaircissements, table analytique des mati (1863) [bub_gb_vyXT5RPiOIQC] : Julian the Emperor
+Oeuvres complètes (1850) [oeuvrescomplte00ovid] : Ovid
+Oeuvres complètes (1850) [oeuvrescomplt03cice] : Cicero
+Oeuvres complètes (1850) [oeuvrescomplt02cice] : Cicero
+Oeuvres complètes (1850) [oeuvrescomplt01cice] : Cicero
+Oeuvres complètes (1850) [oeuvrescomplt04cice] : Cicero
+Oeuvres complètes (1850) [oeuvrescomplt05cice] : Cicero
+Oeuvres complètes (1867) [oeuvrescompltes00grgoog] : Cicero
+Oeuvres complètes (1850) [A211074] : Appendix Vergiliana
+Oeuvres complètes / Littré vol. 8 (1853) [BIUSante_34859x08] : Hippocrates and Hippocratic Corpus
+Oeuvres complètes / Littré vol. 9 (1861) [BIUSante_34859x09] : Hippocrates and Hippocratic Corpus
+Oeuvres complètes : traduites en français avec le texte en regard (1821) [oeuvrescomplte29cic] : Cicero
+Oeuvres complètes : traduites en français avec le texte en regard (1821) [oeuvrescomplte21cic] : Cicero
+Oeuvres complètes : traduites en français avec le texte en regard (1821) [oeuvrescomplte17cic] : Cicero
+Oeuvres complètes : traduites en français avec le texte en regard (1821) [oeuvrescomplte15cic] : Cicero
+Oeuvres complètes : traduites en français avec le texte en regard (1821) [oeuvrescomplte12cic] : Cicero
+Oeuvres complètes : traduites en français avec le texte en regard (1821) [oeuvrescomplte24cic] : Cicero
+Oeuvres complètes : traduites en français avec le texte en regard (1821) [oeuvrescomplte06cic] : Cicero
+Oeuvres complètes d'Apulée (1883) [oeuvrescomplte01apul] : Apuleius
+Oeuvres complètes d'Hippocrate : traduction nouvelle avec le texte grec en regard, collationné sur les manuscrits et toutes les éditions : a (1839) [oeuvrescomplte05hippuoft] : Hippocrates and Hippocratic Corpus
+Oeuvres complètes d'Hippocrate : traduction nouvelle avec le texte grec en regard, collationné sur les manuscrits et toutes les éditions : a (1839) [oeuvrescomplte08hippuoft] : Hippocrates and Hippocratic Corpus
+Oeuvres complètes d'Hippocrate : traduction nouvelle avec le texte grec en regard, collationné sur les manuscrits et toutes les éditions : a (1839) [oeuvrescomplte09hippuoft] : Hippocrates and Hippocratic Corpus
+Oeuvres complètes d'Hippocrate : traduction nouvelle avec le texte grec en regard, collationné sur les manuscrits et toutes les éditions : a (1839) [oeuvrescomplte07hippuoft] : Hippocrates and Hippocratic Corpus
+Oeuvres complètes de Cicéron (1864) [oeuvrescomplte04ciceuoft] : Cicero
+Oeuvres complètes de Cicéron (1864) [oeuvrescomplte05ciceuoft] : Cicero
+Oeuvres complètes de Cicéron (1864) [oeuvrescomplte03ciceuoft] : Cicero
+Oeuvres complètes de Cicéron (1864) [oeuvrescomplte01ciceuoft] : Cicero
+Oeuvres complètes de Démosthène et d'Eschine en grec et en français (1819) [oeuvrescomplte01demouoft] : Demosthenes
+Oeuvres complètes de Démosthène et d'Eschine en grec et en français (1819) [oeuvrescomplte02demouoft] : Demosthenes
+Oeuvres complètes de Démosthène et d'Eschine en grec et en français (1819) [oeuvrescomplte07demouoft] : Demosthenes
+Oeuvres complètes de Démosthène et d'Eschine en grec et en français (1819) [oeuvrescomplte03demouoft] : Aeschines, Demosthenes
+Oeuvres complètes de Lucien de Samosate (1866) [bub_gb_NsVfAAAAMAAJ] : Lucian of Samosata
+Oeuvres complètes de M.T. Cicéron (1826) [oeuvrescompltes128unkngoog] : Cicero
+Oeuvres complètes de M.T. Cicéron (1826) [oeuvrescompltes117unkngoog] : Cicero
+Oeuvres complètes de M.T. Cicéron, pub. en français, avec le texte en regard (1826) [oeuvrescompltes70unkngoog] : Cicero
+Oeuvres complètes de Stace (1832) [oeuvrescompltes01achagoog] : Statius
+Oeuvres complètes de Xénophon traductions De Dacier ... et al.  (1873) [bub_gb_5YnCSj34t7kC] : Xenophon
+Oeuvres complètes de saint Augustin (1864) [oeuvrescomplt04augu] : Augustine of Hippo
+Oeuvres complètes de saint Augustin (1864) [oeuvrescomplt05augu] : Augustine of Hippo
+Oeuvres complètes de saint Augustin (1864) [oeuvrescomplt12augu] : Augustine of Hippo
+Oeuvres complètes de saint Augustin (1864) [oeuvrescomplt03augu] : Augustine of Hippo
+Oeuvres complètes de saint Augustin (1864) [oeuvrescomplt13augu] : Augustine of Hippo
+Oeuvres complètes de saint Augustin (1864) [oeuvrescomplt02augu] : Augustine of Hippo
+Oeuvres complètes. Traduction nouvelle avec texte en regard (1862) [oeuvrescomplte02isocuoft] : Isocrates
+Oeuvres complètes. Traduction nouvelle avec texte en regard (1862) [oeuvrescomplte01isocuoft] : Isocrates
+Oeuvres complètes. Traduction nouvelle avec texte en regard (1862) [oeuvrescomplte03isocuoft] : Isocrates
+Oeuvres d'Archimède (1807) [oeuvresdarchimd00delagoog] : Archimedes
+Oeuvres d'Aristote par J. Barthelemy SaintHilaire Météorologie d'Aristote avec le petit traité apocryphe du monde (1863) [bub_gb_pzS1I3Cyc5UC] : Aristotle and Corpus Aristotelicum, Pseudo-Aristotle
+Oeuvres d'Hippocrate. Ostéologie et Angiologie. Tome I (1831) [BIUSante_33272x01] : Hippocrates and Hippocratic Corpus
+Oeuvres de Platon (1822) [oeuvresdeplaton03cousgoog] : Plato
+Oeuvres de Platon   (1839) [bub_gb_b9SkDur4vGIC] : Plato
+Oeuvres de Plutarque (1820) [oeuvresdeplutar11unkngoog] : Plutarch
+Oeuvres de Plutarque (1820) [oeuvresdeplutar00allgoog] : Plutarch
+Oeuvres de Plutarque (1819) [oeuvresdeplutar04unkngoog] : Plutarch
+Oeuvres de Plutarque (1801) [delamour00plutgoog] : Plutarch
+Oeuvres de Plutarque (1804) [oeuvresdeplutar01unkngoog] : Vitae Homeri
+Oeuvres de Plutarque (1820) [oeuvresdeplutar10unkngoog] : Plutarch
+Oeuvres de Rufus d'Ephèse : texte collationné sur les manuscrits, traduit pour la première fois en français, avec une introduction (1879) [oeuvresderufusde00rufu] : Rufus of Ephesus
+Oeuvres de Salvien (1833) [oeuvresdesalvie01collgoog] : Salvian of Marseille
+Oeuvres de St. Vincent de Lerins et de St. Eucher de Lyon (1834) [oeuvresdestvince00vinc] : Eucherius of Lyon
+Oeuvres morales de Plutarque (1844) [oeuvresmoralesde05rica] : Plutarch
+Oeuvres morales de Plutarque (1884) [oeuvresmoralesd00plutgoog] : Plutarch
+Oeuvres morales de Plutarque (1884) [oeuvresmoralesd04ricagoog] : Plutarch
+Oeuvres morales de Plutarque (1884) [oeuvresmoralesd03ricagoog] : Plutarch
+Oeuvres; (1844) [oeuvresa02arch] : Archimedes
+Opuscules trad. en franç. pour la prem. fois et accomp. de Notes perpét. p. J[ules] Barthélemy Saint-Hilaire ... prof. ... au Coll. royal (1847) [bub_gb_CSGAJe4UtR8C] : Aristotle and Corpus Aristotelicum
+Orateurs et sophistes grecs : choix de harangues, d'éloges funèbres, de plaidoyers criminels et civils, de dissertations, de Prodicus, Pé (1842) [orateursetsophi00lycugoog] : Antiphon
+Orateurs et sophistes grees. Choix de harangues, d'éloges funèbres, de plaidoyers criminels et civils, de dissertations, de Prodicus, Pér (1842) [orateursetsophi00unkngoog] : Andocides
+Physique, ou, Leçons sur les principes généraux de la nature (1862) [physiqueouleonss01aris] : Aristotle and Corpus Aristotelicum
+Plaidoyer de Lysias contre les membres des anciens Comités de salut public et de sureté générale. (1795) [plaidoyerdelysia00dupo] : Lysias
+Politique (1900) [politiquedarist03saingoog] : Aristotle and Corpus Aristotelicum
+Poétique et Rhétorique (1882) [potiqueetrht00aris] : Aristotle and Corpus Aristotelicum
+Prognostics et prorrhétiques d'Hippocrate : traduits sur le text grec, d'aprés la collation des manuscrits de la Bibliothèque impériale  (1813) [prognosticsetpr00hippgoog] : Hippocrates and Hippocratic Corpus
+Psychologie d'Aristote : opuscules ... traduits en français pour la première fois, et accompagnés de notes perpétuelles (1847) [bub_gb_17gNAAAAYAAJ] : Aristotle and Corpus Aristotelicum
+Pétrone, Apulée, Aulu-Gelle : oeuvres complètes (1843) [A211058] : Apuleius, Aulus Gellius
+Quintilien et Pline le Jeune : oeuvres complètes ; avec la traduction en français [et] publiées sous la direction de M. Nisard (1865) [quintilienetplin00quinuoft] : Pliny the Younger, Quintilian
+Saint Athanase (295-373) (1908) [saintathanase29500cavauoft] : Athanasius of Alexandria
+Saint Cyprien et l'église d'Afrique au IIIe siècle (1890) [saintcyprienetl00unkngoog] : Cyprian of Carthage
+Saint Cyprien ou de l'unité de l'Eglise (1878) [8DSUP92] : Cyprian of Carthage, Pontius the Deacon
+Saint Grégoire de Nazianze et la Rhétorique (1911) [IA41546312_0036] : Gregory of Nazianzus
+Saint Irénée (1905) [saintirne00irengoog] : Irenaeus of Lyons
+Salluste, Jules César, C. Velléius Paterculus et A. Florus : oeuvres complètes (1845) [A211062] : Florus, Sallust
+Soranus d'Ephèse. Traité des maladies des femmes (fin du Ier siècle, commencement du IIe) et Moschion son abréviateur et traducteur (VIe siè (1895) [BIUSante_21157] : Soranus of Ephesus
+Stace, Martial, Manilius, Lucilius Junior, Rutilius, Gratius Faliscus, Némésianus et Calpurnius : oeuvres complètes ; avec la traduction en  (1865) [stacemartialmani00nisauoft] : Martial, Statius
+Sur les délais de la justice divine dans la punition des coupables nouvellement traduit .. (1844) [surlesdlaisdelaj00plut] : Plutarch
+Suétone, les écrivains de l'histoire auguste, Eutrope, Sextus Rufus ; avec la traduction en français [et] publiés sous la direction de M. Ni (1860) [sutonelescri00eutruoft] : Eutropius, Historia Augusta, Zosimus
+Tertullien et Saint Augustin œuvres choisies : avec la traduction en franc̜ais (1858) [tertullienetsain00tert_0] : Augustine of Hippo
+Théatre de Plaute (1900) [thatredeplaut04plau] : Plautus
+Théatre de Plaute (1900) [thatredeplaute01plauuoft] : Plautus
+Théatre de Plaute (1900) [thatredeplaute02plauuoft] : Plautus
+Théatre de Plaute (1900) [thatredeplaute03plauuoft] : Plautus
+Tragédies (1863) [tragdies00sn] : Seneca
+Tragédies de Sophocle (1859) [tragdiesdesoph00soph] : Sophocles
+Traités d'Hippocrate: De la nature de l'homme, De l'ancienne médecine, Des humeurs, De l'art médical; (1823) [traitsdhippocra00mercgoog] : Hippocrates and Hippocratic Corpus
+Traités de morale de Plutarque (1847) [traitsdemoraled00piergoog] : Plutarch
+Traité d'Hippocrate, des Articles, ou des Luxations (1832) [BIUSante_71458x02] : Hippocrates and Hippocratic Corpus
+Traité de l'ame (1900) [traitdelame01aris] : Aristotle and Corpus Aristotelicum
+Traité des devoirs (Nouvelle édition précédée d'une introduction, d'une analyse développée et d'appréciations philosophiques et critiques) / (1850) [bnf-bpt6k64866165] : Cicero
+Traité des signes, des causes et de la cure des maladies aigues et chroniques. Ouvrage d'Aretée (1834) [b29311007] : Aretaeus of Cappadocia
+Traité des signes, des causes et de la cure des maladies aigües et chroniques (1834) [BIUSante_34890] : Aretaeus of Cappadocia
+Traité du sublime de Longin (1853) [traitdusublime00long] : Pseudo-Longinus
+Traité sur la gymnastique, texte gr. accompagné d'une tr. et de notes par C. Daremberg (1858) [traitsurlagymna00philgoog] : Philostratus
+Traités d'Hippocrate : Du régime dans les maladies aiguës : Des airs, des eaux et des lieux trad. sur le texte grec, d'après la collation de (1818) [BIUSante_33270] : Hippocrates and Hippocratic Corpus
+Traités d'Hippocrate : des Plaies de la Tête; des Fractures; du Laboratoire du chirurgien (1832) [BIUSante_71458x01] : Hippocrates and Hippocratic Corpus
+Vies des Hommes Illustres de Plutarque (1853) [bub_gb_6h7lpI5ceH0C] : Plutarch
+Vies des hommes illustres de Plutarque (1877) [viesdeshommesill03plut] : Plutarch
+Vies des hommes illustres de Plutarque (1877) [viesdeshommesill01plut] : Plutarch
+Vies des pères des martyrs et des autres principaux saints ..., Volume 20 (1835) [viesdespresdesm00godegoog] : Lactantius
+Vies et doctrines des philosophes de l'antiquité (1847) [viesetdoctrinesd00diog] : Diogenes Laertius, Epicurus
+Vies et doctrines des philosophes de l'antiquité (1847) [viesetdoctrines00zevogoog] : Diogenes Laertius
+Œuvres anatomiques, physiologiques et medicales de Galien (1856) [bub_gb_RZsIAAAAIAAJ] : Pseudo-Galen
+Œuvres anatomiques, physiologiques et médicales de Galien v. 2, 1856 (1854) [uvresanatomique00galegoog] : Galen
+Œuvres complettes de Démosthène et d'Eschine, traduites en français (1804) [uvrescomplettes03augegoog] : Demosthenes
+Œuvres complètes (1833) [uvrescompltes09cicegoog] : Cicero
+Œuvres complètes d'Hippocrate (1839) [b29336259_0004] : Hippocrates and Hippocratic Corpus
+Œuvres complètes d'Hippocrate (1839) [b29336259_0003] : Hippocrates and Hippocratic Corpus
+Œuvres complètes de Claudien (1833) [uvrescompltesde00pancgoog] : Claudian
+Œuvres complètes de Claudien (1830) [bub_gb_BzMBAAAAYAAJ] : Claudian
+Œuvres complètes de saint Cyprien, tr. nouv., précédée d'une notice historique sur la vie du ... (1837) [uvrescompltesde00cyprgoog] : Cyprian of Carthage, Pseudo-Cyprian
+Œuvres d'Aristote (1839) [oeuvresdaristot04unkngoog] : Aristotle and Corpus Aristotelicum
+Œuvres d'Aristote (1839) [oeuvresdaristot01unkngoog] : Aristotle and Corpus Aristotelicum
+Œuvres de Salvien ; traduction nouvelle, avec le texte en regarde (1833) [uvresdesalvient00salvgoog] : Salvian of Marseille
+Œuvres de Suétone; (1865) [uvresdesutone00cabagoog] : Suetonius
+
+== Traductions en anglais ==
+The Letter of Aristeas / H. St. J. Thackeray (1904) [letterofaristeas00jewirich] : Aristeae Epistula
+A Library of fathers of the Holy Catholic Church, anterior to the division of the East and West: (1838) [alibraryfathers00hippgoog] : Augustine of Hippo
+A history of the church from A.D. 322 to the death of Theodore of Mopsuestia, A.D. 427 (1854) [ahistorychurchf01walfgoog] : Athanasius of Alexandria
+Ante-Nicene Christian Library, Vol. XIV: The Writings of Methodius (1869) [antenicenechrist0000edsr] : Methodius of Olympus
+Arguments of Celsus, Porphyry and the emperor Julian against the Christians; also extracts from ... (1830) [argumentscelsus00libagoog] : Libanius
+Aristotles psychology ; a treatise on the principles of life (De anima and Parva naturalia) (1902) [aristotlespsycho00aris] : Aristotle and Corpus Aristotelicum
+Arrian's History of Alexander's expedition (1814) [arrianshistorya00arrigoog] : Arrian
+Ausonius (1919) [ausonius0000auso_q3u7] : Ausonius
+Ausonius (1919) [ausonius00auso] : Ausonius
+Callimachus and Lycophron (1921) [callimachuslycop00calluoft] : Callimachus
+De anima; (1907) [aristotledeanim00hickgoog] : Aristotle and Corpus Aristotelicum
+Dionysius of Halicarnassus On literary composition, being the Greek text of the De compositione verborum (1910) [cu31924026465165] : Dionysius of Halicarnassus
+Enquiry into plants : and minor works on odours and weather signs (1916) [enquiryintoplant0000theo] : Theophrastus
+Hephaistiōnos Encheiridion peri metrōn kai poiēmatōn. The Enkheiridion of Hehfaistiown concerning metres and poems (1843) [hephaistinosenc01hephgoog] : Hephaestion
+Julian the Emperor: Containing Gregory Nazianzen's Two Invectives and Libanius' Monody with ... (1888) [julianemperorco00juligoog] : Libanius
+Justin, Cornelius Nepos, and Eutropius (1853) [justincorneliusn00watsuoft] : Eutropius
+King Alfred's Anglo-Saxon version of the Compendious history of the world by Orosius. Containing,--facsimile specimens of the Lauderdale and (1859) [cu31924013338987] : Paulus Orosius
+Leaves from St. Augustine (1910) [leavesfromstaugu00augu] : Augustine of Hippo
+Letters from the country and the town, of fishermen, farmers, parasites and courtesans. Translated ([192) [lettersfromcount00alciuoft] : Alciphron
+Lucius Annaeus Florus, Epitome of Roman history. Cornelius Nepos (1929) [luciusannaeusflo0000unse] : Florus
+Plutarch's essays and miscellanies : (1909) [plutarchsessaysm02plutiala] : Plutarch
+Punica (1927) [punicasi02siliuoft] : Silius Italicus
+Punica (1927) [punicasi01siliuoft] : Silius Italicus
+Roman farm management; the treatises of Cato and Varro done into English, with notes of modern instances by a Virginia farmer (1918) [romanfarmmanagem02harruoft] : Cato the Elder
+Sallust, Florus, and Velleius Paterculus (1902) [sallustflorusand00salliala] : Sallust
+Select orations of Lysias (1884) [selectorationsl01stevgoog] : Gorgias
+The Apocrypha and Pseudepigrapha of the Old Testament in English (1913) [apocryphapseudep0002rhch_w1w3] : Letter of Aristeas, Liber Enoch
+The History of Count Zosimus, sometime advocate and chancellor of the roman Empire (1814) [historyofcountzo00zosiuoft] : Zosimus
+The Periplus of the Erythraean Sea : travel and trade in the Indian Ocean (1912) [periplusoferythr00schouoft] : Periplus of the Erythraean Sea
+The Sibylline oracles (1899) [cu31924028930200] : Oracula Sibyllina
+The Sibylline oracles : translated from the Greek into English blank verse  (1899) [sibyllineoracles0000unse_n9d9] : Oracula Sibyllina
+The Theological and Philosophical Works of Hermes Trismegistus, Christian Neoplatonist (1882) [theologicalandp00chamgoog] : Hermetic Corpus
+The Works Of Aristotle Translated Into English (1912) [worksofaristotle0005jasm_g6c9] : Aristotle and Corpus Aristotelicum
+The Works of Hesiod, Callimachus and Theognis (1914) [worksofhesiodcal0000unse] : Theognis of Megara
+The genuine works of Hippocrates (1849) [b33291408_0004] : Galen
+The letter of porphyry (1896) [letterofporphyry0000alic] : Porphyry of Tyre
+The library of the Palestine Pilgrims' Text Society (1896) [libraryofpalesti01paleuoft] : Egeria and itineraries
+The theological and philosophical works of Hermes Trismegistus, Christian neoplatonist (1882) [b24875569] : Hermetic Corpus
+The three literary letters (Ep. ad Ammaeum I, Ep. ad Pompeium, Ep. ad Ammaeum II) (1901) [threeliteraryle00diongoog] : Dionysius of Halicarnassus
+The works of Aristotle (1925) [worksofaristotle0009wdro_l1v5] : Aristotle and Corpus Aristotelicum
+The works of Aristotle (1910) [worksofaristotle03arisuoft] : Aristotle and Corpus Aristotelicum, Pseudo-Aristotle
+The works of Aristotle translated into English (1912) [worksofaristotle512aris] : Aristotle and Corpus Aristotelicum
+The works of Hesiod, Callimachus, and Theognis (1873) [worksofhesiodc00hesi] : Theognis of Megara
+The works of aristotle (1930) [worksofaristotle0002unse_s0w3] : Aristotle and Corpus Aristotelicum
+The writings of Hippocrates and Galen (1846) [b33522285] : Hippocrates and Hippocratic Corpus
+The writings of Methodius, Alexander of Lycopolis, Peter of Alexandria, and several fragments (1883) [writingsmethodiu00meth] : Methodius of Olympus
+Theophrastus of Eresus on Winds and on Weather Signs: Tr, with an ... (1894) [theophrastusere00symogoog] : Theophrastus
+Three hundred and fifty AEsop's fables (1882) [threehundredfift00aesouoft] : Lives of Aesop
+Works (1908) [works0007aris] : Aristotle and Corpus Aristotelicum
+Works (1897) [worksarchimedes00heatgoog] : Archimedes
+Works of Archimedes (1912) [worksofarchimede0000arch_y3e6] : Archimedes
+
+== Bible grecque, Esdras II 1-10, en anglais ==
+World English Bible, livre d’Esdras, texte non modifié ; domaine public [https://ebible.org, fichier engwebp_vpl.zip, pris le 2026-12-29]
