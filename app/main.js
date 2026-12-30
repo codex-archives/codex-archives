@@ -2,6 +2,7 @@
 const { app, BrowserWindow, dialog } = require('electron');
 const path = require('path');
 const L = require('./langue.js');
+const M = require('./maj.js');
 const option = app.isPackaged && require('./garde.js').badSwitch(app.commandLine);
 if (option) { dialog.showErrorBox('Codex Archives', `Option de lancement refusée / Launch option refused : --${option}`); app.exit(1); }
 const DIR = path.join(app.getPath('appData'), 'Codex Archives');
@@ -9,6 +10,7 @@ app.setPath('userData', DIR);
 app.enableSandbox();                                   // toutes les pages tournent dans le bac à sable de Chromium
 if (option) { /* le programme se ferme */ }
 else if (!app.requestSingleInstanceLock()) app.quit();      // une seule fenêtre : deux copies écriraient dans les mêmes fichiers
+else if (app.isPackaged && M.poser({ exe: process.execPath, version: require('./package.json').version })) { app.relaunch(); app.exit(0); }      // mise à jour prête : posée, puis relance
 else {
   app.on('second-instance', () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.focus(); } });
   const choix = L.saved(DIR), lang = choix || L.guess(Intl.DateTimeFormat().resolvedOptions().locale), pick = L.pick(__dirname, lang);

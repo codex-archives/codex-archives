@@ -16,7 +16,7 @@ Seule la dernière version reçoit des corrections.
 - Les traductions de l’interface ne peuvent contenir que du texte : `outils/langues/traduire.mjs` refuse les balises, le code et les caractères invisibles.
 - Les actualités sont lues en https, jamais vers une adresse du réseau local.
 - À chaque lancement, il compare ses fichiers avec les empreintes enregistrées à la fabrication et regarde si son moteur Electron est à jour (`app/controle.js`). Cela repère un fichier abîmé ou manquant. Cela n’arrête pas quelqu’un qui modifierait exprès le programme et sa liste d’empreintes.
-- Le programme signale les nouvelles versions, mais ne télécharge et n’installe rien tout seul.
+- Les mises à jour s’installent toutes seules (`app/maj.js`), sauf si tu décoches l’option. Le programme n’accepte que des fichiers dont l’empreinte figure dans une liste signée (Ed25519) ; la clé de signature n’est ni dans ce dépôt ni sur GitHub. Si la pose échoue, l’ancienne version est remise.
 
 ## Limites connues
 

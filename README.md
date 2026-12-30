@@ -8,14 +8,14 @@ A library of ancient texts for Windows, free and usable offline: the Greek New T
 
 ## Install
 
-1. Open the [Releases](../../releases/latest) page and download `Codex-Archives-1.0.1-windows.zip` (about 1 GB).
+1. Open the [Releases](../../releases/latest) page and download `Codex-Archives-1.0.2-windows.zip` (about 1 GB).
 2. Extract the whole folder. You need about 3 GB of free space, zip included.
 3. Run `CodexArchives.exe`.
 
 **Windows will probably show “Windows protected your PC”.** That is because the program has no paid signature. Click “More info”, then “Run anyway”. You can first compare the file’s SHA-256 hash with the one on the download page:
 
 ```powershell
-Get-FileHash .\Codex-Archives-1.0.1-windows.zip
+Get-FileHash .\Codex-Archives-1.0.2-windows.zip
 ```
 
 On first launch, the Bailly dictionary is prepared on your PC for a few seconds. This only happens once.
@@ -58,11 +58,11 @@ Found a mistake in a text, a reference or a license? Open an [issue](../../issue
 
 ## Internet connection
 
-The program works offline. It only connects to check at each launch whether a new version exists (GitHub) and whether its engine is up to date (registry.npmjs.org), which can be turned off in the settings; to download the spell-checker dictionary (Google server, once); and for pages you open yourself: news, Wikipedia summaries, manuscript photos.
+The program works offline. It only connects to look for a new version at each launch and download it (GitHub) and to check whether its engine is up to date (registry.npmjs.org), which can be turned off in the settings; to download the spell-checker dictionary (Google server, once); and for pages you open yourself: news, Wikipedia summaries, manuscript photos.
 
 ## Security
 
-Documents you import are cleaned before being displayed, and the program never installs anything by itself. Details, limits and how to report a vulnerability are in [SECURITY.md](SECURITY.md) (in French).
+Documents you import are cleaned before being displayed, and the program only installs its own signed updates, which you can turn off in the settings. Details, limits and how to report a vulnerability are in [SECURITY.md](SECURITY.md) (in French).
 
 ## Licenses
 

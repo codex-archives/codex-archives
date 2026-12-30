@@ -8,11 +8,15 @@ let GEN = null;                 // dossier préparé au premier lancement (Baill
 function setGen(d) { GEN = d; }
 let NAMES = null;               // noms traduits des conciles, des catégories et des sources (interface dans une autre langue)
 function setNames(m) { NAMES = m; }
+let AUTEURS = {};               // noms d'auteurs affichés, par identifiant (data/geo/authors.json)
+function setAuteurs(m) { AUTEURS = m || {}; }
 const CHAMPS = ['name', 'author', 'title', 'label', 'note', 'source', 'license'];
 function names(x, deep = 0) {
-  if (!NAMES || !x || typeof x !== 'object' || deep > 3) return x;
+  if (!x || typeof x !== 'object' || deep > 3) return x;
   if (Array.isArray(x)) { x.forEach(y => names(y, deep + 1)); return x; }
-  for (const k of CHAMPS) if (typeof x[k] === 'string' && Object.hasOwn(NAMES, x[k])) x[k] = NAMES[x[k]];
+  const a = x.author && AUTEURS[x.aid || x.author_id], nom = a && a.fr;
+  if (NAMES) for (const k of CHAMPS) if (typeof x[k] === 'string' && Object.hasOwn(NAMES, x[k])) x[k] = NAMES[x[k]];
+  if (nom) x.author = nom;
   for (const k of ['byWork', 'rows', 'work', 'hits']) if (x[k]) names(x[k], deep + 1);
   return x;
 }
@@ -124,7 +128,7 @@ const ops = {
   // ----- traduction automatique : listes et textes bruts (sans lemmes)
   untranslated(d, { lang }) {
     const col = lang === 'en' ? 'has_en' : 'has_fr';
-    return d.prepare(`SELECT w.id, w.title, w.lang, w.ntok, w.coll, w.start, a.name author FROM v_works w JOIN v_authors a ON a.id = w.author_id WHERE w.${col} = 0 ORDER BY (w.coll = 'councils') DESC, COALESCE(w.start, 9999), w.id`).all();
+    return d.prepare(`SELECT w.id, w.title, w.lang, w.ntok, w.coll, w.start, a.name author, a.id aid FROM v_works w JOIN v_authors a ON a.id = w.author_id WHERE w.${col} = 0 ORDER BY (w.coll = 'councils') DESC, COALESCE(w.start, 9999), w.id`).all();
   },
   plain(d, { id, from = 0, limit = 200 }) {
     const rows = d.prepare('SELECT ord, ref, data FROM v_passages WHERE work_id = ? AND ord >= ? ORDER BY ord LIMIT ?').all(id, from, limit);
@@ -203,8 +207,8 @@ const ops = {
     const where = mode === 'phrase' ? 't.text LIKE ?' : ws.map(() => 't.text LIKE ?').join(' AND ');
     const args = mode === 'phrase' ? ['%' + ws.join(' ') + '%'] : ws.map(w => '%' + w + '%');
     const base = `FROM v_tr t JOIN v_works w ON w.id = t.work_id JOIN v_authors a ON a.id = w.author_id WHERE ${where} AND (? = '' OR t.lang = ?) AND (? = '' OR w.coll = ?)`;
-    const byWork = d.prepare(`SELECT w.id wid, w.title, a.name author, w.start, w.lang, w.cat, COUNT(*) n ${base} GROUP BY w.id ORDER BY n DESC`).all(...args, lang, lang, coll, coll);
-    const rows = d.prepare(`SELECT t.id, t.work_id wid, t.lang tl, t.ref, t.text, w.title, w.lang, a.name author ${base} ORDER BY COALESCE(w.start, 9999), a.name, t.work_id, t.ord LIMIT ? OFFSET ?`).all(...args, lang, lang, coll, coll, limit, offset);
+    const byWork = d.prepare(`SELECT w.id wid, w.title, a.name author, a.id aid, w.start, w.lang, w.cat, COUNT(*) n ${base} GROUP BY w.id ORDER BY n DESC`).all(...args, lang, lang, coll, coll);
+    const rows = d.prepare(`SELECT t.id, t.work_id wid, t.lang tl, t.ref, t.text, w.title, w.lang, a.name author, a.id aid ${base} ORDER BY COALESCE(w.start, 9999), a.name, t.work_id, t.ord LIMIT ? OFFSET ?`).all(...args, lang, lang, coll, coll, limit, offset);
     rows.forEach(r => { r.text = cleanTr(r.text); });
     return { total: byWork.reduce((s, r) => s + r.n, 0), rows, byWork, words: ws };
   },
@@ -267,9 +271,9 @@ const ops = {
     const byWork = d.prepare(`SELECT w.id wid, w.title, a.name author, a.id aid, w.start, w.lang, w.cat, COUNT(*) n FROM v_passages p JOIN v_works w ON w.id=p.work_id JOIN v_authors a ON a.id=w.author_id
       WHERE ${where} GROUP BY w.id ORDER BY n DESC`).all(...args);
     const total = byWork.reduce((s, r) => s + r.n, 0);
-    const rows = d.prepare(`SELECT p.id, p.ord, p.ref, p.data, p.tr_en, w.id wid, w.title, w.lang, a.name author FROM v_passages p JOIN v_works w ON w.id=p.work_id JOIN v_authors a ON a.id=w.author_id
+    const rows = d.prepare(`SELECT p.id, p.ord, p.ref, p.data, p.tr_en, w.id wid, w.title, w.lang, a.name author, a.id aid FROM v_passages p JOIN v_works w ON w.id=p.work_id JOIN v_authors a ON a.id=w.author_id
       WHERE ${where} ORDER BY COALESCE(w.start, 9999), a.name, w.id, p.ord LIMIT ? OFFSET ?`).all(...args, limit, offset)
-      .map(r => ({ id: r.id, ord: r.ord, ref: r.ref, wid: r.wid, title: r.title, lang: r.lang, author: r.author, toks: lat(d, toks(r.data), r.lang), en: r.tr_en }));
+      .map(r => ({ id: r.id, ord: r.ord, ref: r.ref, wid: r.wid, title: r.title, lang: r.lang, author: r.author, aid: r.aid, toks: lat(d, toks(r.data), r.lang), en: r.tr_en }));
     const trIds = [...new Set(rows.map(r => r.en).filter(Boolean))];
     const tr = {};
     if (trIds.length) d.prepare(`SELECT id, text FROM v_tr WHERE id IN (${trIds.join(',')})`).all().forEach(t => { tr[t.id] = cleanTr(t.text); });
@@ -289,7 +293,7 @@ function clean(a) {
   }
   return o;
 }
-module.exports = { setGen, setNames, 
+module.exports = { setGen, setNames, setAuteurs, 
   handle(root, op, args) {
     ROOT = root;
     const d = open(root);

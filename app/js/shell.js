@@ -256,7 +256,7 @@ if (window.appHost && window.appHost.update) window.appHost.update('controle').t
 async function initUpdateUI() {
   const H = window.appHost; if (!H || !H.update) return; const $q = id => document.getElementById(id); if (!$q('upd-msg')) return;
   const cfg = await H.update('config'); const m = $q('upd-msg'); while (m.nextElementSibling && !/^H\d$/.test(m.nextElementSibling.tagName)) m.nextElementSibling.remove();
-  const box = document.createElement('div'); box.innerHTML = '<label class="chk"><input type="checkbox" id="p-updauto"> Me prévenir quand une nouvelle version paraît</label><p><button id="p-updnow">Vérifier maintenant</button> <button id="p-updpage" class="ghost">Page de téléchargement</button></p><p class="muted" id="ctl-msg">Vérification du programme…</p>'; m.after(box); H.update('controle').then(c => { const p = $q('ctl-msg'); if (p) p.textContent = ctlLine(c); });
+  const box = document.createElement('div'); box.innerHTML = '<label class="chk"><input type="checkbox" id="p-updauto"> Installer les nouvelles versions automatiquement</label><p><button id="p-updnow">Vérifier maintenant</button> <button id="p-updpage" class="ghost">Page de téléchargement</button></p><p class="muted" id="ctl-msg">Vérification du programme…</p>'; m.after(box); H.update('controle').then(c => { const p = $q('ctl-msg'); if (p) p.textContent = ctlLine(c); });
   $q('p-updauto').checked = cfg.auto !== false; m.textContent = updLine(await H.update('status'));
   $q('p-updauto').onchange = () => H.update('set', { auto: $q('p-updauto').checked });
   $q('p-updnow').onclick = async () => { m.textContent = 'Recherche…'; m.textContent = updLine(await H.update('check')); };
@@ -267,7 +267,10 @@ async function initUpdateUI() {
   let bar = null;
   H.onUpdate(st => {
     const s = document.getElementById('upd-msg'); if (s) s.textContent = updLine(st);
-    if (st && st.state === 'available' && !bar) {
+    if (st && st.state === 'ready') {
+      if (bar) bar.remove(); bar = document.createElement('div'); bar.className = 'upd-bar'; bar.innerHTML = `<span>${icon('download', 15)} Codex Archives ${st.version} est prête. Elle s’installera au prochain lancement.</span><button id="ub-page">Redémarrer maintenant</button><button class="ghost" id="ub-x">Plus tard</button>`; document.body.appendChild(bar);
+      document.getElementById('ub-page').onclick = () => H.update('poser'); document.getElementById('ub-x').onclick = () => bar.remove();
+    } else if (st && st.state === 'available' && !bar) {
       bar = document.createElement('div'); bar.className = 'upd-bar'; bar.innerHTML = `<span>${icon('download', 15)} Codex Archives ${st.version} est disponible.</span><button id="ub-page">Voir la page</button><button class="ghost" id="ub-x">Plus tard</button>`; document.body.appendChild(bar);
       document.getElementById('ub-page').onclick = () => { window.open(st.page); bar.remove(); }; document.getElementById('ub-x').onclick = () => bar.remove();
     }

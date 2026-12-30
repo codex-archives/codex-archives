@@ -8,6 +8,7 @@ const crypto = require('crypto');
 module.exports = function start(ctx) {
   const library = require(ctx.pick('library.js'));
   library.setGen(ctx.gen);
+  try { library.setAuteurs(JSON.parse(fs.readFileSync(ctx.pick('data/geo/authors.json'), 'utf8'))); } catch (e) { /* noms de la base */ }
   if (ctx.lang !== 'fr') { try { library.setNames(JSON.parse(fs.readFileSync(path.join(ctx.root, 'lang', ctx.lang, 'data', 'base.json'), 'utf8'))); } catch (e) { /* noms d'origine */ } }
   const createUpdater = require(ctx.pick('updater.js'));
   const safeGet = require(ctx.pick('safeget.js'));
@@ -49,8 +50,8 @@ module.exports = function start(ctx) {
       if (cmd === 'browser-backward') win.webContents.send('nav', -1);
       if (cmd === 'browser-forward') win.webContents.send('nav', 1);
     });
-    // vérification des mises à jour quelques secondes après le démarrage
-    win.webContents.once('did-finish-load', () => { if (updater.auto()) { setTimeout(() => updater.check(), 2500); setInterval(() => { if (updater.auto() && updater.status().state !== 'applied') updater.check(); }, 30 * 60 * 1000); } });
+    // vérification des mises à jour quelques secondes après le démarrage, puis toutes les 30 minutes (chaque minute si la connexion a manqué)
+    win.webContents.once('did-finish-load', () => { if (updater.auto()) { setTimeout(() => updater.check(), 2500); let mn = 0; setInterval(() => { mn++; if (updater.auto() && (mn % 30 === 0 || updater.status().state === 'offline')) updater.check(); }, 60 * 1000); } });
   }
 
   // un appel de la page n'est traité que s'il vient bien de la page du programme
@@ -111,6 +112,7 @@ module.exports = function start(ctx) {
       if (op === 'controle') return controle();
       if (op === 'status') return updater.status();
       if (op === 'config') return updater.getConfig();
+      if (op === 'poser') { if (updater.status().state !== 'ready') return false; app.relaunch(); setTimeout(() => app.quit(), 100); return true; }
       if (op === 'test') return updater.test();
       if (op === 'set') return updater.setConfig(a);
       return null;
