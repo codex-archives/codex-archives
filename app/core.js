@@ -114,7 +114,6 @@ module.exports = function start(ctx) {
       if (op === 'config') return updater.getConfig();
       if (op === 'poser') { if (updater.status().state !== 'ready') return false; app.relaunch(); setTimeout(() => app.quit(), 100); return true; }
       if (op === 'test') return updater.test();
-      if (op === 'set') return updater.setConfig(a);
       return null;
     });
 

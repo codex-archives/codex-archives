@@ -124,6 +124,7 @@ function renderSettings() {
   box.innerHTML = `<div class="set-wrap"><h2>Paramètres</h2>
   <section class="set-sec"><h3>${icon('house', 16)} Général</h3><div class="set-rows">
     <label>Langue du programme <button type="button" class="ghost" id="p-lang">Français</button></label>
+    <label>Visite guidée <button type="button" class="ghost" id="p-tour">Revoir</button></label>
     <label>Au démarrage, ouvrir ${sel('p-start', [['home', 'l’accueil'], ['read', 'le Nouveau Testament'], ['lib', 'la bibliothèque'], ['last', 'la dernière page ouverte']], Prefs.get('startView'))}</label>
     <label>Langue préférée pour les traductions et les titres ${sel('p-first', [['fr', 'français d’abord'], ['en', 'anglais d’abord']], Prefs.get('firstLang'))}</label>
     ${chk('p-confirm', Prefs.get('confirmDelete'), 'Demander confirmation avant de supprimer une note, un tableau ou un document')}
@@ -170,6 +171,7 @@ function renderSettings() {
   const on = (id, f) => { const e = $('#' + id); if (e) e.onchange = () => f(e.type === 'checkbox' ? e.checked : e.value); };
   on('p-start', v => Prefs.set('startView', v)); on('p-first', v => { Prefs.set('firstLang', v); Prefs.set('libTrl', v); });
   on('p-confirm', v => Prefs.set('confirmDelete', v));
+  const pt = $('#p-tour'); if (pt) pt.onclick = () => window.Visite && window.Visite.start();
   const nt = (k, v) => { S[k] = v; window.TA.saveState(); window.TA.renderReader(); };
   on('p-ntmode', v => nt('mode', v)); on('p-nttr', v => nt('trc', v)); on('p-ntgl', v => nt('gl', v)); on('p-phon', v => nt('phon', v)); on('p-hl', v => nt('headLang', v));
   [['p-heads', 'heads'], ['p-red', 'red'], ['p-notes', 'notes'], ['p-ap', 'apMarks'], ['p-otq', 'otq'], ['p-pat', 'pat'], ['p-xref', 'xref'], ['p-hover', 'hoverLink'], ['p-translit', 'translit'], ['p-morph', 'morph']].forEach(([id, k]) => on(id, v => nt(k, v)));
@@ -256,9 +258,8 @@ if (window.appHost && window.appHost.update) window.appHost.update('controle').t
 async function initUpdateUI() {
   const H = window.appHost; if (!H || !H.update) return; const $q = id => document.getElementById(id); if (!$q('upd-msg')) return;
   const cfg = await H.update('config'); const m = $q('upd-msg'); while (m.nextElementSibling && !/^H\d$/.test(m.nextElementSibling.tagName)) m.nextElementSibling.remove();
-  const box = document.createElement('div'); box.innerHTML = '<label class="chk"><input type="checkbox" id="p-updauto"> Installer les nouvelles versions automatiquement</label><p><button id="p-updnow">Vérifier maintenant</button> <button id="p-updpage" class="ghost">Page de téléchargement</button></p><p class="muted" id="ctl-msg">Vérification du programme…</p>'; m.after(box); H.update('controle').then(c => { const p = $q('ctl-msg'); if (p) p.textContent = ctlLine(c); });
-  $q('p-updauto').checked = cfg.auto !== false; m.textContent = updLine(await H.update('status'));
-  $q('p-updauto').onchange = () => H.update('set', { auto: $q('p-updauto').checked });
+  const box = document.createElement('div'); box.innerHTML = '<p><button id="p-updnow">Vérifier maintenant</button> <button id="p-updpage" class="ghost">Page de téléchargement</button></p><p class="muted" id="ctl-msg">Vérification du programme…</p>'; m.after(box); H.update('controle').then(c => { const p = $q('ctl-msg'); if (p) p.textContent = ctlLine(c); });
+  m.textContent = updLine(await H.update('status'));
   $q('p-updnow').onclick = async () => { m.textContent = 'Recherche…'; m.textContent = updLine(await H.update('check')); };
   $q('p-updpage').onclick = () => window.open(cfg.page);
 }

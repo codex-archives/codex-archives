@@ -918,6 +918,12 @@ body.full-view main > .view.on { display: flex; flex-direction: column; }
 .ask-box { width: min(420px, 90vw); padding: 18px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 50px rgb(0 0 0 / .35); display: flex; flex-direction: column; gap: 12px; }
 .ask-box label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
 .ask-box input { padding: 8px 10px; font: inherit; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); }
+/* visite guidée : la zone montrée reste claire, le reste est voilé */
+.vis-ov { position: fixed; inset: 0; z-index: 210; }
+.vis-trou { position: fixed; border-radius: var(--radius); box-shadow: 0 0 0 9999px rgb(0 0 0 / .5); outline: 2px solid var(--accent); pointer-events: none; transition: all .25s ease; }
+.vis-bulle { position: fixed; width: min(340px, 90vw); padding: 16px 18px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 50px rgb(0 0 0 / .35); display: flex; flex-direction: column; gap: 8px; transition: left .25s ease, top .25s ease; }
+.vis-ov.attente .vis-bulle, .vis-ov.attente .vis-trou { opacity: 0; }
+.vis-bulle h3 { margin: 0; font-size: 1.05rem; } .vis-bulle p { margin: 0; line-height: 1.45; } .vis-num { color: var(--muted); font-size: .8rem; }
 .ask-btns { display: flex; gap: 8px; justify-content: flex-end; } .ask-btns.col { flex-direction: column; }
 
 .upd-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 150; display: flex; gap: 12px; align-items: center; padding: 10px 16px; background: var(--paper); color: var(--ink); border: 1px solid var(--accent, #a8742a); border-radius: var(--radius); box-shadow: 0 10px 34px rgb(0 0 0 / .3); }
