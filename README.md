@@ -8,8 +8,6 @@ A library of ancient texts for Windows, free and usable offline: the Greek New T
 
 ## Install
 
-Step by step, with pictures: [INSTALL.md](INSTALL.md).
-
 1. Open the [Releases](../../releases/latest) page and download `Codex-Archives-1.0.4-windows.zip` (about 1 GB).
 2. Extract the whole folder. You need about 3 GB of free space, zip included.
 3. Run `CodexArchives.exe`.
