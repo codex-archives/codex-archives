@@ -8,6 +8,8 @@ Une bibliothèque de textes antiques pour Windows, gratuite et utilisable hors c
 
 ## Installer
 
+Pas à pas, avec des images : [INSTALLER.md](INSTALLER.md).
+
 1. Ouvre la page [Releases](../../releases/latest) et télécharge `Codex-Archives-1.0.4-windows.zip` (environ 1 Go).
 2. Décompresse tout le dossier. Il faut environ 3 Go libres, zip compris.
 3. Lance `CodexArchives.exe`.
