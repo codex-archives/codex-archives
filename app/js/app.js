@@ -1222,6 +1222,11 @@ function renderAbout() {
   <tr><td>Lemmes et morphologie latins (fichier séparé lasla.sqlite)</td><td>LASLA (Université de Liège) via LiLa ; réduit à une analyse par forme</td><td>CC BY-NC-SA 4.0</td></tr>
   <tr><td>Dictionnaire latin-anglais</td><td>Lewis & Short, Perseus Digital Library</td><td>CC BY-SA</td></tr>
   <tr><td>Résumés des auteurs et des manuscrits</td><td>Wikipédia, chargés à la demande, avec lien vers l’article</td><td>CC BY-SA 4.0</td></tr>
+  <tr><td>Coran : texte arabe</td><td>Lecture de Hafs d’après ‘Âsim ; mot à mot et fiches rédigés pour ce programme, à relire</td><td>Domaine public (texte ancien)</td></tr>
+  <tr><td>Coran : traductions</td><td>Kazimirski (1869), Wikisource en français ; Rodwell (1861), Projet Gutenberg</td><td>Domaine public</td></tr>
+  <tr><td>Coran : lectures canoniques</td><td><i>qiraat</i>, QuranGallery (brouillon), résumées et traduites</td><td>CC BY 4.0</td></tr>
+  <tr><td>Commentaire d’Ibn Kathîr et hadiths : texte arabe</td><td>Wikisource en arabe, extraits ; traduction automatique, à relire</td><td>CC BY-SA 4.0</td></tr>
+  <tr><td>Coran : images des feuillets</td><td>The Metropolitan Museum of Art ; Cleveland Museum of Art, chargées à la demande</td><td>CC0</td></tr>
   <tr><td>Polices</td><td>Gentium, Cardo, IBM Plex Sans, Noto (licences dans le dossier fonts/licences)</td><td>SIL Open Font License 1.1</td></tr>
   </table>
   <p>Code du programme : licence publique générale GNU, version 3 ou ultérieure (GPL-3.0-or-later). Chaque source de données garde sa propre licence.</p>

@@ -69,7 +69,7 @@ const cb=f=>(u,i)=>{
   if(FR.test(u)&&u.length>2&&!IGN.test(u))miss.set(f+' '+u,1); return null};
 opt.punct=true;
 fs.rmSync(O+'js',{recursive:true,force:true});fs.mkdirSync(O+'js',{recursive:true});
-const files=['index.html',...fs.readdirSync(A+'js').filter(f=>!/^(icons|libtr|splash)\.js$/.test(f)).map(f=>'js/'+f),'library.js','updater.js','safeget.js','garde.js','controle.js','core.js','prep.js','bailly.js'];
+const files=['index.html',...fs.readdirSync(A+'js').filter(f=>!/^(icons|libtr|splash|mushaf[\w-]*)\.js$/.test(f)).map(f=>'js/'+f),'library.js','updater.js','safeget.js','garde.js','controle.js','core.js','prep.js','bailly.js'];
 let bad=0;
 for(const f of files){
   let s=fs.readFileSync(A+f,'utf8');s=f.endsWith('.html')?html(s,cb(f)):walk(s,cb(f));

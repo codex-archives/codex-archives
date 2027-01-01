@@ -1,5 +1,5 @@
 // Copyright (C) 2026 les auteurs de Codex Archives. Licence : GPL-3.0-or-later (voir LICENSE).
-// Visite guidée : six bulles au premier lancement, à revoir depuis les Paramètres.
+// Visite guidée : sept bulles au premier lancement, à revoir depuis les Paramètres.
 'use strict';
 (() => {
 const ETAPES = [
@@ -9,6 +9,7 @@ const ETAPES = [
   { menu: 'lib', cible: '#lib-mode', repli: '.lib-side', titre: 'Auteurs et œuvres', texte: 'Choisis un auteur, puis une œuvre. En haut, trois façons de lire : Texte, Parallèle ou Interlinéaire.' },
   { cible: ['#tabs [data-view="timeline"]', '#tabs [data-view="map"]'], titre: 'La frise et la carte', texte: 'Qui a vécu quand, et où. Clique sur un nom pour voir sa fiche.' },
   { cible: ['#tabs [data-view="notes"]', '#tabs [data-view="private"]'], titre: 'Tes notes', texte: 'Prends des notes, fais des tableaux, garde tes documents. Tout reste sur ton PC.' },
+  { menu: 'home', cible: '#home .mu-porte', titre: 'Mushaf', texte: 'Le Coran a son propre monde. Clique sur Entrer : le menu, les pages et les thèmes changent. Pour revenir, le bouton est en bas du menu.' },
 ];
 const MOTS = { passer: 'Passer', suivant: 'Suivant', terminer: 'Terminer' };
 const CLE = 'ta-visite', dort = t => new Promise(r => setTimeout(r, t));
@@ -43,7 +44,9 @@ const suite = () => n < ETAPES.length - 1 ? montre(n + 1) : ferme();
 function start() {
   if (ov) return; try { localStorage.setItem(CLE, '1'); } catch (e) { /* rien */ }
   ov = document.createElement('div'); ov.className = 'vis-ov'; ov.innerHTML = '<div class="vis-trou"></div><div class="vis-bulle" role="dialog" aria-modal="true" aria-labelledby="vis-t"></div>';
-  ov.addEventListener('click', ev => { const a = ev.target.closest('[data-a]'); if (a) a.dataset.a === 'suite' ? suite() : ferme(); });
+  ov.addEventListener('click', ev => { const a = ev.target.closest('[data-a]'); if (a) { a.dataset.a === 'suite' ? suite() : ferme(); return; }
+    const p = n === ETAPES.length - 1 && document.querySelector('#home .mu-porte'), r = p && p.getBoundingClientRect();      // dernière bulle : le bouton éclairé marche
+    if (r && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) { ferme(); p.click(); } });
   document.body.appendChild(ov); addEventListener('resize', place); document.addEventListener('keydown', touche, true); montre(0);
 }
 window.Visite = { start };

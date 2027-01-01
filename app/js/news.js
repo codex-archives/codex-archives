@@ -68,6 +68,7 @@ document.addEventListener('view', e => { if (e.detail === 'news') render(); });
 
 // ---- visionneuse de manuscrits intégrée (le programme installé pose une vue web sur l'emplacement réservé ; hors programme, lien externe)
 (() => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
   const H = window.appHost; let panel = null, ro = null, tick = null, snapOn = false;
   const zoom = () => { try { return Prefs.get('fontScale', 1) || 1; } catch (e) { return 1; } };
   function bounds() { const r = panel.querySelector('.mv-slot').getBoundingClientRect(), z = zoom(); return { x: r.left * z, y: r.top * z, width: r.width * z, height: r.height * z }; }
@@ -77,18 +78,18 @@ document.addEventListener('view', e => { if (e.detail === 'news') render(); });
     async open(url, host) {
       if (!H || !H.viewer) return window.open(url, '_blank'); close();
       panel = document.createElement('div'); panel.className = 'mv-panel';
-      panel.innerHTML = `<div class="mv-bar"><b>Manuscrit — NTVMR (Münster)</b><span class="muted" id="mv-info">Connexion Internet requise</span><button class="ghost" id="mv-prev" title="Page précédente">‹ Page</button><button class="ghost" id="mv-next" title="Page suivante">Page ›</button><button class="ghost" id="mv-ext">Ouvrir dans le navigateur ↗</button><button id="mv-close">Fermer</button></div><div class="mv-slot"></div>`;
-      document.getElementById('view-mss').appendChild(panel);
+      panel.innerHTML = `<div class="mv-bar"><b>${esc((host && host.titre) || 'Manuscrit — NTVMR (Münster)')}</b><span class="muted" id="mv-info">Connexion Internet requise</span><button class="ghost" id="mv-prev" title="Page précédente">‹ Page</button><button class="ghost" id="mv-next" title="Page suivante">Page ›</button><button class="ghost" id="mv-ext">Ouvrir dans le navigateur ↗</button><button id="mv-close">Fermer</button></div><div class="mv-slot"></div>`;
+      document.querySelector('.view.on').appendChild(panel); if (host && host.titre) panel.querySelectorAll('#mv-prev, #mv-next').forEach(b => b.remove());
       panel.querySelector('#mv-close').onclick = close;
       const go = async d => { const r = await H.viewer('page', { dir: d }); const inf = panel && panel.querySelector('#mv-info'); if (inf && r) inf.textContent = `Page ${r.i} / ${r.n}`; };
-      panel.querySelector('#mv-prev').onclick = () => go(-1); panel.querySelector('#mv-next').onclick = () => go(1); panel.querySelector('#mv-ext').onclick = () => window.open(url, '_blank');
+      if (!(host && host.titre)) { panel.querySelector('#mv-prev').onclick = () => go(-1); panel.querySelector('#mv-next').onclick = () => go(1); } panel.querySelector('#mv-ext').onclick = () => window.open(url, '_blank');
       await new Promise(r => requestAnimationFrame(r));
       if (window.Loader) window.Loader.show(panel.querySelector('.mv-slot'), 'Chargement du manuscrit');
       const res = await H.viewer('open', { url, bounds: bounds() }); if (res && res.error) { panel.querySelector('.mv-slot').textContent = res.error; return; }
       ro = new ResizeObserver(sync); ro.observe(panel.querySelector('.mv-slot')); window.addEventListener('resize', sync);
     }, close,
   };
-  document.addEventListener('view', e => { if (e.detail !== 'mss') close(); });
+  document.addEventListener('view', e => { if (!['mss', 'mu-mss'].includes(e.detail)) close(); });
   // stylo / dessin : la vue native du manuscrit passe toujours par-dessus l’interface → on la remplace par une photo de la page tant que le dessin est actif
 
   document.addEventListener('ink-active', async e => {

@@ -42,7 +42,8 @@ const THEMES = {
     dark: { '--bg': '#17110c', '--paper': '#221913', '--paper2': '#2d221a', '--ink': '#f2e3c6', '--muted': '#ac9b7e', '--line': '#473726', '--greek': '#e2b868', '--accent': '#cf9345', '--sel': '#5a4318', '--same': '#2a3441', '--red': '#ff8d74', '--deco': '#cf9345', '--deco2': '#c0502f' } },
 };
 // deux catégories : thèmes standard et thèmes antiques (ceux qui ont un décor)
-const grids = (T, cls) => [['Standard', k => !THEMES[k].deco], ['Ancient', k => !!THEMES[k].deco]].map(([t, f]) => `<h4 class="theme-cat">${t}</h4><div class="theme-grid${cls}">${Object.keys(THEMES).filter(f).map(k => cardHtml(k, T)).join('')}</div>`).join('');
+const monde = () => document.body.classList.contains('mushaf'), cle = () => monde() ? 'themeMushaf' : 'theme';
+const grids = (T, cls) => (monde() ? [['Mushaf', k => THEMES[k].monde], ['Standard', k => !THEMES[k].monde && !THEMES[k].deco]] : [['Standard', k => !THEMES[k].monde && !THEMES[k].deco], ['Ancient', k => !THEMES[k].monde && !!THEMES[k].deco]]).map(([t, f]) => `<h4 class="theme-cat">${t}</h4><div class="theme-grid${cls}">${Object.keys(THEMES).filter(f).map(k => cardHtml(k, T)).join('')}</div>`).join('');
 const OLD = { clair: ['classique', 'light'], sombre: ['classique', 'dark'], sepia: ['parchemin', 'light'], parchemin: ['parchemin', 'light'], nuit: ['classique', 'dark'], byzance: ['byzance', 'dark'], foret: ['etrusque', 'light'], ardoise: ['classique', 'dark'], contraste: ['notebook', 'light'], marbre: ['classique', 'light'] };
 const VAR_KEYS = [...new Set(Object.values(THEMES).flatMap(t => [...Object.keys(t.light), ...Object.keys(t.dark)]).concat(['--bg', '--paper', '--paper2', '--ink', '--muted', '--line', '--greek', '--accent', '--sel', '--same', '--red', '--mark', '--deco', '--deco2']))];
 
@@ -83,9 +84,9 @@ function loadUserFonts() {
 // ------------------------------------------------------------------ application
 const mm = matchMedia('(prefers-color-scheme: dark)');
 function cfg() {
-  let T = Prefs.get('theme', null);
-  if (!T) T = { preset: 'classique', mode: (window.TA && window.TA.S.theme === 'dark') ? 'dark' : 'light' };
-  if (OLD[T.preset] && !THEMES[T.preset]) { const [p, m] = OLD[T.preset]; T = Object.assign({}, T, { preset: p, mode: T.mode || m }); delete T.lastDark; delete T.lastLight; Prefs.set('theme', T); }
+  let T = Prefs.get(cle(), null);
+  if (!T || typeof T !== 'object') T = { preset: monde() ? 'mushaf' : 'classique', mode: (window.TA && window.TA.S.theme === 'dark') ? 'dark' : 'light' };
+  if (OLD[T.preset] && !THEMES[T.preset]) { const [p, m] = OLD[T.preset]; T = Object.assign({}, T, { preset: p, mode: T.mode || m }); delete T.lastDark; delete T.lastLight; Prefs.set(cle(), T); }
   if (!THEMES[T.preset]) T.preset = 'classique';
   if (!T.mode) T.mode = 'light';
   T.custom = {}; delete T.compact;
@@ -116,17 +117,17 @@ function apply() {
   root.style.setProperty('--greek-scale', Prefs.get('greekScale', 1));
   root.style.setProperty('--tr-scale', Prefs.get('trScale', 1));
   const tb = $('#theme-btn'); if (tb) tb.innerHTML = icon(dark ? 'moon' : 'sun', 17);
-  if (window.TA) { window.TA.S.theme = mode; window.TA.saveState(); }
+  if (window.TA && !monde()) { window.TA.S.theme = mode; window.TA.saveState(); }
   document.dispatchEvent(new CustomEvent('theme-applied', { detail: { mode, preset: T.preset } }));
 }
-function set(patch) { const T = cfg(); Object.assign(T, patch); Prefs.set('theme', T); apply(); }
+function set(patch) { const T = cfg(); Object.assign(T, patch); Prefs.set(cle(), T); apply(); }
 mm.addEventListener('change', () => { if (cfg().mode === 'auto') apply(); });
 
 // ------------------------------------------------------------------ cartes de thèmes et palettes
 function cardHtml(k, T) {
   const t = THEMES[k], dark = modeOf(T) === 'dark';
   const v = Object.assign({ '--bg': dark ? '#1b1c1f' : '#e8e6df', '--paper': dark ? '#24262a' : '#f7f5ef', '--ink': dark ? '#e9e6de' : '#23221e', '--greek': dark ? '#8fb4ff' : '#23519e', '--accent': dark ? '#e0a564' : '#9a5b1e' }, dark ? t.dark : t.light);
-  return `<button class="theme-card${k === T.preset ? ' on' : ''}" data-k="${k}" data-d="${t.deco || ''}" style="background:${v['--bg']};color:${v['--ink']};--tc-a:${v['--accent']};--tc-d:${v['--deco'] || v['--accent']};--tc-d2:${v['--deco2'] || v['--greek']}">
+  return `<button class="theme-card${k === T.preset ? ' on' : ''}" data-k="${k}" ${t.deco ? `data-d="${t.deco}"` : ''} style="background:${v['--bg']};color:${v['--ink']};--tc-a:${v['--accent']};--tc-d:${v['--deco'] || v['--accent']};--tc-d2:${v['--deco2'] || v['--greek']}">
     <span class="tc-paper" style="background:${v['--paper']}"><b style="color:${v['--greek']}">${esc(t.glyph)}</b><i style="background:${v['--accent']}"></i></span><span class="tc-name">${esc(t.label)}</span><small>${esc(t.sub)}</small></button>`;
 }
 function swatches(list, fn, cur, attr) {
@@ -186,17 +187,17 @@ function render() {
   const box = $('#themes'); if (!box) return;
   const T = cfg(), dark = modeOf(T) === 'dark';
   const gfonts = Object.keys(FONTS.greek);
-  box.innerHTML = `<div class="set-wrap"><h2>Themes</h2><p class="muted">Every theme comes in a light and a dark version. The ancient themes have their own animated decoration. Everything applies immediately. The menus can also be reached without leaving your page, with the ${icon('palette', 14)} button at the top.</p>
+  box.innerHTML = `<div class="set-wrap"><h2>Themes</h2><p class="muted">Every theme comes in a light and a dark version. ${monde() ? 'The country themes have their own animated decoration.' : 'The ancient themes have their own animated decoration.'} Everything applies immediately. The menus can also be reached without leaving your page, with the ${icon('palette', 14)} button at the top.</p>
     <div class="tp-modebar"><span>Mode</span>${modeSeg(T)}</div>
     ${grids(T, '')}
-    <div class="set-rows" style="margin-top:12px"><label class="chk"><input type="checkbox" id="th-deco"${Prefs.get('themeDeco', true) ? ' checked' : ''}> Decorations of the ancient themes (patterns, friezes, columns…)</label>
+    <div class="set-rows" style="margin-top:12px"><label class="chk"><input type="checkbox" id="th-deco"${Prefs.get('themeDeco', true) ? ' checked' : ''}> ${monde() ? 'Theme decorations (patterns, friezes, landscapes…)' : 'Decorations of the ancient themes (patterns, friezes, columns…)'}</label>
       <label class="chk"><input type="checkbox" id="th-anim"${Prefs.get('themeAnim', true) ? ' checked' : ''}> Theme animations</label></div>
     <h3>Colors</h3>
     <p class="muted">A deliberately limited palette: the colors are chosen to stay soft and readable, with no extremes and no glare, in light and dark alike.</p>
     <div class="pal-grid">
       <div><span>Accent (buttons, links)</span>${swatches(HUES, accentOf, T.accentHue, 'accent')}</div>
-      <div><span>Greek and Latin text</span>${swatches(HUES, textOf, T.greekHue, 'greek')}</div>
-      <div><span>Words of Jesus</span>${swatches(REDS, redOf, T.redHue, 'red')}</div>
+      <div>${monde() ? '<span>Arabic text</span>' : '<span>Greek and Latin text</span>'}${swatches(HUES, textOf, T.greekHue, 'greek')}</div>
+      ${monde() ? '' : `<div><span>Words of Jesus</span>${swatches(REDS, redOf, T.redHue, 'red')}</div>`}
       <div><span>Selection highlight</span>${swatches(SELS, selOf, T.selHue, 'sel')}</div>
     </div>
     <h3>Fonts and sizes</h3>
@@ -207,7 +208,7 @@ function render() {
       <div class="font-import"><button class="ghost" id="th-fimp">${icon('plus', 14)} Import a font (.ttf, .otf, .woff2)</button><span class="muted">For SBL BibLit, SBL Greek or Accordance: install them on Windows or import the file here.</span></div>
       ${userFonts().length ? `<div class="uf-list">${userFonts().map((f, i) => `<span class="chip">${esc(f.name)} <button class="link" data-uf="${i}" title="Remove">×</button></span>`).join('')}</div>` : ''}
       <label>Overall size <input type="range" id="th-scale" min="0.8" max="1.4" step="0.05" value="${Prefs.get('fontScale', 1)}"><span>${Math.round(Prefs.get('fontScale', 1) * 100)}%</span></label>
-      <label>Greek and Latin size <input type="range" id="th-gscale" min="0.8" max="1.8" step="0.05" value="${Prefs.get('greekScale', 1)}"><span>${Math.round(Prefs.get('greekScale', 1) * 100)}%</span></label>
+      <label>${monde() ? 'Arabic text size' : 'Greek and Latin size'} <input type="range" id="th-gscale" min="0.8" max="1.8" step="0.05" value="${Prefs.get('greekScale', 1)}"><span>${Math.round(Prefs.get('greekScale', 1) * 100)}%</span></label>
       <label>Translation size <input type="range" id="th-tscale" min="0.8" max="1.8" step="0.05" value="${Prefs.get('trScale', 1)}"><span>${Math.round(Prefs.get('trScale', 1) * 100)}%</span></label>
       <label>Corner rounding <input type="range" id="th-radius" min="0" max="16" step="1" value="${T.radius ?? 6}"><span>${T.radius ?? 6} px</span></label>
     </div></div>`;

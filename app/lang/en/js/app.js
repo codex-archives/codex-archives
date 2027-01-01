@@ -1222,6 +1222,11 @@ function renderAbout() {
   <tr><td>Latin lemmas and morphology (separate file lasla.sqlite)</td><td>LASLA (University of Liège) via LiLa; reduced to one analysis per form</td><td>CC BY-NC-SA 4.0</td></tr>
   <tr><td>Latin-English dictionary</td><td>Lewis & Short, Perseus Digital Library</td><td>CC BY-SA</td></tr>
   <tr><td>Summaries of authors and manuscripts</td><td>Wikipedia, loaded on demand, with a link to the article</td><td>CC BY-SA 4.0</td></tr>
+  <tr><td>Quran: Arabic text</td><td>Reading of Hafs from ʿAsim; word-for-word and notes written for this program, to be reviewed</td><td>Public domain (ancient text)</td></tr>
+  <tr><td>Quran: translations</td><td>Kazimirski (1869), French Wikisource; Rodwell (1861), Project Gutenberg</td><td>Public domain</td></tr>
+  <tr><td>Quran: canonical readings</td><td><i>qiraat</i>, QuranGallery (draft), summarised and translated</td><td>CC BY 4.0</td></tr>
+  <tr><td>Commentary of Ibn Kathir and hadiths: Arabic text</td><td>Arabic Wikisource, extracts; automatic translation, to be reviewed</td><td>CC BY-SA 4.0</td></tr>
+  <tr><td>Quran: images of folios</td><td>The Metropolitan Museum of Art; Cleveland Museum of Art, loaded on demand</td><td>CC0</td></tr>
   <tr><td>Fonts</td><td>Gentium, Cardo, IBM Plex Sans, Noto (licenses in the fonts/licences folder)</td><td>SIL Open Font License 1.1</td></tr>
   </table>
   <p>Program code: GNU General Public License, version 3 or later (GPL-3.0-or-later). Each data source keeps its own license.</p>

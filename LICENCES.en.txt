@@ -44,6 +44,12 @@ Public domain, according to the source
                                Extracts from works still under copyright, quoted by that project as "fair use", have been removed.
   Bible translations listed in the program, Robinson-Pierpont, Elzevir, Antoniades, Natural Earth
 
+Mushaf world (js/mushaf.js)
+  Canonical readings           QuranGallery/qiraat, CC BY 4.0 (draft; summarised and translated)
+  Commentary and hadiths       Arabic Wikisource, CC BY-SA 4.0 (extracts; automatic translation)
+  Quran translations           Kazimirski (1869) and Rodwell (1861), public domain
+  Images of folios             The Metropolitan Museum of Art and Cleveland Museum of Art, CC0 (loaded on demand)
+
 Fonts: SIL Open Font License 1.1 (fonts/licences)
 Third-party code: pdf.js (Apache 2.0), mammoth.js (BSD), JSZip (MIT), DOMPurify (Apache 2.0 / MPL 2.0), three.js (MIT), Lucide (ISC), Electron (MIT)
 
