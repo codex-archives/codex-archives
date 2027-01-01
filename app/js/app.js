@@ -1243,7 +1243,7 @@ function renderAbout() {
 // ================================================================== initialisation
 async function init() {
   loadState();
-  [BOOKS, LEMMAS, FORMS] = await Promise.all([load('books.json'), load('lemmas.json'), load('forms.json')]);
+  [BOOKS, LEMMAS, FORMS] = await Promise.all([load('books.json'), load('lemmas.json'), load('forms.json'), new Promise(r => document.addEventListener('DOMContentLoaded', r))]);   // la première page attend tous les scripts : ils écoutent l'événement « view »
   fillSelect($('#sel-ed'), READ_EDITIONS(), S.ed); fillSelect($('#s-ed'), READ_EDITIONS(), 'OGNT');
   const trOpts = TRANSLATIONS.map(t => [t[0], ({ fr: 'FR · ', en: 'EN · ', la: 'LA · ' })[t[2]] + t[1]]);
   fillSelect($('#sel-tr'), trOpts, S.trc); fillSelect($('#s-tr'), trOpts, 'LSG');

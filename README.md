@@ -8,14 +8,14 @@ A library of ancient texts for Windows, free and usable offline: the Greek New T
 
 ## Install
 
-1. Open the [Releases](../../releases/latest) page and download `Codex-Archives-1.0.6-windows.zip` (about 1 GB).
+1. Open the [Releases](../../releases/latest) page and download `Codex-Archives-1.0.7-windows.zip` (about 1 GB).
 2. Extract the whole folder. You need about 3 GB of free space, zip included.
 3. Run `CodexArchives.exe`.
 
 **Windows will probably show “Windows protected your PC”.** That is because the program has no paid signature. Click “More info”, then “Run anyway”. You can first compare the file’s SHA-256 hash with the one on the download page:
 
 ```powershell
-Get-FileHash .\Codex-Archives-1.0.6-windows.zip
+Get-FileHash .\Codex-Archives-1.0.7-windows.zip
 ```
 
 On first launch, the Bailly dictionary is prepared on your PC for a few seconds. This only happens once.
