@@ -9,4 +9,7 @@ Personnage (logo, icône, page d'accueil)
 Titre « CODΞX Archives »
   Tracé vectoriel (courbes) ; aucun fichier de police n’est livré ni appelé.
 
+Logo Mushaf
+  Dessin vectoriel fourni par l’auteur du programme.
+
 Bibliothèques tierces : voir « À propos et versions » dans le programme.

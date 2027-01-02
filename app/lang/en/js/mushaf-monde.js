@@ -7,13 +7,13 @@
   const logo = `<span class="mu-logo" role="img" aria-label="Mushaf">${figure}<span aria-hidden="true">Mushaf</span></span>`;
   const PAGES = {
     'mu-home': ['house', L('Accueil', 'Home')],
-    'mu-lire': ['book-open', L('Lire le Coran', 'Read the Quran'), L('Le texte arabe en interlinéaire, en parallèle ou seul, avec le sens, la forme et la racine de chaque mot.', 'The Arabic text interlinear, in parallel or alone, with the meaning, form and root of each word.')],
-    'mu-var': ['git-compare-arrows', L('Variantes', 'Variants'), L('Les lectures canoniques des dix lecteurs et les lectures non canoniques, avec leurs sources.', 'The canonical readings of the ten readers and the non-canonical readings, with their sources.')],
+    'mu-lire': ['book-open', L('Lire le Coran', 'Read the Quran'), L('Les 114 sourates en arabe, avec la traduction en face. Mot à mot pour la sourate 1.', 'All 114 surahs in Arabic, with the translation alongside. Word for word for surah 1.')],
+    'mu-var': ['git-compare-arrows', L('Variantes', 'Variants'), L('Les lectures canoniques des dix lecteurs et les lectures non canoniques de la sourate 1, avec leurs sources.', 'The canonical readings of the ten readers and the non-canonical readings of surah 1, with their sources.')],
     'mu-mss': ['scroll-text', L('Manuscrits', 'Manuscripts'), L('Feuillets anciens du Coran à voir ici, et manuscrits complets sur le site de leur bibliothèque.', 'Early Quran folios to view here, and whole manuscripts on their library’s site.')],
-    'mu-rech': ['search', L('Recherche dans le Coran', 'Search the Quran'), L('Un mot arabe, sa prononciation, sa racine, ou un mot de la traduction.', 'An Arabic word, its pronunciation, its root, or a word of the translation.')],
+    'mu-rech': ['search', L('Recherche dans le Coran', 'Search the Quran'), L('Un mot arabe, ou un mot de la traduction, dans les 114 sourates.', 'An Arabic word, or a word of the translation, in all 114 surahs.')],
     'mu-aut': ['library-big', L('Auteurs et œuvres', 'Authors and works'), L('Commentateurs, théologiens, philosophes, historiens et voyageurs de langue arabe.', 'Commentators, theologians, philosophers, historians and travellers who wrote in Arabic.')],
     'mu-hadith': ['quote', 'Hadiths', L('Chaque hadith est relié aux versets qu’il éclaire, avec son recueil et son numéro.', 'Each hadith is linked to the verses it sheds light on, with its collection and number.')],
-    'mu-lex': ['languages', L('Lexique', 'Lexicon'), L('Les racines arabes, leur sens, et chaque mot du texte qui en vient.', 'Arabic roots, their meaning, and every word of the text that comes from them.')],
+    'mu-lex': ['languages', L('Lexique', 'Lexicon'), L('Les racines arabes, leur sens, et chaque mot de la sourate 1 qui en vient.', 'Arabic roots, their meaning, and every word of surah 1 that comes from them.')],
     think: ['brain', L('Expérience de pensée', 'Thought experiment'), L('Sunnisme, chiisme, soufisme et philosophie : écoles et grandes questions en schémas 2D et 3D.', 'Sunnism, Shiism, Sufism and philosophy: schools and great questions in 2D and 3D diagrams.')],
     notes: ['notebook-pen', 'Notes', L('Tes carnets d’étude, communs aux deux mondes.', 'Your study notebooks, shared by both worlds.')],
     board: ['presentation', L('Tableau', 'Board'), L('Un tableau blanc pour tes cours, commun aux deux mondes.', 'A whiteboard for your lessons, shared by both worlds.')],
@@ -42,14 +42,12 @@
     document.body.classList.toggle('mushaf', oui);
     marque.innerHTML = oui ? logo : codex;
     window.Themes.apply();                    // chaque monde a son thème
-    champ.value = ''; champ.placeholder = oui ? L('Aller à… (ex. 1:5)', 'Go to… (e.g. 1:5)') : invite;
+    champ.value = ''; champ.placeholder = oui ? L('Aller à… (ex. 2:255)', 'Go to… (e.g. 2:255)') : invite;
   }
-  // référence « 1:5 » ; seule la sourate 1 est installée
-  const ref = q => { const m = /^(?:(?:coran|quran|qur’an|sourate|surah?)\s*)?(\d+)\s*[:,.]\s*(\d+)$/i.exec(q.trim()); return m && +m[1] === 1 && +m[2] >= 1 && +m[2] <= 7 ? +m[2] : 0; };
   for (const t of ['submit', 'input']) document.addEventListener(t, e => {       // en capture : passe avant les références bibliques
     if (!dedans() || !e.target.closest('#goto')) return;
     e.preventDefault(); e.stopPropagation(); if (t === 'input') return;
-    const n = ref(champ.value); if (n) { champ.value = ''; M.aller(n); } else { champ.classList.add('bad'); setTimeout(() => champ.classList.remove('bad'), 900); }
+    const n = M.ref(champ.value); if (n) { champ.value = ''; M.aller(n.join(':')); } else { champ.classList.add('bad'); setTimeout(() => champ.classList.remove('bad'), 900); }
   }, true);
 
   // ---------------------------------------------------------------- passage d'un monde à l'autre
@@ -66,23 +64,23 @@
   const brancher = s => $$('[data-passe]', s).forEach(b => b.onclick = () => passer(b.dataset.passe));
   function porteMushaf() {
     const h = $('#home .hero'); if (!h || $('#home .mu-porte')) return;
-    h.insertAdjacentHTML('afterend', porte('mu-home', figure, 'Mushaf', L('Le Coran en arabe, mot à mot, avec ses variantes, ses commentaires, ses hadiths et ses manuscrits. Pour commencer : la sourate 1.', 'The Quran in Arabic, word for word, with its variants, commentaries, hadiths and manuscripts. To begin with: surah 1.')));
+    h.insertAdjacentHTML('afterend', porte('mu-home', figure, 'Mushaf', L('Le Coran entier en arabe, traduction en face, avec ses manuscrits. Mot à mot, variantes, commentaire et hadiths pour la sourate 1.', 'The whole Quran in Arabic, translation alongside, with its manuscripts. Word for word, variants, commentary and hadiths for surah 1.')));
     brancher($('#home'));
   }
   function accueil(s) {
     s.classList.remove('pack-view');
     const carte = (v, grand) => `<button class="feat ${grand ? 'big' : ''}" data-v="${v}"><span class="feat-ico">${icon(PAGES[v][0], grand ? 30 : 24)}</span><span class="feat-t">${PAGES[v][1]}</span><span class="feat-d">${PAGES[v][2]}</span><span class="feat-go">${icon('arrow-right', 16)}</span></button>`;
     s.innerHTML = `<div class="home"><section class="hero"><div class="hero-txt"><h1 class="sr-only">Mushaf</h1>
-        <p>${L('Le Coran en arabe, ses lectures et ses manuscrits, avec les hadiths et les grandes écoles de pensée. Pour commencer, la sourate 1 ; la suite viendra.', 'The Quran in Arabic, its readings and its manuscripts, with the hadiths and the great schools of thought. To begin with, surah 1; more will follow.')}</p>
-        <form class="hero-go" autocomplete="off">${icon('search', 18)}<input placeholder="${L('Une référence (1:5), un mot arabe (رحمن) ou français (sentier)…', 'A reference (1:5), an Arabic word (رحمن) or an English one (path)…')}" aria-label="${L('Chercher dans le Coran', 'Search the Quran')}" spellcheck="false"><button class="primary">${L('Aller', 'Go')}</button></form>
-        <p class="hero-resume">${L('Reprendre :', 'Resume:')} <button class="linkish">${L('Coran', 'Quran')} 1:${M.ou()}</button></p></div>
+        <p>${L('Le Coran entier en arabe, traduction en face, avec ses manuscrits et les grandes écoles de pensée. Mot à mot, variantes et hadiths pour la sourate 1.', 'The whole Quran in Arabic, translation alongside, with its manuscripts and the great schools of thought. Word for word, variants and hadiths for surah 1.')}</p>
+        <form class="hero-go" autocomplete="off">${icon('search', 18)}<input placeholder="${L('Une référence (2:255), un mot arabe (رحمن) ou français (sentier)…', 'A reference (2:255), an Arabic word (رحمن) or an English one (path)…')}" aria-label="${L('Chercher dans le Coran', 'Search the Quran')}" spellcheck="false"><button class="primary">${L('Aller', 'Go')}</button></form>
+        <p class="hero-resume">${L('Reprendre :', 'Resume:')} <button class="linkish">${L('Coran', 'Quran')} ${M.ou()}</button></p></div>
       <div class="hero-art">${logo}</div></section>
       ${porte('home', window.LOGO.fig, 'Codex Archives', L('Le Nouveau Testament grec et les auteurs grecs et latins.', 'The Greek New Testament and the Greek and Latin authors.'))}
       <section class="feats">${carte('mu-lire', 1)}${carte('mu-aut', 1)}${['mu-var', 'mu-mss', 'mu-rech', 'mu-lex', 'mu-hadith', 'think', 'notes', 'board'].map(v => carte(v)).join('')}</section>
-      <section class="home-sources"><h2>${icon('info', 18)} Sources</h2><p class="muted">${L('Traductions : Kazimirski (1869) et Rodwell (1861), domaine public. Lectures canoniques : QuranGallery/qiraat (CC BY 4.0, brouillon). Commentaire et hadiths : Wikisource en arabe (CC BY-SA). Images : The Metropolitan Museum of Art et Cleveland Museum of Art (CC0).', 'Translations: Kazimirski (1869) and Rodwell (1861), public domain. Canonical readings: QuranGallery/qiraat (CC BY 4.0, draft). Commentary and hadiths: Arabic Wikisource (CC BY-SA). Images: The Metropolitan Museum of Art and Cleveland Museum of Art (CC0).')}</p></section></div>`;
+      <section class="home-sources"><h2>${icon('info', 18)} Sources</h2><p class="muted">${L('Texte arabe :', 'Arabic text:')} <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (CC BY 3.0). ${L('Traductions : Kazimirski (1869) et Rodwell (1861), domaine public. Lectures canoniques : QuranGallery/qiraat (CC BY 4.0, brouillon). Commentaire et hadiths : Wikisource en arabe (CC BY-SA). Images : The Metropolitan Museum of Art et Cleveland Museum of Art (CC0).', 'Translations: Kazimirski (1869) and Rodwell (1861), public domain. Canonical readings: QuranGallery/qiraat (CC BY 4.0, draft). Commentary and hadiths: Arabic Wikisource (CC BY-SA). Images: The Metropolitan Museum of Art and Cleveland Museum of Art (CC0).')}</p></section></div>`;
     $$('.feat', s).forEach(b => b.onclick = () => window.TA.showView(b.dataset.v));
     $('.hero-resume button', s).onclick = () => window.TA.showView('mu-lire');
-    $('form', s).onsubmit = e => { e.preventDefault(); const q = $('input', s).value.trim(), n = ref(q); if (n) M.aller(n); else if (q) { M.cherche(q); window.TA.showView('mu-rech'); } };
+    $('form', s).onsubmit = e => { e.preventDefault(); const q = $('input', s).value.trim(), n = M.ref(q); if (n) M.aller(n.join(':')); else if (q) { M.cherche(q); window.TA.showView('mu-rech'); } };
     brancher(s);
   }
 

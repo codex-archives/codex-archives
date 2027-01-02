@@ -40,17 +40,43 @@ Public domain, according to the source
   data/fathers.sqlite          Writings-Database (Historical Christian Faith). Some 20th-century American translations are in the
                                public domain in the United States because they were not renewed; the situation may be different elsewhere.
                                Exception: Michael the Archimandrite, Life of Saint Nicholas, ch. 1–11, © St Nicholas Center, CC BY-NC-ND 4.0.
+                               John V Draskhanakerttsi, History of Armenia, © 1987 Krikor H. Maksoudian: "may be copied and distributed freely".
+                               Severus Sebokht, Letter to Basil of Cyprus, tr. D. Knister and S. N. Yeager (2022), CC BY 4.0.
+                               Pseudo-Augustine, Questions on the Old and New Testament: source Latin file under CC BY-SA 4.0 (Open Greek and Latin).
+                               Some recent translations with no written license have been removed.
   data/pat                     Commentaries-Database (Historical Christian Faith): only the extracts that refer to the Writings-Database.
                                Extracts from works still under copyright, quoted by that project as "fair use", have been removed.
   Bible translations listed in the program, Robinson-Pierpont, Elzevir, Antoniades, Natural Earth
 
-Mushaf world (js/mushaf.js)
+Mushaf world (js/mushaf.js, data/coran.json)
+  Arabic text of the Quran     Tanzil Project, https://tanzil.net, Uthmani 1.1, CC BY 3.0, reproduced unchanged (full notice at the end)
   Canonical readings           QuranGallery/qiraat, CC BY 4.0 (draft; summarised and translated)
   Commentary and hadiths       Arabic Wikisource, CC BY-SA 4.0 (extracts; automatic translation)
   Quran translations           Kazimirski (1869) and Rodwell (1861), public domain
   Images of folios             The Metropolitan Museum of Art and Cleveland Museum of Art, CC0 (loaded on demand)
 
 Fonts: SIL Open Font License 1.1 (fonts/licences)
-Third-party code: pdf.js (Apache 2.0), mammoth.js (BSD), JSZip (MIT), DOMPurify (Apache 2.0 / MPL 2.0), three.js (MIT), Lucide (ISC), Electron (MIT)
+Third-party code: pdf.js (Apache 2.0), mammoth.js (BSD), JSZip (MIT), DOMPurify (Apache 2.0 / MPL 2.0), three.js (MIT), Lucide (ISC and MIT), world-atlas (ISC), Electron (MIT)
+Texts of these licenses: vendor/LICENCES-TIERCES.txt, vendor/purify.LICENSE, vendor/pdfjs/LICENSE; Electron: LICENSE and LICENSES.chromium.html
 
 Not included: Nestle-Aland 28, Metzger's commentary, DigilibLT, commentaries on the Fathers with no free source, and 347 works whose license is unknown or restrictive.
+
+----- Arabic text of the Quran: Tanzil Project notice (https://tanzil.net) -----
+PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+Tanzil Quran Text (Uthmani, Version 1.1)
+Copyright (C) 2007-2027 Tanzil Project
+License: Creative Commons Attribution 3.0
+This copy of the Quran text is carefully produced, highly
+verified and continuously monitored by a group of specialists
+at Tanzil Project.
+TERMS OF USE:
+- Permission is granted to copy and distribute verbatim copies
+of this text, but CHANGING IT IS NOT ALLOWED.
+- This Quran text can be used in any website or application,
+provided that its source (Tanzil Project) is clearly indicated,
+and a link is made to tanzil.net to enable users to keep
+track of changes.
+- This copyright notice shall be included in all verbatim copies
+of the text, and shall be reproduced appropriately in all files
+derived from or containing substantial portion of this text.
+Please check updates at: http://tanzil.net/updates/

@@ -123,7 +123,7 @@ function renderSettings() {
   const chk = (id, val, label) => `<label class="chk"><input type="checkbox" id="${id}"${val ? ' checked' : ''}> ${label}</label>`;
   box.innerHTML = `<div class="set-wrap"><h2>Paramètres</h2>
   <section class="set-sec"><h3>${icon('house', 16)} Général</h3><div class="set-rows">
-    <label>Langue du programme <button type="button" class="ghost" id="p-lang">Français</button></label>
+    <label>Langue du programme <button type="button" class="ghost" id="p-lang" aria-haspopup="menu" aria-expanded="false">${window.LangueUI.bouton(true)}</button></label>
     <label>Visite guidée <button type="button" class="ghost" id="p-tour">Revoir</button></label>
     <label>Au démarrage, ouvrir ${sel('p-start', [['home', 'l’accueil'], ['read', 'le Nouveau Testament'], ['lib', 'la bibliothèque'], ['last', 'la dernière page ouverte']], Prefs.get('startView'))}</label>
     <label>Langue préférée pour les traductions et les titres ${sel('p-first', [['fr', 'français d’abord'], ['en', 'anglais d’abord']], Prefs.get('firstLang'))}</label>
@@ -156,6 +156,7 @@ function renderSettings() {
   <section class="set-sec" id="upd-sec"><h3>${icon('download', 16)} Mises à jour</h3><div class="set-rows">
     <p class="muted" id="upd-msg">${window.appHost ? 'Chargement…' : 'Les mises à jour automatiques ne fonctionnent que dans le programme installé (pas dans le navigateur).'}</p>
   </div></section>
+  <section class="set-sec" id="notes-maj"><h3>${icon('newspaper', 16)} Notes de mise à jour</h3><div class="set-rows">${window.notesMaj()}</div></section>
   <section class="set-sec" id="about-sec"><h3>${icon('info', 16)} À propos et versions</h3><div class="set-rows"><dl class="about-grid" id="about-body"><dt>Chargement…</dt><dd></dd></dl><button type="button" class="ghost" id="p-about">Voir toutes les sources et licences</button></div></section>
   <section class="set-sec"><h3>${icon('pen-tool', 16)} Dessin sur l’interface</h3><div class="set-rows">
     ${chk('p-inkkeep', Prefs.get('inkKeep'), 'Garder les dessins quand on change de page')}

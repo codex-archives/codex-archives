@@ -8,19 +8,19 @@ A library of ancient texts for Windows, free and usable offline: the Greek New T
 
 ## Install
 
-1. Open the [Releases](../../releases/latest) page and download `Codex-Archives-1.0.7-windows.zip` (about 1 GB).
+1. Open the [Releases](../../releases/latest) page and download `Codex-Archives-1.0.8-windows.zip` (about 1 GB).
 2. Extract the whole folder. You need about 3 GB of free space, zip included.
 3. Run `CodexArchives.exe`.
 
 **Windows will probably show “Windows protected your PC”.** That is because the program has no paid signature. Click “More info”, then “Run anyway”. You can first compare the file’s SHA-256 hash with the one on the download page:
 
 ```powershell
-Get-FileHash .\Codex-Archives-1.0.7-windows.zip
+Get-FileHash .\Codex-Archives-1.0.8-windows.zip
 ```
 
 On first launch, the Bailly dictionary is prepared on your PC for a few seconds. This only happens once.
 
-The program opens in French on a French Windows and in English everywhere else. To change it, click “EN” at the top right.
+The program opens in French on a French Windows and in English everywhere else. To change it, click the flag at the top right.
 
 ## What’s inside
 
@@ -28,7 +28,7 @@ The program opens in French on a French Windows and in English everywhere else. 
 - **Library**: more than 530 authors, 2,443 works, 39 million words in Greek and Latin, searchable by form and by lemma. About 1,280 works have an English translation and 1,020 a French one, sometimes incomplete.
 - **Dictionaries**: LSJ (Greek-English), Lewis & Short (Latin-English), Bailly 2020 (Greek-French).
 - **Fathers and councils**: 1,109 works by the Fathers, their verse-by-verse comments, the first seven ecumenical councils.
-- **Mushaf**: a separate world for the Quran, opened from the home page. For now, surah 1 only: Arabic word for word, readings, commentary, hadiths, early folios, and 13 diagrams on the schools of thought.
+- **Mushaf**: a separate world for the Quran, opened from the home page. All 114 surahs in Arabic (text from [Tanzil](https://tanzil.net)), with an English or French translation alongside and search. For surah 1: word for word, readings, commentary and hadiths. Also early folios and 13 diagrams on the schools of thought.
 - **To explore**: map, timeline, formation of the New Testament, personal notes and boards.
 
 **An interactive map of the ancient world.** Where the authors came from, where the councils met and where the manuscripts are kept today.
@@ -53,7 +53,7 @@ The program opens in French on a French Windows and in English everywhere else. 
 
 ## Known limits
 
-- Mushaf is a first step: surah 1 only, and its Arabic authors are only listed. The word-for-word, notes and diagrams have not been reviewed by a specialist in Arabic; the commentary and hadiths are machine translations.
+- Mushaf is a first step: the word-for-word, readings, commentary and hadiths cover surah 1 only, and its Arabic authors are only listed. Both translations (1861 and 1869) number the verses differently; they were matched to the Arabic by computation, then partly checked. The word-for-word, notes and diagrams have not been reviewed by a specialist in Arabic; the commentary and hadiths are machine translations.
 
 - Many translations come from old scanned books, read by a machine and then matched to the original text automatically. Reading errors, missing passages and misalignments remain. Nobody has proofread everything: for serious work, check a printed edition.
 - Some translations are in the public domain in the United States but may not be in your country. See [LICENCES.en.txt](LICENCES.en.txt).

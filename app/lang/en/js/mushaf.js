@@ -1,4 +1,4 @@
-/* Mushaf : Coran (sourate 1 complète, en démonstration), hadiths, manuscrits, œuvres et auteurs. Un seul fichier pour le français et l'anglais. */
+/* Mushaf : Coran (114 sourates ; mot à mot, apparat et fiches pour la sourate 1), hadiths, manuscrits, œuvres et auteurs. Un seul fichier pour le français et l'anglais. */
 (() => {
   const EN = document.documentElement.lang === 'en', L = (f, e) => EN ? e : f;
   const $$ = (s, r) => [...r.querySelectorAll(s)], esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -141,7 +141,49 @@
       ['Ibn Khaldûn', 1406, 'al-Muqaddima', L('Introduction à l’histoire', 'Introduction to history'), NON, L('Slane, Wikisource', 'Slane (French), Wikisource')], ['Ibn Battûta', 1369, 'Rihla', L('Les voyages', 'The travels'), WA, L('Defrémery et Sanguinetti, Wikisource', 'Defrémery and Sanguinetti (French), Wikisource')], [L('Anonyme', 'Anonymous'), '', 'Alf layla wa-layla', L('Les Mille et Une Nuits', 'The Thousand and One Nights'), NON, L('Galland ; Mardrus, Wikisource', 'Galland; Mardrus (French), Wikisource')]]]];
 
   // ================================================================ affichage
-  let mode = 'inter', sel = 4, mot = null, onglet = 'ap';
+  // ---------------------------------------------------------------- les 114 sourates : nom arabe, prononciation, français, anglais. Textes dans data/coran.json, lus au premier besoin
+  const NOMS = [
+    ['الفاتحة', 'al-Fâtiha', 'l’Ouverture', 'the Opening'], ['البقرة', 'al-Baqara', 'la Vache', 'the Cow'], ['آل عمران', 'Âl ‘Imrân', 'la Famille d’Imran', 'the Family of Imran'], ['النساء', 'an-Nisâ’', 'les Femmes', 'the Women'],
+    ['المائدة', 'al-Mâ’ida', 'la Table servie', 'the Table'], ['الأنعام', 'al-An‘âm', 'les Troupeaux', 'the Cattle'], ['الأعراف', 'al-A‘râf', 'les Hauteurs', 'the Heights'], ['الأنفال', 'al-Anfâl', 'le Butin', 'the Spoils'],
+    ['التوبة', 'at-Tawba', 'le Repentir', 'Repentance'], ['يونس', 'Yûnus', 'Jonas', 'Jonah'], ['هود', 'Hûd', 'Houd', 'Hud'], ['يوسف', 'Yûsuf', 'Joseph', 'Joseph'],
+    ['الرعد', 'ar-Ra‘d', 'le Tonnerre', 'the Thunder'], ['إبراهيم', 'Ibrâhîm', 'Abraham', 'Abraham'], ['الحجر', 'al-Hijr', 'al-Hijr', 'al-Hijr'], ['النحل', 'an-Nahl', 'les Abeilles', 'the Bees'],
+    ['الإسراء', 'al-Isrâ’', 'le Voyage nocturne', 'the Night Journey'], ['الكهف', 'al-Kahf', 'la Caverne', 'the Cave'], ['مريم', 'Maryam', 'Marie', 'Mary'], ['طه', 'Tâ-Hâ', 'Ta-Ha', 'Ta-Ha'],
+    ['الأنبياء', 'al-Anbiyâ’', 'les Prophètes', 'the Prophets'], ['الحج', 'al-Hajj', 'le Pèlerinage', 'the Pilgrimage'], ['المؤمنون', 'al-Mu’minûn', 'les Croyants', 'the Believers'], ['النور', 'an-Nûr', 'la Lumière', 'the Light'],
+    ['الفرقان', 'al-Furqân', 'le Discernement', 'the Criterion'], ['الشعراء', 'ash-Shu‘arâ’', 'les Poètes', 'the Poets'], ['النمل', 'an-Naml', 'les Fourmis', 'the Ants'], ['القصص', 'al-Qasas', 'le Récit', 'the Story'],
+    ['العنكبوت', 'al-‘Ankabût', 'l’Araignée', 'the Spider'], ['الروم', 'ar-Rûm', 'les Grecs', 'the Greeks'], ['لقمان', 'Luqmân', 'Luqman', 'Luqman'], ['السجدة', 'as-Sajda', 'la Prosternation', 'the Prostration'],
+    ['الأحزاب', 'al-Ahzâb', 'les Coalisés', 'the Confederates'], ['سبإ', 'Saba’', 'Saba', 'Sheba'], ['فاطر', 'Fâtir', 'le Créateur', 'the Originator'], ['يس', 'Yâ-Sîn', 'Ya-Sin', 'Ya-Sin'],
+    ['الصافات', 'as-Sâffât', 'les Rangs', 'the Ranks'], ['ص', 'Sâd', 'Sad', 'Sad'], ['الزمر', 'az-Zumar', 'les Groupes', 'the Companies'], ['غافر', 'Ghâfir', 'Celui qui pardonne', 'the Forgiver'],
+    ['فصلت', 'Fussilat', 'les Versets détaillés', 'the Verses Made Plain'], ['الشورى', 'ash-Shûrâ', 'la Consultation', 'Consultation'], ['الزخرف', 'az-Zukhruf', 'les Ornements d’or', 'the Gold Ornaments'], ['الدخان', 'ad-Dukhân', 'la Fumée', 'the Smoke'],
+    ['الجاثية', 'al-Jâthiya', 'l’Agenouillée', 'the Kneeling'], ['الأحقاف', 'al-Ahqâf', 'les Dunes', 'the Dunes'], ['محمد', 'Muhammad', 'Muhammad', 'Muhammad'], ['الفتح', 'al-Fath', 'la Victoire', 'the Victory'],
+    ['الحجرات', 'al-Hujurât', 'les Appartements', 'the Apartments'], ['ق', 'Qâf', 'Qaf', 'Qaf'], ['الذاريات', 'adh-Dhâriyât', 'les Vents qui dispersent', 'the Scattering Winds'], ['الطور', 'at-Tûr', 'le Mont', 'the Mount'],
+    ['النجم', 'an-Najm', 'l’Étoile', 'the Star'], ['القمر', 'al-Qamar', 'la Lune', 'the Moon'], ['الرحمن', 'ar-Rahmân', 'le Tout-clément', 'the Compassionate'], ['الواقعة', 'al-Wâqi‘a', 'l’Événement', 'the Event'],
+    ['الحديد', 'al-Hadîd', 'le Fer', 'Iron'], ['المجادلة', 'al-Mujâdila', 'la Plaideuse', 'the Disputer'], ['الحشر', 'al-Hashr', 'l’Exode', 'the Exile'], ['الممتحنة', 'al-Mumtahana', 'l’Éprouvée', 'the Woman Tested'],
+    ['الصف', 'as-Saff', 'le Rang', 'the Row'], ['الجمعة', 'al-Jumu‘a', 'le Vendredi', 'Friday'], ['المنافقون', 'al-Munâfiqûn', 'les Hypocrites', 'the Hypocrites'], ['التغابن', 'at-Taghâbun', 'la Duperie mutuelle', 'Mutual Loss'],
+    ['الطلاق', 'at-Talâq', 'le Divorce', 'Divorce'], ['التحريم', 'at-Tahrîm', 'l’Interdiction', 'the Prohibition'], ['الملك', 'al-Mulk', 'la Royauté', 'the Kingdom'], ['القلم', 'al-Qalam', 'la Plume', 'the Pen'],
+    ['الحاقة', 'al-Hâqqa', 'l’Inévitable', 'the Inevitable'], ['المعارج', 'al-Ma‘ârij', 'les Degrés', 'the Ascents'], ['نوح', 'Nûh', 'Noé', 'Noah'], ['الجن', 'al-Jinn', 'les Djinns', 'the Jinn'],
+    ['المزمل', 'al-Muzzammil', 'l’Enveloppé', 'the Enfolded'], ['المدثر', 'al-Muddaththir', 'le Revêtu d’un manteau', 'the Cloaked One'], ['القيامة', 'al-Qiyâma', 'la Résurrection', 'the Resurrection'], ['الإنسان', 'al-Insân', 'l’Homme', 'Man'],
+    ['المرسلات', 'al-Mursalât', 'les Envoyés', 'Those Sent Forth'], ['النبإ', 'an-Naba’', 'la Nouvelle', 'the Tidings'], ['النازعات', 'an-Nâzi‘ât', 'Ceux qui arrachent', 'Those Who Pull Out'], ['عبس', '‘Abasa', 'Il a froncé le sourcil', 'He Frowned'],
+    ['التكوير', 'at-Takwîr', 'l’Obscurcissement', 'the Folding Up'], ['الانفطار', 'al-Infitâr', 'le Ciel qui se fend', 'the Cleaving'], ['المطففين', 'al-Mutaffifîn', 'les Fraudeurs', 'the Defrauders'], ['الانشقاق', 'al-Inshiqâq', 'la Déchirure', 'the Splitting'],
+    ['البروج', 'al-Burûj', 'les Constellations', 'the Constellations'], ['الطارق', 'at-Târiq', 'l’Astre nocturne', 'the Night-Comer'], ['الأعلى', 'al-A‘lâ', 'le Très-Haut', 'the Most High'], ['الغاشية', 'al-Ghâshiya', 'l’Enveloppante', 'the Overwhelming'],
+    ['الفجر', 'al-Fajr', 'l’Aube', 'the Dawn'], ['البلد', 'al-Balad', 'la Cité', 'the City'], ['الشمس', 'ash-Shams', 'le Soleil', 'the Sun'], ['الليل', 'al-Layl', 'la Nuit', 'the Night'],
+    ['الضحى', 'ad-Duhâ', 'la Matinée', 'the Morning'], ['الشرح', 'ash-Sharh', 'l’Ouverture du cœur', 'the Opening of the Heart'], ['التين', 'at-Tîn', 'le Figuier', 'the Fig'], ['العلق', 'al-‘Alaq', 'le Caillot de sang', 'the Clot'],
+    ['القدر', 'al-Qadr', 'la Destinée', 'Destiny'], ['البينة', 'al-Bayyina', 'la Preuve', 'the Clear Proof'], ['الزلزلة', 'az-Zalzala', 'le Tremblement de terre', 'the Earthquake'], ['العاديات', 'al-‘Âdiyât', 'les Coursiers', 'the Chargers'],
+    ['القارعة', 'al-Qâri‘a', 'le Coup', 'the Blow'], ['التكاثر', 'at-Takâthur', 'la Course aux richesses', 'Rivalry in Wealth'], ['العصر', 'al-‘Asr', 'le Temps', 'Time'], ['الهمزة', 'al-Humaza', 'le Diffamateur', 'the Backbiter'],
+    ['الفيل', 'al-Fîl', 'l’Éléphant', 'the Elephant'], ['قريش', 'Quraysh', 'Quraych', 'Quraysh'], ['الماعون', 'al-Mâ‘ûn', 'l’Ustensile', 'Small Kindnesses'], ['الكوثر', 'al-Kawthar', 'l’Abondance', 'Abundance'],
+    ['الكافرون', 'al-Kâfirûn', 'les Infidèles', 'the Unbelievers'], ['النصر', 'an-Nasr', 'le Secours', 'the Help'], ['المسد', 'al-Masad', 'la Corde', 'the Palm Fibre'], ['الإخلاص', 'al-Ikhlâs', 'la Foi pure', 'Sincerity'],
+    ['الفلق', 'al-Falaq', 'l’Aube naissante', 'Daybreak'], ['الناس', 'an-Nâs', 'les Hommes', 'Mankind'],
+  ];
+  const N = [7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6];
+  let C = null;
+  const charge = async () => { if (!C) { const r = await fetch('data/coran.json'); if (!r.ok) throw new Error('coran.json'); const d = await r.json(), tr = EN ? d.en : d.fr; tr[0] = TR; C = { bas: d.bas, ar: d.ar, tr }; } return C; };
+  const attente = (s, suite) => { s.innerHTML = `<p class="muted" role="status">${L('Chargement du Coran…', 'Loading the Quran…')}</p>`; charge().then(suite, () => { s.innerHTML = note(L('Le texte du Coran n’a pas pu être lu. Réinstalle le programme.', 'The Quran text could not be read. Reinstall the program.')); }); };
+  const nom = i => EN ? NOMS[i][3] : NOMS[i][2];
+  // une référence valable, sinon null : « 2:255 », « 2 » (début de la sourate)
+  const ref = x => { const m = /^(?:(?:le |the )?(?:coran|quran|qur’an|qur'an|sourate|surah?)\s*)?(\d{1,3})(?:\s*[:,.]\s*(\d{1,3}))?$/i.exec(String(x).trim()), a = m && +m[1], b = m && (m[2] === undefined ? 1 : +m[2]); return m && a >= 1 && a <= 114 && b >= 1 && b <= N[a - 1] ? [a, b] : null; };
+  const TANZIL = `<a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (Uthmani 1.1, CC BY 3.0)`;
+
+  const debut = ref(localStorage.getItem('ta-mushaf-ref')) || [1, 4];      // dernier verset ouvert
+  let mode = 'inter', [sou, sel] = debut, mot = null, onglet = 'ap', vise = false;
   const signe = n => `<button class="co-n" data-v="${n}" aria-label="${L('Verset', 'Verse')} ${n}">${n}</button>`;
   const source = s => s ? `<small>${esc(lat(s))}</small>` : '';
   const lecture = ([f, sens, qui, s]) => `<li>${f ? ar(f) : ''}<span><b>${esc(lat(sens))}</b>${qui ? ' · ' + esc(lat(qui)) : ''}${source(s)}</span></li>`;
@@ -151,8 +193,10 @@
   const apparat = i => AP[i].map(([m, c, n, rem]) => `<div class="co-ap"><h4>${ar(m)}</h4><h5>${L('Canonique (les dix lecteurs)', 'Canonical (the ten readers)')}</h5><ul>${c.map(lecture).join('')}</ul>${n.length ? `<h5 class="non">${L('Non canonique', 'Non-canonical')}</h5><ul>${n.map(lecture).join('')}</ul>` : ''}${rem ? `<p class="muted">${rem}</p>` : ''}</div>`).join('');
   const DIX = `<table><thead><tr><th>${L('Lecteur', 'Reader')}</th><th>${L('Ville', 'City')}</th><th>1:4</th><th>1:6</th><th>1:7</th></tr></thead><tbody>${LECTEURS.map(([n, v, a, b, c]) => `<tr><td>${lat(n)}</td><td>${v}</td><td>${ar(a)}</td><td>${lat(b)}</td><td>${lat(c)}</td></tr>`).join('')}</tbody></table>`;
   const SRC_AP = `<small>${L('Lectures canoniques d’après QuranGallery/qiraat (CC BY 4.0, brouillon), résumées et traduites. Non canoniques d’après les livres cités.', 'Canonical readings from QuranGallery/qiraat (CC BY 4.0, draft), summarised and translated. Non-canonical readings from the books cited.')}</small>`;
-  const aller = (v, o = 'ap', m = null) => { sel = v; onglet = o; mot = m; window.TA.showView('mu-lire'); };
-  const liens = (s, o) => $$('[data-aller]', s).forEach(b => b.onclick = () => aller(+b.dataset.aller, b.dataset.m ? 'mot' : o, b.dataset.m ? [+b.dataset.aller, +b.dataset.m] : null));
+  const retiens = () => { try { localStorage.setItem('ta-mushaf-ref', `${sou}:${sel}`); } catch (e) { /* rien */ } };
+  // v : « 2:255 », ou un simple numéro de verset pour la sourate 1
+  const aller = (v, o = 'ap', m = null) => { const r = ref(String(v).includes(':') ? v : '1:' + v); if (!r) return; [sou, sel] = r; onglet = o; mot = m; vise = true; retiens(); window.TA.showView('mu-lire'); };
+  const liens = (s, o) => $$('[data-aller]', s).forEach(b => b.onclick = () => aller(b.dataset.aller, b.dataset.m ? 'mot' : o, b.dataset.m ? [+b.dataset.aller, +b.dataset.m] : null));
 
   const volets = {
     mot() {
@@ -164,21 +208,42 @@
     com: () => { const [a, t, q] = COM[sel - 1]; return `<p class="muted">${esc(lat(q))}</p>${ar(a, 'bloc')}<p>${esc(t)}</p>${auto}<small>${esc(IK(sel))}. ${L('Texte arabe :', 'Arabic text:')} Wikisource, CC BY-SA.</small>`; },
     had: () => HAD.filter(h => h.v.includes(sel)).map(h => hadith(h)).join('') + `<small>${L('Texte arabe et numéros :', 'Arabic text and numbers:')} Wikisource, CC BY-SA.</small>` };
 
+  const choix = () => `<select id="co-sourate" aria-label="${L('Choisir une sourate', 'Choose a surah')}">${NOMS.map((x, i) => `<option value="${i + 1}"${i + 1 === sou ? ' selected' : ''}>${i + 1}. ${esc(nom(i))} (${esc(lat(x[1]))})</option>`).join('')}</select>`;
+  const tete = (modes, m) => `<header class="co-tete"><div>${ar('سورة ' + NOMS[sou - 1][0], 'titre')}${choix()}</div><div class="seg" id="co-modes">${modes.map(([k, t]) => `<button data-k="${k}" class="${k === m ? 'on' : ''}">${t}</button>`).join('')}</div></header>`;
+  const suite = () => `<p class="co-suite">${sou > 1 ? `<button class="ghost" data-sou="${sou - 1}">${icon('arrow-left', 16)} ${sou - 1}. ${esc(nom(sou - 2))}</button>` : '<span></span>'}${sou < 114 ? `<button class="ghost" data-sou="${sou + 1}">${sou + 1}. ${esc(nom(sou))} ${icon('arrow-right', 16)}</button>` : ''}</p>`;
+  function commun(s) {
+    const va = n => { [sou, sel] = [n, 1]; mot = null; onglet = 'ap'; vise = true; retiens(); coran(s); };
+    s.querySelector('#co-sourate').onchange = e => { va(+e.target.value); s.querySelector('#co-sourate')?.focus(); };
+    $$('[data-sou]', s).forEach(b => b.onclick = () => va(+b.dataset.sou));
+    if (vise) { vise = false; setTimeout(() => { const v = s.querySelector('.co-v.on'); if (v) sel === 1 ? window.scrollTo(0, 0) : v.scrollIntoView({ block: 'center' }); }); }
+  }
+  function sourate(s) {
+    if (!C) return attente(s, () => { if (sou > 1) sourate(s); });
+    const m = mode === 'inter' ? 'par' : mode, i = sou - 1, MODES = [['par', L('Parallèle', 'Parallel')], ['ar', L('Arabe', 'Arabic')], ['tr', L('Traduction', 'Translation')]];
+    s.innerHTML = `${tete(MODES, m)}<div class="co-texte m-${m}">${C.bas[i] && m !== 'tr' ? `<p class="co-bas">${ar(C.bas[i])}</p>` : ''}${C.ar[i].map((x, j) => `<div class="co-v${sel === j + 1 ? ' on' : ''}" data-v="${j + 1}">${signe(j + 1)}${m !== 'tr' ? `<div class="co-ar plein" dir="rtl">${ar(x)}</div>` : ''}${m !== 'ar' ? `<p class="co-tr">${C.tr[i][j] ? esc(C.tr[i][j]) : `<span class="muted">${L('Pas de ligne à part dans le livre du traducteur.', 'No separate line in the translator’s book.')}</span>`}</p>` : ''}</div>`).join('')}</div>${suite()}
+      <p class="muted">${L('Texte arabe :', 'Arabic text:')} ${TANZIL}. ${TRN}. ${L('Ce livre compte les versets autrement : ils ont été remis en face de l’arabe par calcul, puis vérifiés en partie.', 'That book numbers the verses differently: they were matched to the Arabic by computation, then partly checked.')}</p>
+      ${note(L('Le mot à mot, les variantes, le commentaire et les hadiths sont prêts pour la sourate 1 seulement.', 'The word-for-word, variants, commentary and hadiths are ready for surah 1 only.'))}`;
+    $$('#co-modes button', s).forEach(b => b.onclick = () => { mode = b.dataset.k; vise = true; sourate(s); });
+    $$('.co-v', s).forEach(d => d.onclick = () => { s.querySelector('.co-v.on')?.classList.remove('on'); d.classList.add('on'); sel = +d.dataset.v; retiens(); });
+    commun(s);
+  }
   function coran(s) {
+    if (sou > 1) return sourate(s);
     const MODES = [['inter', L('Interlinéaire', 'Interlinear')], ['par', L('Parallèle', 'Parallel')], ['ar', L('Arabe', 'Arabic')], ['tr', L('Traduction', 'Translation')]];
     const ONG = [['mot', L('Mot', 'Word')], ['ap', L('Apparat', 'Apparatus')], ['com', L('Commentaire', 'Commentary')], ['had', 'Hadiths']];
     const mots = (v, i) => v.map((w, j) => `<button class="co-w${sel === i + 1 && mot && mot[1] === j ? ' sel' : ''}" data-v="${i + 1}" data-m="${j}">${ar(w[0])}${mode === 'inter' ? `<i dir="ltr">${w[1]}</i><em dir="ltr">${esc(L(w[2], w[3]))}</em>` : ''}</button>`).join(' ');
-    s.innerHTML = `<header class="co-tete"><div>${ar('سورة الفاتحة', 'titre')}<b>${L('Sourate 1, l’Ouverture', 'Surah 1, the Opening')}</b></div><div class="seg" id="co-modes">${MODES.map(([k, t]) => `<button data-k="${k}" class="${k === mode ? 'on' : ''}">${t}</button>`).join('')}</div></header>
+    s.innerHTML = `${tete(MODES, mode)}
       <div class="co-page"><div><div class="co-texte m-${mode}">${V.map((v, i) => `<div class="co-v${sel === i + 1 ? ' on' : ''}" data-v="${i + 1}">${signe(i + 1)}${mode !== 'tr' ? `<div class="co-ar" dir="rtl">${mots(v, i)}</div>` : ''}${mode === 'par' || mode === 'tr' || mode === 'inter' ? `<p class="co-tr">${esc(TR[i])}</p>` : ''}</div>`).join('')}</div>
         <p class="muted">${L('Texte arabe : lecture de Hafs d’après ‘Âsim.', 'Arabic text: reading of Hafs from ʿAsim.')} ${TRN}. ${L('Mot à mot et fiches rédigés pour le programme, à relire.', 'Word-for-word and notes written for the program, to be reviewed.')}</p>
         <details class="co-dix"><summary>${L('Les dix lecteurs, côte à côte', 'The ten readers side by side')}</summary>${DIX}</details>
-        ${note(L('Sourate 1 seulement, pour montrer le fonctionnement. Les 113 autres ne sont pas encore installées.', 'Surah 1 only, to show how it works. The other 113 are not installed yet.'))}</div>
+        ${suite()}</div>
       <aside class="co-volet"><div class="co-ref">${L('Coran', 'Quran')} 1:${sel}</div><div class="seg small vp-tabs" id="co-ong">${ONG.map(([k, t]) => `<button data-k="${k}" class="${k === onglet ? 'on' : ''}">${t}</button>`).join('')}</div><div id="co-corps">${volets[onglet]()}${onglet === 'ap' ? SRC_AP : ''}</div></aside></div>`;
     const refait = () => coran(s);
     $$('#co-modes button', s).forEach(b => b.onclick = () => { mode = b.dataset.k; refait(); });
     $$('#co-ong button', s).forEach(b => b.onclick = () => { onglet = b.dataset.k; refait(); });
     $$('.co-w', s).forEach(b => b.onclick = e => { e.stopPropagation(); sel = +b.dataset.v; mot = [sel, +b.dataset.m]; onglet = 'mot'; refait(); });
-    $$('.co-v', s).forEach(d => d.onclick = () => { if (sel !== +d.dataset.v) mot = null; sel = +d.dataset.v; if (onglet === 'mot') onglet = 'ap'; refait(); });
+    $$('.co-v', s).forEach(d => d.onclick = () => { if (sel !== +d.dataset.v) mot = null; sel = +d.dataset.v; if (onglet === 'mot') onglet = 'ap'; retiens(); refait(); });
+    commun(s);
   }
 
   function hadiths(s) {
@@ -213,14 +278,19 @@
   const MOTS = V.flatMap((v, i) => v.map((w, j) => ({ w, v: i + 1, m: j })));
   const puce = ({ w, v, m }) => `<button class="lx-mot" data-aller="${v}" data-m="${m}">${ar(w[0])}<i>${w[1]}</i><small>1:${v}</small></button>`;
   // sans voyelles, accents ni signes : « رحمن » trouve « الرَّحْمَٰنِ », « rahman » trouve « raḥmāni »
+  // le Coran s'écrit souvent avec un petit alif au-dessus : « العالمين » doit trouver « ٱلْعَٰلَمِينَ », « الصلاة » « ٱلصَّلَوٰةَ »
+  const plein = s => s.replace(/[وى]\u0670/g, 'ا').replace(/\u0670/g, 'ا');
   const nu = s => s.normalize('NFD').replace(/[\u0300-\u036f\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g, '').replace(/ٱ/g, 'ا').replace(/œ/gi, 'oe').replace(/[’‘ʿʾ'-]/g, '').toLowerCase().trim();
   let demande = '';
+  let index = null;      // versets sans voyelles ni accents, faits une fois
   function recherche(s) {
-    const q = nu(demande), m = q ? MOTS.filter(x => [x.w[0], x.w[1], L(x.w[2], x.w[3]), x.w[4]].some(t => nu(t).includes(q))) : [], t = q ? TR.map((x, i) => [x, i + 1]).filter(([x]) => nu(x).includes(q)) : [];
-    s.innerHTML = `<form class="hero-go" autocomplete="off">${icon('search', 18)}<input value="${esc(demande)}" placeholder="${L('Un mot arabe (رحمن), une racine (رحم), une prononciation (rahman) ou un mot français (sentier)', 'An Arabic word (رحمن), a root (رحم), a pronunciation (rahman) or an English word (path)')}" aria-label="${L('Chercher dans le Coran', 'Search the Quran')}" spellcheck="false"><button class="primary">${L('Chercher', 'Search')}</button></form>
-      ${q ? `<p class="muted" role="status">${m.length + t.length ? `${L('Mots', 'Words')} : ${m.length} · ${L('Versets traduits', 'Translated verses')} : ${t.length}`.replace(/ :/g, EN ? ':' : ' :') : L('Rien trouvé dans la sourate 1.', 'Nothing found in surah 1.')}</p>
-      ${m.length ? `<h3>${L('Mots', 'Words')}</h3><div class="lx-mots">${m.map(puce).join('')}</div>` : ''}${t.length ? `<h3>${L('Traduction', 'Translation')}</h3>${t.map(([x, n]) => `<p class="co-tr"><button class="linkish" data-aller="${n}">1:${n}</button> ${esc(x)}</p>`).join('')}<small>${TRN}</small>` : ''}` : ''}
-      ${note(L('La recherche porte sur la sourate 1, la seule installée.', 'The search covers surah 1, the only one installed.'))}`;
+    if (!C) return attente(s, () => recherche(s));
+    index = index || C.ar.flatMap((v, i) => v.map((x, j) => ({ r: `${i + 1}:${j + 1}`, a: x, t: C.tr[i][j], n: [nu(x), nu(plein(x)), nu(C.tr[i][j])] })));
+    const q = nu(demande), m = q ? MOTS.filter(x => [x.w[0], x.w[1], L(x.w[2], x.w[3]), x.w[4]].some(t => nu(t).includes(q))) : [], t = q ? index.filter(x => x.n.some(y => y.includes(q))) : [], MAX = 100;
+    s.innerHTML = `<form class="hero-go" autocomplete="off">${icon('search', 18)}<input value="${esc(demande)}" placeholder="${L('Un mot arabe (رحمن) ou français (sentier)', 'An Arabic word (رحمن) or an English one (path)')}" aria-label="${L('Chercher dans le Coran', 'Search the Quran')}" spellcheck="false"><button class="primary">${L('Chercher', 'Search')}</button></form>
+      ${q ? `<p class="muted" role="status">${t.length ? L(`${t.length} verset${t.length > 1 ? 's' : ''}`, `${t.length} verse${t.length > 1 ? 's' : ''}`) + (t.length > MAX ? L(`, les ${MAX} premiers ici`, `, the first ${MAX} here`) : '') : m.length ? '' : L('Rien trouvé dans le Coran.', 'Nothing found in the Quran.')}</p>
+      ${m.length ? `<h3>${L('Mots de la sourate 1', 'Words of surah 1')}</h3><div class="lx-mots">${m.map(puce).join('')}</div>` : ''}${t.length ? `<h3>${L('Versets', 'Verses')}</h3><div class="m-par co-trouve">${t.slice(0, MAX).map(x => `<div class="co-v"><button class="linkish co-r" data-aller="${x.r}">${x.r}</button><div class="co-ar plein" dir="rtl">${ar(x.a)}</div><p class="co-tr">${esc(x.t)}</p></div>`).join('')}</div>` : ''}` : ''}
+      <p class="muted">${L('La recherche porte sur les 114 sourates. Texte arabe :', 'The search covers all 114 surahs. Arabic text:')} ${TANZIL}. ${TRN}.</p>`;
     s.querySelector('form').onsubmit = e => { e.preventDefault(); demande = s.querySelector('input').value; recherche(s); s.querySelector('input').focus(); };
     liens(s, 'ap');
   }
@@ -232,6 +302,6 @@
     liens(s, 'ap');
   }
 
-  window.MUSHAF = { pages: { 'mu-lire': coran, 'mu-var': variantes, 'mu-mss': manuscrits, 'mu-rech': recherche, 'mu-aut': auteurs, 'mu-hadith': hadiths, 'mu-lex': lexique }, aller, ou: () => sel, cherche: q => { demande = q; } };
-  window.MUSHAF_TEST = { V, TR, DICO, AP, COM, HAD, MSS, BIB };   // lu par les essais
+  window.MUSHAF = { pages: { 'mu-lire': coran, 'mu-var': variantes, 'mu-mss': manuscrits, 'mu-rech': recherche, 'mu-aut': auteurs, 'mu-hadith': hadiths, 'mu-lex': lexique }, aller, ref, ou: () => `${sou}:${sel}`, cherche: q => { demande = q; } };
+  window.MUSHAF_TEST = { NOMS, N, charge, nu, plein, V, TR, DICO, AP, COM, HAD, MSS, BIB };   // lu par les essais
 })();

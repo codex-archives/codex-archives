@@ -317,10 +317,12 @@ Opuscules d’Aristote, trad. J. Barthélemy-Saint-Hilaire (1847) [https://fr.wi
 
 Les textes de Wikisource sont saisis par ses contributeurs ; leur transcription est sous licence CC BY-SA 4.0 [https://creativecommons.org/licenses/by-sa/4.0/deed.fr].
 
-== Coran, monde Mushaf (sourate 1) ==
-Le Koran, trad. Kazimirski, Charpentier, 1869 [https://fr.wikisource.org/wiki/Le_Koran_(Traduction_de_Kazimirski)/1]
-The Koran, trad. J. M. Rodwell, 1861 [https://www.gutenberg.org/ebooks/2800]
-Lectures canoniques : QuranGallery/qiraat [https://github.com/QuranGallery/qiraat], CC BY 4.0 [https://creativecommons.org/licenses/by/4.0/deed.fr], résumées et traduites
+== Coran, monde Mushaf ==
+Texte arabe : Tanzil Project, Uthmani 1.1 [https://tanzil.net], CC BY 3.0 [https://creativecommons.org/licenses/by/3.0/deed.fr], repris sans changement
+Le Koran, trad. Kazimirski, Charpentier, 1869 [https://fr.wikisource.org/wiki/Le_Koran_(Traduction_de_Kazimirski)], pris le 2027-01-01
+The Koran, trad. J. M. Rodwell, 1861 [https://www.gutenberg.org/ebooks/2800], pris le 2027-01-01
+Ces deux livres comptent les versets autrement : ils ont été remis en face du texte arabe par calcul, puis vérifiés en partie ; les fautes de numérisation repérées ont été corrigées.
+Lectures canoniques de la sourate 1 : QuranGallery/qiraat [https://github.com/QuranGallery/qiraat], CC BY 4.0 [https://creativecommons.org/licenses/by/4.0/deed.fr], résumées et traduites
 Ibn Kathîr, Tafsîr ; al-Bukhârî, Sahîh ; Muslim, Sahîh, extraits en arabe [https://ar.wikisource.org], CC BY-SA 4.0, traduits automatiquement
 
 == Notes de traducteur, retirées du texte affiché ==

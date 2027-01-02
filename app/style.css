@@ -50,7 +50,7 @@ body.side-min #side-collapse .ico { transform: scaleX(-1); }
 .goto input { width: 230px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
 .goto input.bad { border-color: #c0392b; animation: shake .3s; }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-.icon-btn { border: 1px solid var(--line); background: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+.icon-btn { border: 1px solid var(--line); background: none; width: 34px; height: 34px; border-radius: 50%; padding: 0; cursor: pointer; display: grid; place-items: center; }
 .ico { vertical-align: -3px; }
 
 main { padding: 0 0 60px; }
@@ -65,9 +65,11 @@ main { padding: 0 0 60px; }
 select, input[type=number], .search-row input, #m-verse { padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .nav-btn { border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius); width: 30px; height: 30px; cursor: pointer; font-size: 18px; line-height: 1; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
-.seg button { border: 0; background: none; padding: 5px 12px; cursor: pointer; color: var(--muted); }
+.seg button { border: 0; border-radius: 0; background: none; padding: 5px 12px; cursor: pointer; color: var(--muted); }
 .seg button + button { border-left: 1px solid var(--line); }
-.seg button.on { background: var(--ink); color: var(--paper); }
+.seg button.on, .seg button.on:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.seg button:hover:not(:disabled) { border-color: var(--line); }
+.seg button:active:not(:disabled) { transform: none; } .seg button:focus-visible { outline-offset: -3px; } .seg button.on:focus-visible { outline-color: var(--paper); }
 .seg.small button { padding: 3px 10px; font-size: 13px; }
 .checks { gap: 14px; }
 .primary { background: var(--accent); color: #fff; border: 0; padding: 7px 16px; border-radius: var(--radius); cursor: pointer; font-weight: 600; }
@@ -1141,11 +1143,14 @@ label:has(> input[type=checkbox]), label:has(> input[type=radio]) { display: inl
 
 .don-box h3 { margin: 0; font: 600 19px/1.3 var(--serif); } .don-box p { margin: 0; line-height: 1.5; } .don-box button:disabled { opacity: .45; cursor: default; }
 
-.lang-list { display: flex; gap: 10px; margin: 14px 0; }
-.lang-list button { flex: 1; padding: 12px; font-size: 1.05em; }
-.lang-btn { font: 600 .78rem var(--sans); letter-spacing: .03em; }
+.drapeau { flex: none; width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgb(128 128 128 / .45); }
+#p-lang { display: inline-flex; align-items: center; gap: 9px; }
+.lang-menu { position: fixed; z-index: 200; width: 236px; padding: 6px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 44px rgb(0 0 0 / .28); }
+.lang-menu button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: none; text-align: left; } .lang-menu button span { flex: 1; }
+.lang-menu button:focus-visible { outline-offset: -2px; } .lang-menu button[aria-checked=true] { font-weight: 600; } .lang-menu button .ico { color: var(--accent); }
+.lang-menu p { margin: 6px 0 0; padding: 8px 10px 5px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.4; }
 #p-about { justify-self: start; align-self: flex-start; }
-.top #lang-btn { background: var(--paper2); } .top #lang-btn:hover { background: color-mix(in srgb, var(--accent) 18%, var(--paper2)); }
+.top #lang-btn { width: auto; padding: 0 9px 0 10px; gap: 6px; border-radius: 999px; background: var(--paper2); } .top #lang-btn:hover { background: color-mix(in srgb, var(--accent) 18%, var(--paper2)); }
 
 /* ---------------------------------------------------------------- Mushaf */
 .pack-view { max-width: 1180px; margin: 0 auto; padding: 28px 32px 40px; }
@@ -1208,3 +1213,15 @@ body.side-min .brand-mark .mu-logo > span { display: none; } body.side-min .bran
 #splash.passage { position: fixed; inset: 0; z-index: 99999; animation: passage .3s ease both; } @keyframes passage { from { opacity: 0; } }
 #splash.vers-mushaf { background: radial-gradient(ellipse at 50% 42%, var(--p1, #1f6b50) 0%, color-mix(in srgb, var(--p1, #1f6b50) 45%, #000) 55%, color-mix(in srgb, var(--p1, #1f6b50) 16%, #000) 100%) !important; } #splash .mu-logo { color: #e6c988; animation: lt-in .7s .15s both; } #splash .mu-logo > span { color: #f6efde; }
 @media (max-width: 1100px) { .va-grille { columns: 1; } .mu-porte { grid-template-columns: 130px 1fr auto; gap: 16px; } .mu-porte-l svg { max-width: 130px; } }
+/* Mushaf : 114 sourates */
+#co-sourate { font: 600 18px var(--serif); max-width: min(460px, 80vw); padding: 6px 10px; }
+.co-ar.plein { display: block; text-align: right; } .co-ar.plein .ar { font-size: 28px; line-height: 2.1; }
+.co-bas { text-align: center; margin: 6px 0 14px; } .co-bas .ar { font-size: 30px; }
+.co-suite { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+.co-trouve .co-v { cursor: default; padding-left: 72px; } .co-r { position: absolute; left: 10px; top: 14px; }
+@media (max-width: 760px) { .m-par .co-v { display: block; } }
+/* liens dans les notes grises ; barre du haut sur une seule ligne en fenêtre étroite */
+.muted a, .src a { color: var(--accent); }
+@media (max-width: 1100px) { .top { flex-wrap: nowrap; gap: 6px; } .top > * { flex: none; } .top .top-title { flex: 1 1 0; min-width: 90px; } .top .goto { flex: 0 1 250px; min-width: 80px; } .top .goto input { width: 100%; } }
+/* notes de mise à jour */
+#notes-maj { scroll-margin-top: 84px; } #notes-maj summary { cursor: pointer; } #notes-maj ul { margin: 6px 0 4px; padding-left: 22px; }
